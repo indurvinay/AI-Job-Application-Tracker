@@ -7,19 +7,56 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 const aiRoutes = require('./routes/aiRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const { startCronJobs } = require('./jobs/reminderCron');
+const { createRateLimiter } = require('./middleware/rateLimit');
 
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1);
 
-app.use(cors());
-app.use(express.json());
+// Allowed CORS origins (configure ALLOWED_ORIGINS comma-separated in production)
+const defaultOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
+  'https://ai-job-application-tracker-eosin.vercel.app',
+];
+const envOrigins = (process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+const allowedOrigins = new Set([...defaultOrigins, ...envOrigins]);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow server-to-server / healthchecks (no Origin) and Chrome extension requests
+      if (!origin || allowedOrigins.has(origin) || origin.startsWith('chrome-extension://')) {
+        return callback(null, true);
+      }
+      return callback(new Error('Origin not allowed by CORS policy'));
+    },
+    credentials: true,
+  })
+);
+app.use(express.json({ limit: '1mb' }));
+
+// Rate limiters
+const authLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  message: 'Too many authentication attempts. Please try again in 15 minutes.',
+});
+const aiLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 60,
+  message: 'Too many AI requests. Please wait a few minutes before retrying.',
+});
 
 // Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/applications', applicationRoutes);  
+app.use('/api/auth', authLimiter, authRoutes);
+app.use('/api/applications', applicationRoutes);
 app.use('/api/dashboard', dashboardRoutes);
-app.use('/api/ai', aiRoutes);
+app.use('/api/ai', aiLimiter, aiRoutes);
 app.use('/api/notifications', notificationRoutes);
 
 app.get('/api/health', (_req, res) => {

@@ -20,10 +20,16 @@ else:
 
 app = FastAPI(title="Job Tracker Real-Time ATS Engine")
 
+allowed_origins_env = os.getenv(
+    "ALLOWED_ORIGINS",
+    "http://localhost:5000,http://localhost:5173,https://ai-job-application-tracker-eosin.vercel.app"
+)
+allowed_origins = [o.strip() for o in allowed_origins_env.split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
+    allow_origins=allowed_origins,
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
