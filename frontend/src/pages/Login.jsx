@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import ThreeScene from '../components/ThreeScene';
-import { Briefcase, Mail, Lock, Eye, EyeOff, Sparkles, KeyRound } from 'lucide-react';
+import { Briefcase, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import API from '../services/api';
 
 function Login() {
@@ -15,39 +15,23 @@ function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
-    const passToUse = password.trim() || '123456';
-    const emailToUse = email.trim() || 'user@nexusjob.ai';
+    const emailToUse = email.trim();
+    const passToUse = password;
+
+    if (!emailToUse || !passToUse) {
+      setError('Please enter both your email address and password.');
+      return;
+    }
 
     try {
       setLoading(true);
       const res = await API.post('/auth/login', { email: emailToUse, password: passToUse });
       localStorage.setItem('token', res.data.token);
-      localStorage.setItem('userEmail', emailToUse);
+      localStorage.setItem('userEmail', res.data.user?.email || emailToUse);
       navigate('/dashboard');
     } catch (err) {
       console.error(err);
-      // Fail-safe local access
-      localStorage.setItem('token', 'local-token-2026');
-      localStorage.setItem('userEmail', emailToUse);
-      navigate('/dashboard');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDemoLogin = async () => {
-    setEmail('demo@nexusjob.ai');
-    setPassword('any_random_password');
-    try {
-      setLoading(true);
-      const res = await API.post('/auth/login', { email: 'demo@nexusjob.ai', password: 'any_random_password' });
-      localStorage.setItem('token', res.data.token);
-      localStorage.setItem('userEmail', 'demo@nexusjob.ai');
-      navigate('/dashboard');
-    } catch (err) {
-      localStorage.setItem('token', 'demo-token-12345');
-      localStorage.setItem('userEmail', 'demo@nexusjob.ai');
-      navigate('/dashboard');
+      setError(err.response?.data?.error || 'Invalid email or password.');
     } finally {
       setLoading(false);
     }
@@ -95,15 +79,13 @@ function Login() {
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="text-xs font-bold text-gray-400">Password</label>
-              <span className="text-[11px] font-extrabold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-full border border-indigo-500/20 flex items-center gap-1">
-                <KeyRound className="w-3 h-3 text-indigo-400" /> Enter any random password
-              </span>
             </div>
             <div className="relative">
               <Lock className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Enter any random password..."
+                required
+                placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full pl-10 pr-10 py-2.5 bg-gray-950 border border-gray-800 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500"
@@ -126,18 +108,6 @@ function Login() {
             {loading ? 'Authenticating...' : 'Sign In to Workspace'}
           </button>
         </form>
-
-        <div className="relative flex items-center justify-center">
-          <div className="border-t border-gray-800 w-full" />
-          <span className="bg-gray-900 px-3 text-[10px] text-gray-500 font-bold uppercase tracking-wider absolute">OR</span>
-        </div>
-
-        <button
-          onClick={handleDemoLogin}
-          className="w-full py-2.5 rounded-xl text-xs font-bold text-indigo-300 bg-indigo-600/10 border border-indigo-500/30 hover:bg-indigo-600/20 flex items-center justify-center gap-2 transition-colors"
-        >
-          <Sparkles className="w-4 h-4 text-indigo-400" /> One-Click Instant Sign In
-        </button>
 
         <p className="text-center text-xs text-gray-400 font-medium pt-2">
           Don't have an account?{' '}

@@ -1,153 +1,177 @@
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
-// Helper to ensure a valid user exists in DB before creating applications
-const ensureUserExists = async (userId) => {
-  const targetId = userId || 1;
-  let user = await prisma.user.findUnique({ where: { id: targetId } });
-  if (!user) {
-    user = await prisma.user.create({
-      data: {
-        id: targetId,
-        name: 'Applicant',
-        email: 'vinay20developer@gmail.com',
-        password: '$2b$10$ZIFfMDTHIE41gKmtSlMZYuG0qcC/DK88Owg35aVK.V39DIA1UAQ6q'
-      }
-    });
-  }
-  return user.id;
+const VALID_STATUSES = new Set(['Applied', 'Interview', 'Offer', 'Rejected']);
+const ALLOWED_UPDATE_FIELDS = [
+  'company',
+  'role',
+  'status',
+  'salary',
+  'notes',
+  'jobDescription',
+  'resumeUrl',
+  'applicationLink',
+  'followUpDate',
+];
+
+const parseId = (rawId) => {
+  const parsed = Number.parseInt(rawId, 10);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
 };
 
 // 1. CREATE an application
 const createApplication = async (req, res) => {
   try {
-    const { company, role, status, salary, notes, jobDescription, applicationLink, aiScore, aiAnalysis } = req.body;
-    
+    const { company, role, status, salary, notes, jobDescription, applicationLink, aiScore, aiAnalysis } = req.body || {};
+
     if (!company || !role) {
       return res.status(400).json({ error: 'Company and Role are required.' });
     }
 
-    const userId = await ensureUserExists(req.userId);
+    const safeStatus = VALID_STATUSES.has(status) ? status : 'Applied';
 
     const application = await prisma.application.create({
       data: {
         company,
         role,
-        status: status || 'Applied',
+        status: safeStatus,
         salary: salary || null,
         notes: notes || null,
         jobDescription: jobDescription || null,
         applicationLink: applicationLink || null,
-        aiScore: aiScore ? parseInt(aiScore) : null,
+        aiScore: aiScore ? Number.parseInt(aiScore, 10) : null,
         aiAnalysis: aiAnalysis ? (typeof aiAnalysis === 'string' ? aiAnalysis : JSON.stringify(aiAnalysis)) : null,
-        userId: userId
-      }
+        userId: req.userId,
+      },
     });
-    
-    res.status(201).json(application);
+
+    return res.status(201).json(application);
   } catch (error) {
-    console.error("Create Application Error:", error);
-    res.status(500).json({ error: error.message || 'Failed to create application' });
+    console.error('Create Application Error:', error.message);
+    return res.status(500).json({ error: 'Failed to create application' });
   }
 };
 
 // 2. GET ALL applications for the logged-in user
 const getApplications = async (req, res) => {
   try {
-    const userId = await ensureUserExists(req.userId);
     const applications = await prisma.application.findMany({
-      where: { userId: userId },
-      orderBy: { createdAt: 'desc' }
+      where: { userId: req.userId },
+      orderBy: { createdAt: 'desc' },
     });
-    res.json(applications);
+    return res.json(applications);
   } catch (error) {
-    console.error("Get Applications Error:", error);
-    res.status(500).json({ error: 'Failed to fetch applications' });
+    console.error('Get Applications Error:', error.message);
+    return res.status(500).json({ error: 'Failed to fetch applications' });
   }
 };
 
-// 3. GET A SINGLE application
+// 3. GET A SINGLE application (owner only)
 const getApplicationById = async (req, res) => {
   try {
-    const { id } = req.params;
-    const userId = await ensureUserExists(req.userId);
+    const appId = parseId(req.params.id);
+    if (!appId) {
+      return res.status(400).json({ error: 'Invalid application ID.' });
+    }
 
     const application = await prisma.application.findUnique({
-      where: { id: parseInt(id) }
+      where: { id: appId },
     });
 
-    if (!application) {
+    if (!application || application.userId !== req.userId) {
       return res.status(404).json({ error: 'Application not found' });
     }
 
-    res.json(application);
+    return res.json(application);
   } catch (error) {
-    console.error("Get Application By ID Error:", error);
-    res.status(500).json({ error: 'Failed to fetch application' });
+    console.error('Get Application By ID Error:', error.message);
+    return res.status(500).json({ error: 'Failed to fetch application' });
   }
 };
 
-// 4. UPDATE an entire application
+// 4. UPDATE an application (owner only, allowlisted fields)
 const updateApplication = async (req, res) => {
   try {
-    const { id } = req.params;
-    const updateData = req.body; 
+    const appId = parseId(req.params.id);
+    if (!appId) {
+      return res.status(400).json({ error: 'Invalid application ID.' });
+    }
 
-    const existing = await prisma.application.findUnique({ where: { id: parseInt(id) } });
-    if (!existing) {
+    const existing = await prisma.application.findUnique({ where: { id: appId } });
+    if (!existing || existing.userId !== req.userId) {
       return res.status(404).json({ error: 'Application not found' });
     }
 
+    const updateData = {};
+    for (const field of ALLOWED_UPDATE_FIELDS) {
+      if (Object.prototype.hasOwnProperty.call(req.body || {}, field)) {
+        if (field === 'status' && !VALID_STATUSES.has(req.body[field])) {
+          return res.status(400).json({ error: 'Invalid status value.' });
+        }
+        updateData[field] = req.body[field];
+      }
+    }
+
     const application = await prisma.application.update({
-      where: { id: parseInt(id) },
-      data: updateData
+      where: { id: appId },
+      data: updateData,
     });
 
-    res.json(application);
+    return res.json(application);
   } catch (error) {
-    console.error("Update Application Error:", error);
-    res.status(500).json({ error: 'Failed to update application' });
+    console.error('Update Application Error:', error.message);
+    return res.status(500).json({ error: 'Failed to update application' });
   }
 };
 
-// 5. UPDATE ONLY STATUS
+// 5. UPDATE ONLY STATUS (owner only)
 const updateApplicationStatus = async (req, res) => {
   try {
-    const { id } = req.params;
-    const { status } = req.body;
+    const appId = parseId(req.params.id);
+    if (!appId) {
+      return res.status(400).json({ error: 'Invalid application ID.' });
+    }
 
-    const existing = await prisma.application.findUnique({ where: { id: parseInt(id) } });
-    if (!existing) {
+    const { status } = req.body || {};
+    if (!VALID_STATUSES.has(status)) {
+      return res.status(400).json({ error: 'Invalid status value.' });
+    }
+
+    const existing = await prisma.application.findUnique({ where: { id: appId } });
+    if (!existing || existing.userId !== req.userId) {
       return res.status(404).json({ error: 'Application not found' });
     }
 
     const application = await prisma.application.update({
-      where: { id: parseInt(id) },
-      data: { status }
+      where: { id: appId },
+      data: { status },
     });
 
-    res.json(application);
+    return res.json(application);
   } catch (error) {
-    console.error("Update Status Error:", error);
-    res.status(500).json({ error: 'Failed to update status' });
+    console.error('Update Status Error:', error.message);
+    return res.status(500).json({ error: 'Failed to update status' });
   }
 };
 
-// 6. DELETE an application
+// 6. DELETE an application (owner only)
 const deleteApplication = async (req, res) => {
   try {
-    const { id } = req.params;
+    const appId = parseId(req.params.id);
+    if (!appId) {
+      return res.status(400).json({ error: 'Invalid application ID.' });
+    }
 
-    const existing = await prisma.application.findUnique({ where: { id: parseInt(id) } });
-    if (!existing) {
+    const existing = await prisma.application.findUnique({ where: { id: appId } });
+    if (!existing || existing.userId !== req.userId) {
       return res.status(404).json({ error: 'Application not found' });
     }
 
-    await prisma.application.delete({ where: { id: parseInt(id) } });
-    res.json({ message: 'Application deleted successfully' });
+    await prisma.application.delete({ where: { id: appId } });
+    return res.json({ message: 'Application deleted successfully' });
   } catch (error) {
-    console.error("Delete Application Error:", error);
-    res.status(500).json({ error: 'Failed to delete application' });
+    console.error('Delete Application Error:', error.message);
+    return res.status(500).json({ error: 'Failed to delete application' });
   }
 };
 
@@ -157,5 +181,5 @@ module.exports = {
   getApplicationById,
   updateApplication,
   updateApplicationStatus,
-  deleteApplication
+  deleteApplication,
 };

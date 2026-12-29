@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import ThreeScene from '../components/ThreeScene';
-import { Briefcase, Mail, Lock, User, Eye, EyeOff, KeyRound } from 'lucide-react';
+import { Briefcase, Mail, Lock, User, Eye, EyeOff } from 'lucide-react';
 import API from '../services/api';
 
 function Register() {
@@ -16,22 +16,23 @@ function Register() {
   const handleRegister = async (e) => {
     e.preventDefault();
     setError('');
-    const passToUse = password.trim() || '123456';
-    const emailToUse = email.trim() || 'user@nexusjob.ai';
+    const emailToUse = email.trim();
     const nameToUse = name.trim() || emailToUse.split('@')[0];
+
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters long.');
+      return;
+    }
 
     try {
       setLoading(true);
-      const res = await API.post('/auth/register', { name: nameToUse, email: emailToUse, password: passToUse });
+      const res = await API.post('/auth/register', { name: nameToUse, email: emailToUse, password });
       localStorage.setItem('token', res.data.token);
-      localStorage.setItem('userEmail', emailToUse);
+      localStorage.setItem('userEmail', res.data.user?.email || emailToUse);
       navigate('/dashboard');
     } catch (err) {
       console.error(err);
-      // Fail-safe local access
-      localStorage.setItem('token', 'local-token-2026');
-      localStorage.setItem('userEmail', emailToUse);
-      navigate('/dashboard');
+      setError(err.response?.data?.error || 'Registration failed. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -93,15 +94,14 @@ function Register() {
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="text-xs font-bold text-gray-400">Password</label>
-              <span className="text-[11px] font-extrabold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-full border border-indigo-500/20 flex items-center gap-1">
-                <KeyRound className="w-3 h-3 text-indigo-400" /> Enter any random password
-              </span>
             </div>
             <div className="relative">
               <Lock className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Enter any random password..."
+                required
+                minLength={8}
+                placeholder="At least 8 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full pl-10 pr-10 py-2.5 bg-gray-950 border border-gray-800 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500"

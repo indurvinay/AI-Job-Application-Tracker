@@ -6,6 +6,22 @@ const { sendConfirmationEmail, sendColdEmailToRecruiter } = require('../utils/ma
 
 const prisma = new PrismaClient();
 const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'http://localhost:8000';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const parseId = (rawId) => {
+  const parsed = Number.parseInt(rawId, 10);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+};
+
+const verifyOwnedApplication = async (rawId, userId) => {
+  const appId = parseId(rawId);
+  if (!appId) return null;
+  const app = await prisma.application.findUnique({ where: { id: appId } });
+  if (!app || app.userId !== userId) return null;
+  return app;
+};
+
+const isOutboundEmailEnabled = () => process.env.ALLOW_OUTBOUND_EMAIL === 'true';
 
 // Deterministic Hashing Helper for Backend Fallback
 const computeDeterministicScore = (str1 = "", str2 = "") => {
@@ -77,8 +93,12 @@ const analyzeApplication = async (req, res) => {
     }
 
     if (applicationId) {
+      const ownedApp = await verifyOwnedApplication(applicationId, req.userId);
+      if (!ownedApp) {
+        return res.status(404).json({ error: 'Application not found' });
+      }
       await prisma.application.update({
-        where: { id: parseInt(applicationId) },
+        where: { id: ownedApp.id },
         data: {
           jobDescription: jobDescription || '',
           aiScore: aiData.match_score,
@@ -87,8 +107,8 @@ const analyzeApplication = async (req, res) => {
       });
 
       await createNotification(
-        req.userId, 
-        'SUCCESS', 
+        req.userId,
+        'SUCCESS',
         `AI Match Analysis completed. Match Score: ${aiData.match_score}%`
       );
     }
@@ -111,12 +131,41 @@ const generateCoverLetter = async (req, res) => {
   try {
     const { applicationId } = req.params;
     const { jobDescription, tone, company, role } = req.body;
+    const resumeFile = req.file;
 
     const companyName = company || 'Hiring Team';
     const roleTitle = role || 'Software Engineer';
     const selectedTone = tone || 'professional';
 
-    const coverLetterText = `Dear Hiring Team at ${companyName},
+    let coverLetterText = null;
+    let source = 'fallback';
+
+    if (resumeFile) {
+      try {
+        const formData = new FormData();
+        formData.append('resume', resumeFile.buffer, {
+          filename: resumeFile.originalname,
+          contentType: resumeFile.mimetype
+        });
+        formData.append('job_description', jobDescription || `${roleTitle} at ${companyName}`);
+        formData.append('tone', selectedTone);
+
+        const pythonRes = await axios.post(`${AI_SERVICE_URL}/cover-letter`, formData, {
+          headers: formData.getHeaders(),
+          timeout: 5000
+        });
+
+        if (pythonRes.data && pythonRes.data.cover_letter) {
+          coverLetterText = pythonRes.data.cover_letter;
+          source = 'fastapi-gemini';
+        }
+      } catch (pyErr) {
+        console.warn("Python AI Service unavailable for Cover Letter, using JS fallback:", pyErr.message);
+      }
+    }
+
+    if (!coverLetterText) {
+      coverLetterText = `Dear Hiring Team at ${companyName},
 
 I am writing to express my strong interest in the ${roleTitle} position. With my background in building high-performance web applications and software architectures, I am eager to make an immediate contribution to your engineering goals.
 
@@ -129,10 +178,15 @@ Thank you for considering my application. I look forward to discussing how my ex
 
 Sincerely,
 Applicant`;
+    }
 
     if (applicationId) {
+      const ownedApp = await verifyOwnedApplication(applicationId, req.userId);
+      if (!ownedApp) {
+        return res.status(404).json({ error: 'Application not found' });
+      }
       await prisma.application.update({
-        where: { id: parseInt(applicationId) },
+        where: { id: ownedApp.id },
         data: { aiCoverLetter: coverLetterText }
       });
     }
@@ -140,7 +194,8 @@ Applicant`;
     res.json({
       message: "Cover letter generated successfully!",
       coverLetter: coverLetterText,
-      tone: selectedTone
+      tone: selectedTone,
+      source
     });
 
   } catch (error) {
@@ -155,33 +210,80 @@ Applicant`;
 const generateInterviewPrep = async (req, res) => {
   try {
     const { applicationId } = req.params;
-    const { company, role } = req.body;
+    const { company, role, jobDescription } = req.body;
+    const resumeFile = req.file;
 
     const companyName = company || 'Target Company';
     const roleTitle = role || 'Full Stack Engineer';
 
-    const interviewData = {
-      questions: [
-        { q: `Why do you want to join ${companyName} as a ${roleTitle}?`, tip: "Align your technical career aspirations with the company's product vision and scale." },
-        { q: "Describe a complex engineering challenge you solved in React/Node.js.", tip: "Use the STAR method: Situation, Task, Action, Result with quantifiable metrics." },
-        { q: "How do you ensure application performance and zero downtime?", tip: "Discuss query optimization, caching strategies, and automated testing." },
-        { q: "How do you handle ambiguous project requirements?", tip: "Show initiative: clarify objectives, draft architecture proposals, and iterate." },
-        { q: "What is your approach to system design and code maintainability?", tip: "Emphasize modular components, clean API design, and thorough documentation." }
-      ],
-      skills: ["React 19 & Component Architecture", "Node.js & Express REST APIs", "Database Optimization & Prisma", "System Security & JWT", "Automated Testing"],
-      linkedinTips: `Headline: '${roleTitle} | React & Node.js Specialist'. Feature your top project repos with live preview links.`
-    };
+    let interviewData = null;
+    let source = 'fallback';
+
+    if (resumeFile) {
+      try {
+        const formData = new FormData();
+        formData.append('resume', resumeFile.buffer, {
+          filename: resumeFile.originalname,
+          contentType: resumeFile.mimetype
+        });
+        formData.append('job_description', jobDescription || `${roleTitle} at ${companyName}`);
+
+        const pythonRes = await axios.post(`${AI_SERVICE_URL}/interview-prep`, formData, {
+          headers: formData.getHeaders(),
+          timeout: 5000
+        });
+
+        const py = pythonRes.data;
+        if (py && Array.isArray(py.questions)) {
+          // Normalize FastAPI schema into frontend contract while preserving extra fields
+          interviewData = {
+            questions: py.questions.map((item) => ({
+              q: item.question || item.q || '',
+              tip: item.star_tip || item.tip || '',
+              why_asked: item.why_asked || '',
+              difficulty: item.difficulty || 'medium'
+            })),
+            skills: py.company_research?.tech_stack || py.skills || [],
+            linkedinTips: py.linkedinTips || `Headline: '${roleTitle} | Specialist'. Align your Featured section with ${companyName}'s stack.`,
+            company_research: py.company_research || null,
+            interview_checklist: py.interview_checklist || []
+          };
+          source = 'fastapi-gemini';
+        }
+      } catch (pyErr) {
+        console.warn("Python AI Service unavailable for Interview Prep, using JS fallback:", pyErr.message);
+      }
+    }
+
+    if (!interviewData) {
+      interviewData = {
+        questions: [
+          { q: `Why do you want to join ${companyName} as a ${roleTitle}?`, tip: "Align your technical career aspirations with the company's product vision and scale." },
+          { q: "Describe a complex engineering challenge you solved in React/Node.js.", tip: "Use the STAR method: Situation, Task, Action, Result with quantifiable metrics." },
+          { q: "How do you ensure application performance and zero downtime?", tip: "Discuss query optimization, caching strategies, and automated testing." },
+          { q: "How do you handle ambiguous project requirements?", tip: "Show initiative: clarify objectives, draft architecture proposals, and iterate." },
+          { q: "What is your approach to system design and code maintainability?", tip: "Emphasize modular components, clean API design, and thorough documentation." }
+        ],
+        skills: ["React 19 & Component Architecture", "Node.js & Express REST APIs", "Database Optimization & Prisma", "System Security & JWT", "Automated Testing"],
+        linkedinTips: `Headline: '${roleTitle} | React & Node.js Specialist'. Feature your top project repos with live preview links.`
+      };
+    }
 
     if (applicationId) {
+      const ownedApp = await verifyOwnedApplication(applicationId, req.userId);
+      if (!ownedApp) {
+        return res.status(404).json({ error: 'Application not found' });
+      }
       await prisma.application.update({
-        where: { id: parseInt(applicationId) },
+        where: { id: ownedApp.id },
         data: { aiInterviewQuestions: JSON.stringify(interviewData) }
       });
     }
 
     res.json({
       message: "Interview prep generated!",
-      interviewPrep: interviewData
+      interviewPrep: interviewData,
+      source
     });
 
   } catch (error) {
@@ -259,17 +361,48 @@ const atsCheck = async (req, res) => {
 const generateColdEmail = async (req, res) => {
   try {
     const { applicationId } = req.params;
-    const { company, role, recruiterEmail, sendRealEmail } = req.body;
+    const { company, role, recruiterEmail, sendRealEmail, jobDescription } = req.body;
+    const resumeFile = req.file;
 
     const targetCompany = company || 'Target Company';
     const targetRole = role || 'Software Engineer';
-    const targetRecruiter = recruiterEmail || 'recruiter@company.com';
+    const targetRecruiter = typeof recruiterEmail === 'string' ? recruiterEmail.trim() : '';
 
     const user = await prisma.user.findUnique({ where: { id: req.userId } });
-    const userEmail = user?.email || 'vinay20developer@gmail.com';
-    const userName = user?.name || 'Applicant';
+    if (!user) {
+      return res.status(401).json({ error: 'Authenticated user not found.' });
+    }
+    const userEmail = user.email;
+    const userName = user.name || 'Applicant';
 
-    const emailText = `Hi Hiring Team at ${targetCompany},
+    let emailText = null;
+    let source = 'fallback';
+
+    if (resumeFile) {
+      try {
+        const formData = new FormData();
+        formData.append('resume', resumeFile.buffer, {
+          filename: resumeFile.originalname,
+          contentType: resumeFile.mimetype
+        });
+        formData.append('job_description', jobDescription || `${targetRole} at ${targetCompany}`);
+
+        const pythonRes = await axios.post(`${AI_SERVICE_URL}/cold-email`, formData, {
+          headers: formData.getHeaders(),
+          timeout: 5000
+        });
+
+        if (pythonRes.data && pythonRes.data.email) {
+          emailText = pythonRes.data.email;
+          source = 'fastapi-gemini';
+        }
+      } catch (pyErr) {
+        console.warn("Python AI Service unavailable for Cold Email, using JS fallback:", pyErr.message);
+      }
+    }
+
+    if (!emailText) {
+      emailText = `Hi Hiring Team at ${targetCompany},
 
 I noticed the ${targetRole} opening on your engineering team and wanted to reach out directly. Given my experience building scalable full-stack web applications, I am confident I can add immediate value to your ongoing projects.
 
@@ -278,15 +411,25 @@ Would you be open to a 10-minute brief chat this week?
 Best regards,
 ${userName}
 ${userEmail}`;
+    }
 
     if (applicationId) {
+      const ownedApp = await verifyOwnedApplication(applicationId, req.userId);
+      if (!ownedApp) {
+        return res.status(404).json({ error: 'Application not found' });
+      }
       await prisma.application.update({
-        where: { id: parseInt(applicationId) },
+        where: { id: ownedApp.id },
         data: { aiColdEmail: emailText }
       });
     }
 
-    if (sendRealEmail !== false) {
+    let emailDispatched = false;
+    let statusMessage = 'Cold email draft generated (outbound email sending is disabled on this server).';
+    if (sendRealEmail === true && isOutboundEmailEnabled()) {
+      if (!EMAIL_REGEX.test(targetRecruiter)) {
+        return res.status(400).json({ error: 'A valid recruiter email address is required to send mail.' });
+      }
       await Promise.all([
         sendColdEmailToRecruiter(targetRecruiter, userName, targetCompany, targetRole, emailText),
         sendConfirmationEmail(userEmail, {
@@ -296,18 +439,25 @@ ${userEmail}`;
           matchScore: 92
         })
       ]);
+      emailDispatched = true;
+      statusMessage = `Cold email sent! Confirmation email sent to ${userEmail}`;
     }
 
     await createNotification(
-      req.userId, 
-      'SUCCESS', 
-      `Recruiter cold email sent for ${targetCompany}. Real-time confirmation sent to ${userEmail}!`
+      req.userId,
+      'SUCCESS',
+      emailDispatched
+        ? `Recruiter cold email sent for ${targetCompany}. Confirmation sent to ${userEmail}.`
+        : `Cold email draft created for ${targetCompany}.`
     );
 
     res.json({
-      message: `Cold email sent! Real-time confirmation email sent to ${userEmail}`,
+      message: statusMessage,
       email: emailText,
-      userEmailSentTo: userEmail
+      coldEmail: emailText,
+      emailDispatched,
+      userEmailSentTo: emailDispatched ? userEmail : null,
+      source
     });
 
   } catch (error) {
@@ -327,11 +477,14 @@ const autoApplyJob = async (req, res) => {
     const targetRole = role || 'Full Stack Engineer';
     const targetSalary = salary || '$150,000 / yr';
     const targetPlatform = platform || 'LinkedIn';
-    const targetRecruiter = recruiterEmail || 'recruiter@company.com';
+    const targetRecruiter = typeof recruiterEmail === 'string' ? recruiterEmail.trim() : '';
 
     const user = await prisma.user.findUnique({ where: { id: req.userId } });
-    const userEmail = user?.email || 'vinay20developer@gmail.com';
-    const userName = user?.name || 'Applicant';
+    if (!user) {
+      return res.status(401).json({ error: 'Authenticated user not found.' });
+    }
+    const userEmail = user.email;
+    const userName = user.name || 'Applicant';
 
     const application = await prisma.application.create({
       data: {
@@ -342,31 +495,38 @@ const autoApplyJob = async (req, res) => {
         status: 'Applied',
         jobDescription: jobDescription || `${targetRole} at ${targetCompany}`,
         aiScore: 92,
-        notes: `Autonomous Auto-Applied via ${targetPlatform}. Cold email sent to ${targetRecruiter}.`
+        notes: `Logged via Auto-Apply workflow (${targetPlatform}).`
       }
     });
 
-    const coldEmailContent = `Hi Hiring Manager at ${targetCompany},\n\nI have submitted my application for ${targetRole} via ${targetPlatform}. With my technical background, I look forward to discussing how I can contribute to your team.\n\nBest regards,\n${userName}`;
-    
-    await sendColdEmailToRecruiter(targetRecruiter, userName, targetCompany, targetRole, coldEmailContent);
-
-    await sendConfirmationEmail(userEmail, {
-      company: targetCompany,
-      role: targetRole,
-      salary: targetSalary,
-      matchScore: 92
-    });
+    let emailDispatched = false;
+    if (isOutboundEmailEnabled() && EMAIL_REGEX.test(targetRecruiter)) {
+      const coldEmailContent = `Hi Hiring Manager at ${targetCompany},\n\nI have submitted my application for ${targetRole} via ${targetPlatform}. With my technical background, I look forward to discussing how I can contribute to your team.\n\nBest regards,\n${userName}`;
+      await sendColdEmailToRecruiter(targetRecruiter, userName, targetCompany, targetRole, coldEmailContent);
+      await sendConfirmationEmail(userEmail, {
+        company: targetCompany,
+        role: targetRole,
+        salary: targetSalary,
+        matchScore: 92
+      });
+      emailDispatched = true;
+    }
 
     await createNotification(
       req.userId,
       'SUCCESS',
-      `Auto-Applied to ${targetRole} at ${targetCompany}! Confirmation sent to ${userEmail}`
+      emailDispatched
+        ? `Auto-Applied to ${targetRole} at ${targetCompany}! Confirmation sent to ${userEmail}`
+        : `Logged application for ${targetRole} at ${targetCompany} (outbound email disabled).`
     );
 
     res.json({
-      message: `Auto-apply successful! Confirmation email sent to ${userEmail}`,
+      message: emailDispatched
+        ? `Auto-apply successful! Confirmation email sent to ${userEmail}`
+        : `Application logged for ${targetRole} at ${targetCompany} (outbound email sending is disabled on this server).`,
       application,
-      confirmationSentTo: userEmail
+      emailDispatched,
+      confirmationSentTo: emailDispatched ? userEmail : null
     });
 
   } catch (error) {
@@ -376,21 +536,17 @@ const autoApplyJob = async (req, res) => {
 };
 
 // ============================================================
-// 7. DELETE APPLICATION
+// 7. DELETE APPLICATION (owner only)
 // ============================================================
 const deleteApplication = async (req, res) => {
   try {
-    const { id } = req.params;
-    const application = await prisma.application.findUnique({
-      where: { id: parseInt(id) }
-    });
-
-    if (!application) {
+    const ownedApp = await verifyOwnedApplication(req.params.id, req.userId);
+    if (!ownedApp) {
       return res.status(404).json({ error: 'Application not found' });
     }
 
     await prisma.application.delete({
-      where: { id: parseInt(id) }
+      where: { id: ownedApp.id }
     });
 
     res.json({ message: "Application deleted successfully" });
@@ -399,12 +555,12 @@ const deleteApplication = async (req, res) => {
   }
 };
 
-module.exports = { 
-  analyzeApplication, 
-  generateCoverLetter, 
-  generateInterviewPrep, 
-  atsCheck, 
-  generateColdEmail, 
+module.exports = {
+  analyzeApplication,
+  generateCoverLetter,
+  generateInterviewPrep,
+  atsCheck,
+  generateColdEmail,
   autoApplyJob,
-  deleteApplication 
+  deleteApplication
 };

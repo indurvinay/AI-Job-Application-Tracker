@@ -3,83 +3,95 @@ const jwt = require('jsonwebtoken');
 const { PrismaClient } = require('@prisma/client');
 
 const prisma = new PrismaClient();
-const JWT_SECRET = process.env.JWT_SECRET || 'nexusjob_super_secret_jwt_key_2026_xyz';
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const getJwtSecret = () => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error('JWT_SECRET environment variable is not configured.');
+  }
+  return secret;
+};
 
 // ------------------------------------
-// 1. USER REGISTRATION (Allows any password, auto-logs in existing users)
+// 1. USER REGISTRATION
 // ------------------------------------
 const register = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
-    const userEmail = (email || 'user@example.com').trim().toLowerCase();
-    const userName = name || userEmail.split('@')[0];
+    const { name, email, password } = req.body || {};
+    const userEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
+    const userName = typeof name === 'string' && name.trim() ? name.trim() : userEmail.split('@')[0];
 
-    // Check if user already exists
-    let user = await prisma.user.findUnique({ where: { email: userEmail } });
-    
-    if (!user) {
-      // Create user with hashed password
-      const hashedPassword = await bcrypt.hash(password || '123456', 10);
-      user = await prisma.user.create({
-        data: {
-          name: userName,
-          email: userEmail,
-          password: hashedPassword,
-        },
-      });
+    if (!userEmail || !EMAIL_REGEX.test(userEmail)) {
+      return res.status(400).json({ error: 'A valid email address is required.' });
+    }
+    if (typeof password !== 'string' || password.length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters long.' });
     }
 
-    // Generate JWT token valid for 7 days
-    const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
+    const jwtSecret = getJwtSecret();
 
-    res.status(200).json({ 
-      token, 
-      user: { id: user.id, name: user.name, email: user.email },
-      message: 'Registration successful!' 
+    const existing = await prisma.user.findUnique({ where: { email: userEmail } });
+    if (existing) {
+      return res.status(409).json({ error: 'An account with this email already exists.' });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const user = await prisma.user.create({
+      data: {
+        name: userName,
+        email: userEmail,
+        password: hashedPassword,
+      },
     });
 
+    const token = jwt.sign({ userId: user.id }, jwtSecret, { expiresIn: '7d' });
+
+    return res.status(201).json({
+      token,
+      user: { id: user.id, name: user.name, email: user.email },
+      message: 'Registration successful!',
+    });
   } catch (error) {
-    console.error("Register Error:", error);
-    res.status(500).json({ error: 'Server error during registration' });
+    console.error('Register Error:', error.message);
+    return res.status(500).json({ error: 'Server error during registration.' });
   }
 };
 
 // ------------------------------------
-// 2. USER LOGIN (Allows any password & auto-creates account if not found)
+// 2. USER LOGIN
 // ------------------------------------
 const login = async (req, res) => {
   try {
-    const { email, password } = req.body;
-    const userEmail = (email || 'user@example.com').trim().toLowerCase();
-    const userName = userEmail.split('@')[0];
+    const { email, password } = req.body || {};
+    const userEmail = typeof email === 'string' ? email.trim().toLowerCase() : '';
 
-    // Find the user by email
-    let user = await prisma.user.findUnique({ where: { email: userEmail } });
-
-    // If user does not exist, auto-create the account instantly!
-    if (!user) {
-      const hashedPassword = await bcrypt.hash(password || '123456', 10);
-      user = await prisma.user.create({
-        data: {
-          name: userName,
-          email: userEmail,
-          password: hashedPassword,
-        },
-      });
+    if (!userEmail || !EMAIL_REGEX.test(userEmail) || typeof password !== 'string' || !password) {
+      return res.status(400).json({ error: 'Email and password are required.' });
     }
 
-    // Generate JWT token for any password entered
-    const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: '7d' });
+    const jwtSecret = getJwtSecret();
 
-    res.json({ 
-      token, 
+    const user = await prisma.user.findUnique({ where: { email: userEmail } });
+    if (!user) {
+      return res.status(401).json({ error: 'Invalid email or password.' });
+    }
+
+    const passwordMatches = await bcrypt.compare(password, user.password);
+    if (!passwordMatches) {
+      return res.status(401).json({ error: 'Invalid email or password.' });
+    }
+
+    const token = jwt.sign({ userId: user.id }, jwtSecret, { expiresIn: '7d' });
+
+    return res.json({
+      token,
       user: { id: user.id, name: user.name, email: user.email },
-      message: 'Login successful!'
+      message: 'Login successful!',
     });
-
   } catch (error) {
-    console.error("Login Error:", error);
-    res.status(500).json({ error: 'Server error during login' });
+    console.error('Login Error:', error.message);
+    return res.status(500).json({ error: 'Server error during login.' });
   }
 };
 
@@ -96,26 +108,25 @@ const getProfile = async (req, res) => {
         email: true,
         createdAt: true,
         _count: {
-          select: { applications: true }
-        }
-      }
+          select: { applications: true },
+        },
+      },
     });
 
     if (!user) return res.status(404).json({ error: 'User not found' });
 
     const latestApp = await prisma.application.findFirst({
       where: { userId: req.userId },
-      orderBy: { createdAt: 'desc' }
+      orderBy: { createdAt: 'desc' },
     });
 
-    res.json({
+    return res.json({
       ...user,
-      lastActivity: latestApp ? latestApp.createdAt : null
+      lastActivity: latestApp ? latestApp.createdAt : null,
     });
-
   } catch (error) {
-    console.error("Get Profile Error:", error);
-    res.status(500).json({ error: 'Server error fetching profile' });
+    console.error('Get Profile Error:', error.message);
+    return res.status(500).json({ error: 'Server error fetching profile' });
   }
 };
 

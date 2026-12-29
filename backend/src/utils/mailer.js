@@ -1,21 +1,28 @@
 const nodemailer = require('nodemailer');
 
-const EMAIL_USER = process.env.EMAIL_USER || 'vinay20developer@gmail.com';
-const EMAIL_PASS = process.env.EMAIL_PASS || 'uerh rdpt rpve wapg';
+const EMAIL_USER = process.env.EMAIL_USER || '';
+const EMAIL_PASS = process.env.EMAIL_PASS || '';
 
-// Create Nodemailer Transporter
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: EMAIL_USER,
-    pass: EMAIL_PASS,
-  },
-});
+// Create Nodemailer Transporter only when credentials are configured
+const transporter = EMAIL_USER && EMAIL_PASS
+  ? nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: EMAIL_USER,
+        pass: EMAIL_PASS,
+      },
+    })
+  : null;
 
 /**
  * Send real-time "Application Received & Confirmed" email to the user's inbox
  */
 const sendConfirmationEmail = async (userEmail, jobDetails) => {
+  if (!transporter) {
+    console.warn('[MAILER] EMAIL_USER/EMAIL_PASS not configured; skipping confirmation email.');
+    return { success: false, error: 'Email credentials not configured' };
+  }
+
   const recipient = userEmail || EMAIL_USER;
   const company = jobDetails.company || 'Target Company';
   const role = jobDetails.role || 'Software Engineer';
@@ -88,6 +95,11 @@ const sendConfirmationEmail = async (userEmail, jobDetails) => {
  * Send cold email directly to company recruiter
  */
 const sendColdEmailToRecruiter = async (recruiterEmail, applicantName, company, role, emailBody) => {
+  if (!transporter) {
+    console.warn('[MAILER] EMAIL_USER/EMAIL_PASS not configured; skipping cold email.');
+    return { success: false, error: 'Email credentials not configured' };
+  }
+
   const recipient = recruiterEmail || 'recruiter@company.com';
   
   const mailOptions = {
