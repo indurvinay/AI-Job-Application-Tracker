@@ -41,7 +41,11 @@ ATS_WEIGHTS: Dict[str, int] = {
 assert sum(ATS_WEIGHTS.values()) == 100
 
 EMAIL_RE = re.compile(r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b")
-PHONE_RE = re.compile(r"(?:\+?\d{1,3}[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?)\d{3}[-.\s]?\d{4}\b")
+# Matches Indian (+91 98765 43210, 98765 43210, 9876543210), US/CA, UK (+44 20 7946 0958),
+# and common international phone formats (10 to 15 total digits, bounded against long IDs).
+PHONE_RE = re.compile(
+    r"(?<!\d)(?:\+\d{1,3}[-.\s]?)?(?:\(\d{2,4}\)[-.\s]?|\d{2,5}[-.\s]?)\d{3,5}[-.\s]?\d{4,5}(?!\d)"
+)
 LINKEDIN_RE = re.compile(r"linkedin\.com/in/[a-zA-Z0-9_-]+", re.IGNORECASE)
 GITHUB_RE = re.compile(r"github\.com/[a-zA-Z0-9_-]+", re.IGNORECASE)
 
@@ -60,18 +64,39 @@ SUMMARY_HEADING_RE = re.compile(r"(?im)^\s*(?:professional\s+summary|summary|obj
 
 
 def tokenize(text: str) -> List[str]:
-    return [
-        t for t in re.findall(r"[a-zA-Z][a-zA-Z0-9+#.-]{1,}", (text or "").lower())
-        if t not in STOPWORDS and len(t) >= 2
-    ]
+    """
+    Tokenize technical resume/JD text:
+    - Keeps internal punctuation for tech terms like node.js, c++, c#.
+    - Strips leading/trailing punctuation (e.g. 'node.js.' -> 'node.js', 'go.' -> 'go').
+    - Preserves standalone uppercase 'R' (the programming language) as 'r',
+      while ignoring lowercase 'r' prose typos.
+    """
+    tokens: List[str] = []
+    for raw in re.findall(r"(?<![A-Za-z0-9])[A-Za-z][A-Za-z0-9+#.-]*", text or ""):
+        cleaned_case = raw.strip(".,;:!?()-")
+        if not cleaned_case:
+            continue
+        if cleaned_case == "R":
+            tokens.append("r")
+            continue
+        tok = cleaned_case.lower()
+        if len(tok) >= 2 and tok not in STOPWORDS:
+            tokens.append(tok)
+    return tokens
 
 
 def _detect_multi_column(page) -> bool:
     """
-    Detect a genuine vertical column gutter near the center of the page:
-    requires >= 6 vertical text bands that each contain words on both sides
-    of a shared central x-coordinate with a wide horizontal whitespace gap
-    (>= 40 pt) and no word crossing that column boundary.
+    Detect a genuine vertical column gutter without flagging single-column pages
+    that have right-aligned dates/locations:
+    1. Group words into 14 pt horizontal bands.
+    2. Find horizontal gaps >= 30 pt inside central range [0.25w, 0.75w].
+    3. Compute median gutter x-coordinate and count aligned gutter bands
+       (>= 6 required).
+    4. Require substantial text on BOTH sides of the gutter (>= 15 words each
+       across aligned bands) so narrow right-aligned date columns do not trigger.
+    5. Require continuous crossing bands (prose bridging across the gutter with
+       no >= 30 pt gap) to be <= 35% of aligned gutter bands.
     """
     try:
         words = page.extract_words() or []
@@ -83,11 +108,12 @@ def _detect_multi_column(page) -> bool:
             band = int(round(w.get("top", 0) / 14.0))
             bands.setdefault(band, []).append(w)
 
-        lo = page.width * 0.35
-        hi = page.width * 0.65
-        gutter_x_hits: List[float] = []
+        lo = page.width * 0.25
+        hi = page.width * 0.75
+        min_gap = 30.0
+        gutter_x_hits: List[Tuple[int, float]] = []
 
-        for band_words in bands.values():
+        for band_id, band_words in bands.items():
             if len(band_words) < 2:
                 continue
             ordered = sorted(band_words, key=lambda item: item.get("x0", 0))
@@ -95,18 +121,50 @@ def _detect_multi_column(page) -> bool:
                 gap_start = a.get("x1", 0)
                 gap_end = b.get("x0", 0)
                 gap = gap_end - gap_start
-                if gap >= 40.0 and gap_start <= hi and gap_end >= lo:
-                    gutter_x_hits.append((gap_start + gap_end) / 2.0)
+                if gap >= min_gap and gap_start <= hi and gap_end >= lo:
+                    gutter_x_hits.append((band_id, (gap_start + gap_end) / 2.0))
                     break
 
         if len(gutter_x_hits) < 6:
             return False
 
-        # Check that gaps align roughly vertically (within +/- 35 pt of median gutter)
-        gutter_x_hits.sort()
-        median_x = gutter_x_hits[len(gutter_x_hits) // 2]
-        aligned = sum(1 for gx in gutter_x_hits if abs(gx - median_x) <= 35.0)
-        return aligned >= 6
+        gxs = sorted(gx for _, gx in gutter_x_hits)
+        median_x = gxs[len(gxs) // 2]
+        aligned_band_ids = [bid for bid, gx in gutter_x_hits if abs(gx - median_x) <= 35.0]
+        if len(aligned_band_ids) < 6:
+            return False
+
+        left_words = 0
+        right_words = 0
+        for bid in aligned_band_ids:
+            for w in bands[bid]:
+                cx = (w.get("x0", 0) + w.get("x1", 0)) / 2.0
+                if cx < median_x:
+                    left_words += 1
+                else:
+                    right_words += 1
+
+        if left_words < 15 or right_words < 15:
+            return False
+
+        # Count bands whose prose bridges continuously across median_x
+        aligned_set = set(aligned_band_ids)
+        crossing_bands = 0
+        for bid, band_words in bands.items():
+            if bid in aligned_set:
+                continue
+            ordered = sorted(band_words, key=lambda item: item.get("x0", 0))
+            if not ordered:
+                continue
+            span_start = ordered[0].get("x0", 0)
+            span_end = ordered[-1].get("x1", 0)
+            if span_start < median_x - 20 and span_end > median_x + 20:
+                crossing_bands += 1
+
+        if crossing_bands > 0.35 * len(aligned_band_ids):
+            return False
+
+        return True
     except Exception:
         return False
 

@@ -8,12 +8,13 @@ NexusJob AI FastAPI Microservice
 
 from __future__ import annotations
 
+import hmac
 import json
 import os
-from typing import List, Literal, Optional
+from typing import List, Literal, Optional, Tuple
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -31,8 +32,17 @@ load_dotenv()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.6-flash").strip()
-GEMINI_EMBED_MODEL = os.getenv("GEMINI_EMBED_MODEL", "text-embedding-004").strip()
+GEMINI_EMBED_MODEL = os.getenv("GEMINI_EMBED_MODEL", "gemini-embedding-2").strip()
+SERVICE_API_KEY = os.getenv("SERVICE_API_KEY", "").strip()
 MAX_PDF_BYTES = 5 * 1024 * 1024
+
+
+def verify_service_key(x_service_key: Optional[str] = Header(default=None)):
+    """Require shared X-Service-Key between Express and FastAPI when SERVICE_API_KEY is configured."""
+    if not SERVICE_API_KEY:
+        return
+    if not x_service_key or not hmac.compare_digest(x_service_key, SERVICE_API_KEY):
+        raise HTTPException(status_code=401, detail="Invalid or missing X-Service-Key.")
 
 # Lazy initialization using modern google-genai SDK
 _genai_client = None
@@ -119,9 +129,13 @@ def _strip_code_fences(raw: str) -> str:
     return text.strip()
 
 
-def _try_embedding_cosine(resume_text: str, jd_text: str) -> Optional[float]:
-    if not _genai_client or not resume_text.strip() or not jd_text.strip():
-        return None
+def _try_embedding_cosine(resume_text: str, jd_text: str) -> Tuple[Optional[float], str]:
+    if not GEMINI_API_KEY:
+        return None, "unconfigured"
+    if not _genai_client:
+        return None, f"error: client init failed ({_genai_import_error})"
+    if not resume_text.strip() or not jd_text.strip():
+        return None, "error: empty text"
     try:
         resp = _genai_client.models.embed_content(
             model=GEMINI_EMBED_MODEL,
@@ -129,12 +143,12 @@ def _try_embedding_cosine(resume_text: str, jd_text: str) -> Optional[float]:
         )
         embeddings = getattr(resp, "embeddings", None)
         if not embeddings or len(embeddings) < 2:
-            return None
+            return None, "error: missing embeddings in response"
         v1 = list(embeddings[0].values)
         v2 = list(embeddings[1].values)
-        return round(100.0 * cosine_similarity(v1, v2), 2)
-    except Exception:
-        return None
+        return round(100.0 * cosine_similarity(v1, v2), 2), "ok"
+    except Exception as exc:
+        return None, f"error: {exc}"
 
 
 def _try_llm_json(prompt: str, schema_cls):
@@ -154,11 +168,13 @@ def read_root():
     return {
         "status": "online",
         "model": GEMINI_MODEL,
+        "embed_model": GEMINI_EMBED_MODEL,
         "ai_configured": _genai_client is not None,
+        "service_key_required": bool(SERVICE_API_KEY),
     }
 
 
-@app.post("/ats-check")
+@app.post("/ats-check", dependencies=[Depends(verify_service_key)])
 async def ats_check_endpoint(resume: UploadFile = File(...)):
     pdf_info = await _read_optional_pdf_text(resume)
     assert pdf_info is not None
@@ -172,7 +188,7 @@ async def ats_check_endpoint(resume: UploadFile = File(...)):
     )
 
 
-@app.post("/analyze")
+@app.post("/analyze", dependencies=[Depends(verify_service_key)])
 async def analyze_job(
     job_description: str = Form(...),
     resume: Optional[UploadFile] = File(None),
@@ -200,7 +216,7 @@ async def analyze_job(
 
     keyword_score, matched_kw, missing_kw = compute_keyword_overlap(extracted_text, job_description)
     tfidf_score = compute_tfidf_cosine(extracted_text, job_description)
-    embedding_score = _try_embedding_cosine(extracted_text, job_description)
+    embedding_score, embedding_status = _try_embedding_cosine(extracted_text, job_description)
 
     llm_output: Optional[AnalysisLLMOutput] = None
     llm_error: Optional[str] = None
@@ -235,11 +251,13 @@ async def analyze_job(
         "suggestions": llm_output.suggestions if llm_output else [],
         "strengths": llm_output.strengths if llm_output else [],
         "llm_status": "ok" if llm_output else (f"unavailable: {llm_error}" if llm_error else "unconfigured"),
+        "embedding_status": embedding_status,
+        "embed_model": GEMINI_EMBED_MODEL if embedding_score is not None else None,
         "model": GEMINI_MODEL if llm_output else None,
     }
 
 
-@app.post("/cover-letter")
+@app.post("/cover-letter", dependencies=[Depends(verify_service_key)])
 async def generate_cover_letter(
     job_description: str = Form(""),
     company: str = Form(""),
@@ -277,7 +295,7 @@ async def generate_cover_letter(
         raise HTTPException(status_code=503, detail=f"AI unavailable: {exc}")
 
 
-@app.post("/interview-prep")
+@app.post("/interview-prep", dependencies=[Depends(verify_service_key)])
 async def interview_prep(
     job_description: str = Form(""),
     company: str = Form(""),
@@ -307,7 +325,7 @@ async def interview_prep(
         raise HTTPException(status_code=503, detail=f"AI unavailable: {exc}")
 
 
-@app.post("/cold-email")
+@app.post("/cold-email", dependencies=[Depends(verify_service_key)])
 async def cold_email(
     job_description: str = Form(""),
     company: str = Form(""),

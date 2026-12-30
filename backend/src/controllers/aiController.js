@@ -41,8 +41,12 @@ const buildMultipart = (resumeFile, fields = {}) => {
 };
 
 const forwardToAiService = async (path, formData) => {
+  const headers = formData.getHeaders();
+  if (process.env.SERVICE_API_KEY) {
+    headers['X-Service-Key'] = process.env.SERVICE_API_KEY;
+  }
   return axios.post(`${AI_SERVICE_URL}${path}`, formData, {
-    headers: formData.getHeaders(),
+    headers,
     timeout: AI_SERVICE_TIMEOUT_MS,
   });
 };
