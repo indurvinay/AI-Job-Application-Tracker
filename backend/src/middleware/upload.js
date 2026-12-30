@@ -10,7 +10,10 @@ const fileFilter = (req, file, cb) => {
   if (file.mimetype === 'application/pdf') {
     cb(null, true);
   } else {
-    cb(new Error('Only PDF files are allowed!'), false);
+    const err = new Error('Only PDF files are allowed!');
+    err.code = 'INVALID_FILE_TYPE';
+    err.statusCode = 400;
+    cb(err, false);
   }
 };
 
@@ -23,5 +26,23 @@ const upload = multer({
   },
 });
 
+const uploadErrorHandler = (err, req, res, next) => {
+  if (!err) return next();
+  if (err instanceof multer.MulterError) {
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(413).json({ error: 'PDF file exceeds 5 MB limit.' });
+    }
+    return res.status(400).json({ error: err.message });
+  }
+  if (err.code === 'INVALID_FILE_TYPE') {
+    return res.status(400).json({ error: err.message || 'Only PDF files are allowed!' });
+  }
+  if (err.message === 'Origin not allowed by CORS policy') {
+    return res.status(403).json({ error: err.message });
+  }
+  return next(err);
+};
+
 module.exports = upload;
 module.exports.MAX_UPLOAD_BYTES = MAX_UPLOAD_BYTES;
+module.exports.uploadErrorHandler = uploadErrorHandler;

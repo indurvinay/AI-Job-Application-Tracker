@@ -8,6 +8,7 @@ const aiRoutes = require('./routes/aiRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 const { startCronJobs } = require('./jobs/reminderCron');
 const { createRateLimiter } = require('./middleware/rateLimit');
+const { uploadErrorHandler } = require('./middleware/upload');
 
 dotenv.config();
 
@@ -40,15 +41,18 @@ app.use(
 );
 app.use(express.json({ limit: '1mb' }));
 
-// Rate limiters
+// Rate limiters (configurable via env for documented evaluation runs only)
+const authRateMax = Number.parseInt(process.env.RATE_LIMIT_AUTH_MAX || '30', 10);
+const aiRateMax = Number.parseInt(process.env.RATE_LIMIT_AI_MAX || '60', 10);
+
 const authLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
-  max: 30,
+  max: authRateMax,
   message: 'Too many authentication attempts. Please try again in 15 minutes.',
 });
 const aiLimiter = createRateLimiter({
   windowMs: 15 * 60 * 1000,
-  max: 60,
+  max: aiRateMax,
   message: 'Too many AI requests. Please wait a few minutes before retrying.',
 });
 
@@ -66,6 +70,9 @@ app.get('/api/health', (_req, res) => {
 app.get('/', (_req, res) => {
   res.send('NexusJob AI Career Suite API is running!');
 });
+
+// Explicit upload / CORS error handler (returns 400/413/403 instead of 500)
+app.use(uploadErrorHandler);
 
 // Start server on Render, GAE, Docker, or local (except Vercel serverless functions)
 const PORT = process.env.PORT || 5000;

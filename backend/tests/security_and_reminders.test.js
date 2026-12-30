@@ -5,6 +5,8 @@ const jwt = require('jsonwebtoken');
 const protect = require('../src/middleware/auth');
 const { createRateLimiter } = require('../src/middleware/rateLimit');
 const { runFollowUpSweep } = require('../src/jobs/reminderCron');
+const { uploadErrorHandler } = require('../src/middleware/upload');
+const multer = require('multer');
 
 const mockRes = () => {
   const res = { statusCode: 200, body: null, headers: {} };
@@ -136,4 +138,26 @@ test('reminder sweep sends once after 7 days and skips duplicates', async () => 
   assert.deepEqual(second, { checked: 0, sent: 0 });
   assert.equal(emailsSent.length, 1);
   assert.equal(reminders.length, 1);
+});
+
+test('uploadErrorHandler returns 413 for oversized PDF and 400 for non-PDF (never 500)', () => {
+  const sizeErr = new multer.MulterError('LIMIT_FILE_SIZE');
+  const resSize = mockRes();
+  let nextCalled = false;
+  uploadErrorHandler(sizeErr, {}, resSize, () => { nextCalled = true; });
+  assert.equal(nextCalled, false);
+  assert.equal(resSize.statusCode, 413);
+
+  const typeErr = new Error('Only PDF files are allowed!');
+  typeErr.code = 'INVALID_FILE_TYPE';
+  const resType = mockRes();
+  uploadErrorHandler(typeErr, {}, resType, () => { nextCalled = true; });
+  assert.equal(nextCalled, false);
+  assert.equal(resType.statusCode, 400);
+
+  const corsErr = new Error('Origin not allowed by CORS policy');
+  const resCors = mockRes();
+  uploadErrorHandler(corsErr, {}, resCors, () => { nextCalled = true; });
+  assert.equal(nextCalled, false);
+  assert.equal(resCors.statusCode, 403);
 });
