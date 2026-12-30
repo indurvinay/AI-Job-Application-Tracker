@@ -68,26 +68,45 @@ def tokenize(text: str) -> List[str]:
 
 def _detect_multi_column(page) -> bool:
     """
-    Lightweight layout heuristic: detects two distinct text columns when many
-    words start to the right of page midpoint alongside words on the left,
-    across overlapping vertical bands.
+    Detect a genuine vertical column gutter near the center of the page:
+    requires >= 6 vertical text bands that each contain words on both sides
+    of a shared central x-coordinate with a wide horizontal whitespace gap
+    (>= 40 pt) and no word crossing that column boundary.
     """
     try:
         words = page.extract_words() or []
         if len(words) < 25 or not page.width:
             return False
-        mid = page.width * 0.50
-        left_bands = set()
-        right_bands = set()
+
+        bands: Dict[int, List[dict]] = {}
         for w in words:
             band = int(round(w.get("top", 0) / 14.0))
-            x0 = w.get("x0", 0)
-            if x0 < mid - 25:
-                left_bands.add(band)
-            elif x0 > mid + 25:
-                right_bands.add(band)
-        overlap = left_bands & right_bands
-        return len(overlap) >= 6
+            bands.setdefault(band, []).append(w)
+
+        lo = page.width * 0.35
+        hi = page.width * 0.65
+        gutter_x_hits: List[float] = []
+
+        for band_words in bands.values():
+            if len(band_words) < 2:
+                continue
+            ordered = sorted(band_words, key=lambda item: item.get("x0", 0))
+            for a, b in zip(ordered, ordered[1:]):
+                gap_start = a.get("x1", 0)
+                gap_end = b.get("x0", 0)
+                gap = gap_end - gap_start
+                if gap >= 40.0 and gap_start <= hi and gap_end >= lo:
+                    gutter_x_hits.append((gap_start + gap_end) / 2.0)
+                    break
+
+        if len(gutter_x_hits) < 6:
+            return False
+
+        # Check that gaps align roughly vertically (within +/- 35 pt of median gutter)
+        gutter_x_hits.sort()
+        median_x = gutter_x_hits[len(gutter_x_hits) // 2]
+        aligned = sum(1 for gx in gutter_x_hits if abs(gx - median_x) <= 35.0)
+        return aligned >= 6
     except Exception:
         return False
 
