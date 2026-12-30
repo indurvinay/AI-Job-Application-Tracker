@@ -2,17 +2,17 @@ const express = require('express');
 const router = express.Router();
 const protect = require('../middleware/auth');
 const upload = require('../middleware/upload');
-const { 
-  analyzeApplication, 
-  generateCoverLetter, 
-  generateInterviewPrep, 
-  atsCheck, 
+const {
+  analyzeApplication,
+  generateCoverLetter,
+  generateInterviewPrep,
+  atsCheck,
   generateColdEmail,
-  autoApplyJob,
-  deleteApplication 
+  logApplication,
+  deleteApplication,
 } = require('../controllers/aiController');
 
-// Standalone & Detail Endpoints for 5 AI Tools (Express 5 & Node 24 Compatible)
+// All AI and email routes require strict JWT authentication (rate limited in index.js)
 router.post('/analyze', protect, upload.single('resume'), analyzeApplication);
 router.post('/analyze/:applicationId', protect, upload.single('resume'), analyzeApplication);
 
@@ -28,10 +28,9 @@ router.post('/ats-check/:applicationId', protect, upload.single('resume'), atsCh
 router.post('/cold-email', protect, upload.single('resume'), generateColdEmail);
 router.post('/cold-email/:applicationId', protect, upload.single('resume'), generateColdEmail);
 
-// Auto-Apply Autonomous Engine
-router.post('/auto-apply', protect, autoApplyJob);
+// Honest application logging endpoint (replaces simulated auto-apply)
+router.post('/log-application', protect, logApplication);
 
-// Delete Application
 router.delete('/:id', protect, deleteApplication);
 
 module.exports = router;

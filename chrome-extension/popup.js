@@ -28,10 +28,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const jobData = {
       company: document.getElementById('company').value,
       role: document.getElementById('jobTitle').value,
-      source: "LinkedIn",
-      status: "APPLIED",
+      status: "Applied",
       salary: "N/A",
-      jobUrl: document.getElementById('jobUrl').value
+      applicationLink: document.getElementById('jobUrl').value,
+      notes: "Saved from LinkedIn via Chrome extension."
     };
 
     saveBtn.disabled = true;

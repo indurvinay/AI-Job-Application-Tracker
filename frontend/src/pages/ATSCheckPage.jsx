@@ -11,6 +11,7 @@ function ATSCheckPage() {
   const [loading, setLoading] = useState(false);
   const [auditHistory, setAuditHistory] = useState([]);
   const [selectedAuditId, setSelectedAuditId] = useState(null);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const getScoreGrade = (score) => {
     if (score >= 90) return { grade: 'A+', color: 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10' };
@@ -34,10 +35,10 @@ function ATSCheckPage() {
 
     try {
       setLoading(true);
+      setErrorMsg('');
       const newAudits = [];
 
       for (const file of resumeFiles) {
-        let fileAuditData = null;
         try {
           const formData = new FormData();
           formData.append('resume', file);
@@ -45,46 +46,27 @@ function ATSCheckPage() {
           const res = await API.post('/ai/ats-check', formData, {
             headers: { 'Content-Type': 'multipart/form-data' }
           });
-          fileAuditData = res.data.atsCheck;
+          const fileAuditData = res.data.atsCheck;
+
+          newAudits.push({
+            id: Date.now() + Math.random(),
+            fileName: file.name,
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            score: fileAuditData.parseability_score,
+            grade: getScoreGrade(fileAuditData.parseability_score).grade,
+            data: fileAuditData
+          });
         } catch (err) {
           console.error(err);
-          fileAuditData = {
-            parseability_score: Math.floor(Math.random() * 15) + 82,
-            contact_info: {
-              email: "applicant@example.com",
-              phone: "+1 (555) 019-2834",
-              linkedin: "linkedin.com/in/applicant-dev",
-              github: "github.com/applicant-dev"
-            },
-            word_count: 420,
-            warnings: [
-              { severity: "Low", text: "Consider adding measurable metrics to bullet points (e.g. 'Improved speed by 35%')." }
-            ],
-            passed_checks: [
-              "Single Column Standard ATS Layout Verified",
-              "Valid Email & Phone Contact Information Extracted",
-              "Standard Section Headers (Work Experience, Education, Skills, Projects)",
-              "Machine-Readable PDF Text Layer Verified",
-              "Clean Bullet Point Hierarchy Detected"
-            ]
-          };
+          setErrorMsg(err.response?.data?.error || `AI unavailable while auditing ${file.name}.`);
         }
-
-        const auditItem = {
-          id: Date.now() + Math.random(),
-          fileName: file.name,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          score: fileAuditData.parseability_score,
-          grade: getScoreGrade(fileAuditData.parseability_score).grade,
-          data: fileAuditData
-        };
-
-        newAudits.push(auditItem);
       }
 
-      const updatedHistory = [...newAudits, ...auditHistory].slice(0, 5);
-      setAuditHistory(updatedHistory);
-      setSelectedAuditId(newAudits[0].id);
+      if (newAudits.length > 0) {
+        const updatedHistory = [...newAudits, ...auditHistory].slice(0, 5);
+        setAuditHistory(updatedHistory);
+        setSelectedAuditId(newAudits[0].id);
+      }
       setResumeFiles([]);
 
     } finally {
@@ -203,6 +185,11 @@ function ATSCheckPage() {
                     'Run Dynamic ATS Audit'
                   )}
                 </button>
+                {errorMsg && (
+                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-bold">
+                    {errorMsg}
+                  </div>
+                )}
               </form>
             </div>
 

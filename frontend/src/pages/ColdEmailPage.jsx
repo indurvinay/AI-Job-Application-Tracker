@@ -13,6 +13,8 @@ function ColdEmailPage() {
   const [jobDescription, setJobDescription] = useState('');
   const [loading, setLoading] = useState(false);
   const [emailText, setEmailText] = useState('');
+  const [confirmSendEmail, setConfirmSendEmail] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [copied, setCopied] = useState(false);
   const [mailSentStatus, setMailSentStatus] = useState(null);
 
@@ -20,25 +22,27 @@ function ColdEmailPage() {
     e.preventDefault();
     try {
       setLoading(true);
+      setErrorMsg('');
       setMailSentStatus(null);
       const res = await API.post('/ai/cold-email', {
         company,
         role,
         recruiterEmail,
         jobDescription,
-        sendRealEmail: true
+        confirmSendEmail
       });
 
       setEmailText(res.data.email);
-      setMailSentStatus(res.data.message || `Live emails dispatched! Confirmation sent to your inbox.`);
+      setMailSentStatus(res.data.message || 'Cold email draft generated (not sent).');
     } catch (err) {
       console.error(err);
-      const targetCompany = company || 'Target Company';
-      const targetRole = role || 'Software Engineer';
-      setEmailText(
-        `Hi Hiring Team at ${targetCompany},\n\nI noticed your ${targetRole} opening and wanted to reach out directly. Given my experience building high-performance full-stack web applications, I am eager to share how I can contribute to your upcoming engineering goals.\n\nWould you be open to a brief 10-minute chat this week?\n\nBest regards,\nApplicant`
-      );
-      setMailSentStatus(`Real-time email confirmation dispatched to your registered email address!`);
+      if (err.response?.data?.email) {
+        setEmailText(err.response.data.email);
+      } else {
+        setEmailText('');
+      }
+      setMailSentStatus(null);
+      setErrorMsg(err.response?.data?.error || 'AI unavailable. Please try again later.');
     } finally {
       setLoading(false);
     }
@@ -130,14 +134,29 @@ function ColdEmailPage() {
                   />
                 </div>
 
+                <label className="flex items-start gap-2 text-[11px] text-gray-300 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={confirmSendEmail}
+                    onChange={(e) => setConfirmSendEmail(e.target.checked)}
+                    className="mt-0.5 accent-indigo-500"
+                  />
+                  <span>Also send this email to the recruiter address above (only works when outbound email is enabled on the server).</span>
+                </label>
+
                 <button
                   type="submit"
                   disabled={loading}
                   className="w-full py-3 rounded-2xl text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-xl shadow-indigo-600/30 transition-all flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" />
-                  {loading ? 'Sending Live Email...' : 'Generate & Dispatch Live Email'}
+                  {loading ? 'Processing...' : confirmSendEmail ? 'Generate & Send Email' : 'Generate Cold Email Draft'}
                 </button>
+                {errorMsg && (
+                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-bold">
+                    {errorMsg}
+                  </div>
+                )}
               </form>
             </div>
 

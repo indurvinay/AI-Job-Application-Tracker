@@ -1,10 +1,11 @@
 const multer = require('multer');
 
-// We tell Multer to store the file temporarily in memory (RAM).
-// This is perfect because we need to send the file to Python AND Cloudinary at the same time!
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB max PDF size
+
+// Store uploads in memory so resumes are forwarded to FastAPI without hitting disk
 const storage = multer.memoryStorage();
 
-// Security: Only accept PDF files
+// Only accept PDF files
 const fileFilter = (req, file, cb) => {
   if (file.mimetype === 'application/pdf') {
     cb(null, true);
@@ -13,7 +14,14 @@ const fileFilter = (req, file, cb) => {
   }
 };
 
-// Create the final Multer upload tool
-const upload = multer({ storage, fileFilter });
+const upload = multer({
+  storage,
+  fileFilter,
+  limits: {
+    fileSize: MAX_UPLOAD_BYTES,
+    files: 1,
+  },
+});
 
 module.exports = upload;
+module.exports.MAX_UPLOAD_BYTES = MAX_UPLOAD_BYTES;
