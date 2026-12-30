@@ -39,3 +39,11 @@ prisma/dev.db-journal
 backend/prisma/dev.db
 backend/prisma/dev.db-journal
 dev.db
+
+# Nested/backup git data & private/reference documents
+.git_disabled/
+*.pdf
+prompt for AI job Application tracker.txt
+paper_for_job_application/
+benchmark/results_*.json
+benchmark/results_*.md
