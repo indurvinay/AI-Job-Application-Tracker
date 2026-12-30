@@ -12,28 +12,19 @@ function InterviewPrepPage() {
   const [jobDescription, setJobDescription] = useState('');
   const [loading, setLoading] = useState(false);
   const [prepData, setPrepData] = useState(null);
+  const [errorMsg, setErrorMsg] = useState('');
 
   const handleGenerate = async (e) => {
     e.preventDefault();
+    setErrorMsg('');
     try {
       setLoading(true);
       const res = await API.post('/ai/interview-prep', { company, role, jobDescription });
       setPrepData(res.data.interviewPrep);
     } catch (err) {
       console.error(err);
-      const cName = company || 'Target Company';
-      const rName = role || 'Full Stack Engineer';
-      setPrepData({
-        questions: [
-          { q: `Why do you want to join ${cName} as a ${rName}?`, tip: "Align your technical career aspirations with the company's product vision and scale." },
-          { q: "Describe a complex engineering challenge you solved in React/Node.js.", tip: "Use the STAR method: Situation, Task, Action, Result with quantifiable metrics." },
-          { q: "How do you ensure application performance and zero downtime?", tip: "Discuss query optimization, caching strategies, and automated testing." },
-          { q: "How do you handle ambiguous project requirements?", tip: "Show initiative: clarify objectives, draft architecture proposals, and iterate." },
-          { q: "What is your approach to system design and code maintainability?", tip: "Emphasize modular components, clean API design, and thorough documentation." }
-        ],
-        skills: ["React 19 & Component Architecture", "Node.js & Express REST APIs", "Database Optimization & Prisma", "System Security & JWT", "Automated Testing"],
-        linkedinTips: `Headline: '${rName} | React & Node.js Specialist'. Feature your top project repos with live preview links.`
-      });
+      setPrepData(null);
+      setErrorMsg(err.response?.data?.error || 'AI unavailable. Please try again later.');
     } finally {
       setLoading(false);
     }
@@ -115,6 +106,11 @@ function InterviewPrepPage() {
                 >
                   {loading ? 'Generating Interview Guide...' : 'Generate Interview Prep Guide'}
                 </button>
+                {errorMsg && (
+                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-bold">
+                    {errorMsg}
+                  </div>
+                )}
               </form>
             </div>
 

@@ -13,21 +13,20 @@ function CoverLetterPage() {
   const [tone, setTone] = useState('professional');
   const [loading, setLoading] = useState(false);
   const [coverLetter, setCoverLetter] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
   const [copied, setCopied] = useState(false);
 
   const handleGenerate = async (e) => {
     e.preventDefault();
+    setErrorMsg('');
     try {
       setLoading(true);
       const res = await API.post('/ai/cover-letter', { company, role, jobDescription, tone });
       setCoverLetter(res.data.coverLetter);
     } catch (err) {
       console.error(err);
-      const targetCompany = company || 'Hiring Team';
-      const targetRole = role || 'Software Engineer';
-      setCoverLetter(
-        `Dear Hiring Manager at ${targetCompany},\n\nI am writing to express my strong interest in the ${targetRole} position. With my extensive background in full-stack web application development and modern JavaScript architecture, I am eager to make an immediate impact on your team.\n\nKey Qualifications:\n- Deep expertise in React, Node.js, and scalable REST API development.\n- Proven ability to ship user-centric, high-performance web applications.\n- Strong problem-solving mindset and passion for continuous engineering excellence.\n\nThank you for considering my application. I look forward to discussing how my experience aligns with ${targetCompany}'s goals.\n\nSincerely,\nApplicant`
-      );
+      setCoverLetter('');
+      setErrorMsg(err.response?.data?.error || 'AI unavailable. Please try again later.');
     } finally {
       setLoading(false);
     }
@@ -128,6 +127,11 @@ function CoverLetterPage() {
                 >
                   {loading ? 'Generating Cover Letter...' : 'Generate Tailored Cover Letter'}
                 </button>
+                {errorMsg && (
+                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-bold">
+                    {errorMsg}
+                  </div>
+                )}
               </form>
             </div>
 

@@ -108,8 +108,8 @@ function ApplicationDetail() {
       alert('AI Resume Analysis Complete!');
     } catch (err) {
       console.error(err);
-      alert('Analysis failed. Ensure Python AI service is running or check server logs.');
-    } fontFinally: {
+      alert(err.response?.data?.error || 'AI unavailable. Please try again later.');
+    } finally {
       setAnalyzing(false);
     }
   };
@@ -132,10 +132,7 @@ function ApplicationDetail() {
       setCoverLetter(res.data.coverLetter);
     } catch (err) {
       console.error(err);
-      // Fallback AI Cover Letter mockup if server endpoint is offline
-      setCoverLetter(
-        `Dear Hiring Team at ${application.company},\n\nI am writing to express my strong interest in the ${application.role} position. With my extensive technical background and proven track record of shipping scalable applications, I am confident in my ability to make an immediate impact on your team.\n\nKey Qualifications:\n- Deep hands-on experience in full-stack architecture, React, and RESTful APIs.\n- Track record of delivering user-centric, high-performance web applications.\n- Strong problem-solving mindset and passion for continuous innovation.\n\nThank you for considering my application. I look forward to the opportunity to discuss how my skills align with ${application.company}'s goals.\n\nSincerely,\nApplicant`
-      );
+      alert(err.response?.data?.error || 'AI unavailable. Could not generate cover letter.');
     } finally {
       setGenCoverLoading(false);
     }
@@ -154,9 +151,7 @@ function ApplicationDetail() {
       setColdEmail(res.data.coldEmail);
     } catch (err) {
       console.error(err);
-      setColdEmail(
-        `Hi Hiring Team at ${application.company},\n\nI noticed the ${application.role} opening on your engineering team and wanted to reach out directly. Given my experience building scalable full-stack applications, I am eager to share how I can contribute to your upcoming projects.\n\nWould you have 10 minutes for a brief chat this week?\n\nBest regards,\nApplicant`
-      );
+      alert(err.response?.data?.error || 'AI unavailable. Could not generate cold email.');
     } finally {
       setGenEmailLoading(false);
     }
@@ -175,15 +170,7 @@ function ApplicationDetail() {
       setInterviewPrep(res.data.interviewPrep);
     } catch (err) {
       console.error(err);
-      setInterviewPrep({
-        questions: [
-          { q: `Why do you want to work as a ${application.role} at ${application.company}?`, tip: "Align your personal career goals with the company's mission and recent product announcements." },
-          { q: "Describe a complex technical challenge you solved using React/Node.js.", tip: "Use the STAR method: Situation, Task, Action, Result with metric proof." },
-          { q: "How do you optimize web app performance under high traffic loads?", tip: "Mention caching, code-splitting, WebGL optimization, and efficient state management." }
-        ],
-        skills: ["React 19 & State Management", "Node.js & Prisma ORM", "WebGL / Three.js 3D Graphics", "API Security & JWT", "System Architecture"],
-        linkedinTips: "Headline: 'Full Stack Engineer | React & Node.js Specialist'. Feature top projects with live demo video links."
-      });
+      alert(err.response?.data?.error || 'AI unavailable. Could not generate interview prep.');
     } finally {
       setGenInterviewLoading(false);
     }

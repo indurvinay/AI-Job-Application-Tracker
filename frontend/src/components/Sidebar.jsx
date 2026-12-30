@@ -19,7 +19,7 @@ const Sidebar = () => {
 
   const navItems = [
     { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
-    { label: 'Auto-Apply Engine', path: '/auto-apply', icon: Bot, badge: 'AUTO' },
+    { label: 'Log Application', path: '/auto-apply', icon: Bot },
     { label: 'Kanban Board', path: '/board', icon: Kanban },
     { label: 'AI Match Analyzer', path: '/ai-analysis', icon: Sparkles },
     { label: 'Cover Letter Studio', path: '/cover-letter', icon: FileText },
@@ -67,14 +67,14 @@ const Sidebar = () => {
           </nav>
         </div>
 
-        {/* AI Copilot Status Card */}
+        {/* Status Card */}
         <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-950/40 via-purple-950/20 to-gray-900/60 border border-indigo-500/20 relative overflow-hidden group">
           <div className="flex items-center gap-2 text-indigo-400 mb-2 font-bold text-xs">
             <Sparkles className="w-4 h-4 text-indigo-300" />
-            <span>Real-Time Mailer Active</span>
+            <span>Follow-Up Reminders</span>
           </div>
           <p className="text-xs text-gray-300 leading-relaxed font-medium">
-            Nodemailer dispatches live confirmation emails to your inbox on every auto-apply!
+            Scheduled checks remind you to follow up on Applied jobs after 7 days. Outbound email stays off unless enabled on the server.
           </p>
         </div>
       </div>

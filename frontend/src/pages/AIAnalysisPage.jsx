@@ -12,19 +12,25 @@ function AIAnalysisPage() {
   const [jobDescription, setJobDescription] = useState('');
   const [analyzing, setAnalyzing] = useState(false);
   const [result, setResult] = useState(null);
+  const [errorMsg, setErrorMsg] = useState('');
   const [copiedChanges, setCopiedChanges] = useState(false);
 
   const handleRunAnalysis = async (e) => {
     e.preventDefault();
-    if (!jobDescription) {
-      alert('Please paste the Job Description text.');
+    setErrorMsg('');
+    if (!resumeFile) {
+      setErrorMsg('Please upload a PDF resume.');
+      return;
+    }
+    if (!jobDescription.trim()) {
+      setErrorMsg('Please paste the Job Description text.');
       return;
     }
 
     try {
       setAnalyzing(true);
       const formData = new FormData();
-      if (resumeFile) formData.append('resume', resumeFile);
+      formData.append('resume', resumeFile);
       formData.append('jobDescription', jobDescription);
 
       const res = await API.post('/ai/analyze', formData, {
@@ -34,26 +40,8 @@ function AIAnalysisPage() {
       setResult(res.data.aiAnalysis);
     } catch (err) {
       console.error(err);
-      setResult({
-        match_score: 91,
-        missing_skills: ["Docker Containerization", "GraphQL APIs", "Kubernetes", "System Design"],
-        required_resume_changes: [
-          "Rewrite summary header: 'Senior Engineer specializing in React 19, high-throughput Node.js APIs, and REST architecture.'",
-          "Under Work Experience, add bullet: 'Architected scalable web interfaces reducing page load latency by 38%.'",
-          "Under Technical Skills section, add missing keywords: GraphQL, Docker, CI/CD Pipelines, and System Architecture.",
-          "Quantify project achievements with explicit metrics matching target Job Description requirements."
-        ],
-        suggestions: [
-          "Highlight hands-on React 19 architecture in summary",
-          "Quantify bullet points with metric percentages (e.g. improved speed by 40%)",
-          "Include explicit keywords matching target job description"
-        ],
-        strengths: [
-          "Strong modern JavaScript & React framework architecture",
-          "Proven REST API & SQL database integration",
-          "High attention to visual polish and real-world performance"
-        ]
-      });
+      setResult(null);
+      setErrorMsg(err.response?.data?.error || 'AI unavailable. Please try again later.');
     } finally {
       setAnalyzing(false);
     }
@@ -116,14 +104,20 @@ function AIAnalysisPage() {
                 </h2>
 
                 <div>
-                  <label className="text-xs font-bold text-gray-400 block mb-1">PDF Resume (Optional)</label>
+                  <label className="text-xs font-bold text-gray-400 block mb-1">PDF Resume (Required)</label>
                   <input
                     type="file"
                     accept=".pdf"
+                    required
                     onChange={(e) => setResumeFile(e.target.files[0])}
                     className="w-full text-xs text-gray-300 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500"
                   />
                 </div>
+                {errorMsg && (
+                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-bold">
+                    {errorMsg}
+                  </div>
+                )}
 
                 <div>
                   <label className="text-xs font-bold text-gray-400 block mb-1">Job Description Text</label>

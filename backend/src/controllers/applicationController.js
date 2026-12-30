@@ -28,7 +28,10 @@ const createApplication = async (req, res) => {
       return res.status(400).json({ error: 'Company and Role are required.' });
     }
 
-    const safeStatus = VALID_STATUSES.has(status) ? status : 'Applied';
+    if (status !== undefined && status !== null && status !== '' && !VALID_STATUSES.has(status)) {
+      return res.status(400).json({ error: 'Invalid status value. Allowed: Applied, Interview, Offer, Rejected.' });
+    }
+    const safeStatus = status || 'Applied';
 
     const application = await prisma.application.create({
       data: {
