@@ -1,0 +1,182 @@
+[
+  {
+    "pair_id": "P01",
+    "domain": "frontend",
+    "intended_fit_hidden_from_raters": 5
+  },
+  {
+    "pair_id": "P02",
+    "domain": "frontend",
+    "intended_fit_hidden_from_raters": 4
+  },
+  {
+    "pair_id": "P03",
+    "domain": "frontend",
+    "intended_fit_hidden_from_raters": 3
+  },
+  {
+    "pair_id": "P04",
+    "domain": "frontend",
+    "intended_fit_hidden_from_raters": 2
+  },
+  {
+    "pair_id": "P05",
+    "domain": "frontend",
+    "intended_fit_hidden_from_raters": 1
+  },
+  {
+    "pair_id": "P06",
+    "domain": "frontend",
+    "intended_fit_hidden_from_raters": 1
+  },
+  {
+    "pair_id": "P07",
+    "domain": "backend_python",
+    "intended_fit_hidden_from_raters": 5
+  },
+  {
+    "pair_id": "P08",
+    "domain": "backend_python",
+    "intended_fit_hidden_from_raters": 4
+  },
+  {
+    "pair_id": "P09",
+    "domain": "backend_python",
+    "intended_fit_hidden_from_raters": 3
+  },
+  {
+    "pair_id": "P10",
+    "domain": "backend_python",
+    "intended_fit_hidden_from_raters": 2
+  },
+  {
+    "pair_id": "P11",
+    "domain": "backend_python",
+    "intended_fit_hidden_from_raters": 1
+  },
+  {
+    "pair_id": "P12",
+    "domain": "backend_python",
+    "intended_fit_hidden_from_raters": 1
+  },
+  {
+    "pair_id": "P13",
+    "domain": "data_ml",
+    "intended_fit_hidden_from_raters": 5
+  },
+  {
+    "pair_id": "P14",
+    "domain": "data_ml",
+    "intended_fit_hidden_from_raters": 4
+  },
+  {
+    "pair_id": "P15",
+    "domain": "data_ml",
+    "intended_fit_hidden_from_raters": 3
+  },
+  {
+    "pair_id": "P16",
+    "domain": "data_ml",
+    "intended_fit_hidden_from_raters": 2
+  },
+  {
+    "pair_id": "P17",
+    "domain": "data_ml",
+    "intended_fit_hidden_from_raters": 1
+  },
+  {
+    "pair_id": "P18",
+    "domain": "data_ml",
+    "intended_fit_hidden_from_raters": 1
+  },
+  {
+    "pair_id": "P19",
+    "domain": "devops_cloud",
+    "intended_fit_hidden_from_raters": 5
+  },
+  {
+    "pair_id": "P20",
+    "domain": "devops_cloud",
+    "intended_fit_hidden_from_raters": 4
+  },
+  {
+    "pair_id": "P21",
+    "domain": "devops_cloud",
+    "intended_fit_hidden_from_raters": 3
+  },
+  {
+    "pair_id": "P22",
+    "domain": "devops_cloud",
+    "intended_fit_hidden_from_raters": 2
+  },
+  {
+    "pair_id": "P23",
+    "domain": "devops_cloud",
+    "intended_fit_hidden_from_raters": 1
+  },
+  {
+    "pair_id": "P24",
+    "domain": "devops_cloud",
+    "intended_fit_hidden_from_raters": 1
+  },
+  {
+    "pair_id": "P25",
+    "domain": "qa_testing",
+    "intended_fit_hidden_from_raters": 5
+  },
+  {
+    "pair_id": "P26",
+    "domain": "qa_testing",
+    "intended_fit_hidden_from_raters": 4
+  },
+  {
+    "pair_id": "P27",
+    "domain": "qa_testing",
+    "intended_fit_hidden_from_raters": 3
+  },
+  {
+    "pair_id": "P28",
+    "domain": "qa_testing",
+    "intended_fit_hidden_from_raters": 2
+  },
+  {
+    "pair_id": "P29",
+    "domain": "qa_testing",
+    "intended_fit_hidden_from_raters": 1
+  },
+  {
+    "pair_id": "P30",
+    "domain": "qa_testing",
+    "intended_fit_hidden_from_raters": 1
+  },
+  {
+    "pair_id": "P31",
+    "domain": "product_non_cs",
+    "intended_fit_hidden_from_raters": 5
+  },
+  {
+    "pair_id": "P32",
+    "domain": "product_non_cs",
+    "intended_fit_hidden_from_raters": 4
+  },
+  {
+    "pair_id": "P33",
+    "domain": "product_non_cs",
+    "intended_fit_hidden_from_raters": 3
+  },
+  {
+    "pair_id": "P34",
+    "domain": "product_non_cs",
+    "intended_fit_hidden_from_raters": 2
+  },
+  {
+    "pair_id": "P35",
+    "domain": "product_non_cs",
+    "intended_fit_hidden_from_raters": 1
+  },
+  {
+    "pair_id": "P36",
+    "domain": "product_non_cs",
+    "intended_fit_hidden_from_raters": 1
+  }
+]

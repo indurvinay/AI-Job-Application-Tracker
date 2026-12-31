@@ -1,0 +1,331 @@
+{
+  "total_pdfs": 100,
+  "multi_column_word_count_audit": [
+    {
+      "case_id": "E1_089_MULTI_COLUMN_sidebar",
+      "word_count": 124,
+      "under_200_words": true,
+      "original_expected": "MULTI_COLUMN_DETECTED",
+      "predicted": "LOW_WORD_COUNT;MISSING_EDUCATION;MISSING_EXPERIENCE;MISSING_SKILLS;MULTI_COLUMN_DETECTED"
+    },
+    {
+      "case_id": "E1_090_MULTI_COLUMN_sidebar",
+      "word_count": 125,
+      "under_200_words": true,
+      "original_expected": "MULTI_COLUMN_DETECTED",
+      "predicted": "LOW_WORD_COUNT;MISSING_EDUCATION;MISSING_EXPERIENCE;MISSING_SKILLS;MULTI_COLUMN_DETECTED"
+    },
+    {
+      "case_id": "E1_091_MULTI_COLUMN_sidebar",
+      "word_count": 123,
+      "under_200_words": true,
+      "original_expected": "MULTI_COLUMN_DETECTED",
+      "predicted": "LOW_WORD_COUNT;MISSING_EDUCATION;MISSING_EXPERIENCE;MISSING_SKILLS;MULTI_COLUMN_DETECTED"
+    },
+    {
+      "case_id": "E1_092_MULTI_COLUMN_equal",
+      "word_count": 123,
+      "under_200_words": true,
+      "original_expected": "MULTI_COLUMN_DETECTED",
+      "predicted": "LOW_WORD_COUNT;MISSING_EDUCATION;MISSING_EXPERIENCE;MISSING_SKILLS;MULTI_COLUMN_DETECTED"
+    },
+    {
+      "case_id": "E1_093_MULTI_COLUMN_equal",
+      "word_count": 124,
+      "under_200_words": true,
+      "original_expected": "MULTI_COLUMN_DETECTED",
+      "predicted": "LOW_WORD_COUNT;MISSING_EDUCATION;MISSING_EXPERIENCE;MISSING_SKILLS;MULTI_COLUMN_DETECTED"
+    },
+    {
+      "case_id": "E1_094_MULTI_COLUMN_equal",
+      "word_count": 126,
+      "under_200_words": true,
+      "original_expected": "MULTI_COLUMN_DETECTED",
+      "predicted": "LOW_WORD_COUNT;MISSING_EDUCATION;MISSING_EXPERIENCE;MISSING_SKILLS;MULTI_COLUMN_DETECTED"
+    }
+  ],
+  "labelling_errors_found": 6,
+  "original": {
+    "exact_match_cases": 91,
+    "metrics_by_defect": {
+      "MISSING_EMAIL": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MISSING_PHONE": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MISSING_LINKEDIN": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MISSING_GITHUB": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MISSING_EXPERIENCE": {
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 88,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "MISSING_EDUCATION": {
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 88,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "MISSING_SKILLS": {
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 88,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "LOW_WORD_COUNT": {
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 88,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "HIGH_WORD_COUNT": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "TOO_LONG": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "TABLE_DETECTED": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 3,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "IMAGE_DETECTED": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MULTI_COLUMN_DETECTED": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "SCANNED_OR_UNREADABLE": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "micro": {
+      "tp": 81,
+      "fp": 24,
+      "fn": 3,
+      "tn": 1292,
+      "precision": 0.7714,
+      "recall": 0.9643,
+      "f1": 0.8571
+    },
+    "macro_f1": 0.881
+  },
+  "corrected_low_word_count_gt_only": {
+    "exact_match_cases": 91,
+    "metrics_by_defect": {
+      "MISSING_EMAIL": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MISSING_PHONE": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MISSING_LINKEDIN": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MISSING_GITHUB": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MISSING_EXPERIENCE": {
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 88,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "MISSING_EDUCATION": {
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 88,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "MISSING_SKILLS": {
+        "tp": 6,
+        "fp": 6,
+        "fn": 0,
+        "tn": 88,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "LOW_WORD_COUNT": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 88,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "HIGH_WORD_COUNT": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "TOO_LONG": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "TABLE_DETECTED": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 3,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "IMAGE_DETECTED": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "MULTI_COLUMN_DETECTED": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "SCANNED_OR_UNREADABLE": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "tn": 94,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "micro": {
+      "tp": 87,
+      "fp": 18,
+      "fn": 3,
+      "tn": 1292,
+      "precision": 0.8286,
+      "recall": 0.9667,
+      "f1": 0.8923
+    },
+    "macro_f1": 0.9048
+  },
+  "note": "Only LOW_WORD_COUNT ground-truth was corrected on the 6 multi-column PDFs whose actual word counts are <200. MISSING_EXPERIENCE, MISSING_EDUCATION, and MISSING_SKILLS remain counted as false positives (real parser/heading-merging limitation)."
+}

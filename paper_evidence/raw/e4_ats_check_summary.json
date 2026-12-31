@@ -1,0 +1,45 @@
+{
+  "experiment": "E4_ats_check_only",
+  "path_tested": "Client -> Express 5 (JWT) -> FastAPI (X-Service-Key) -> pdfplumber",
+  "gemini_calls_made": 0,
+  "test_rate_limit_ai_max": 1000,
+  "production_rate_limit_ai_max": 60,
+  "initial_10_note": "first 10 calls after one boot (NOT cold starts; report median and max, NOT p95).",
+  "queueing_explanation_status": "UNTESTED — single-worker synchronous pdfplumber hypothesis has not been tested against multi-worker Uvicorn.",
+  "initial_10": {
+    "n": 10,
+    "error_rate_pct": 0.0,
+    "valid_json_rate_pct": 100.0,
+    "median_ms": 240.53,
+    "max_ms": 466.21
+  },
+  "warm_30_by_concurrency": {
+    "c1": {
+      "n": 30,
+      "error_rate_pct": 0.0,
+      "valid_json_rate_pct": 100.0,
+      "median_ms": 220.52,
+      "max_ms": 335.04,
+      "min_ms": 177.62,
+      "p95_ms": 273.0
+    },
+    "c5": {
+      "n": 30,
+      "error_rate_pct": 0.0,
+      "valid_json_rate_pct": 100.0,
+      "median_ms": 1033.48,
+      "max_ms": 1301.38,
+      "min_ms": 209.83,
+      "p95_ms": 1268.93
+    },
+    "c10": {
+      "n": 30,
+      "error_rate_pct": 0.0,
+      "valid_json_rate_pct": 100.0,
+      "median_ms": 2042.48,
+      "max_ms": 2332.24,
+      "min_ms": 241.96,
+      "p95_ms": 2181.25
+    }
+  }
+}

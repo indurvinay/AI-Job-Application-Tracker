@@ -1,0 +1,67 @@
+{
+  "experiment": "E5_cross_user_isolation",
+  "database_mode": "isolated in-memory PrismaClient stub (no production DB touched; local Postgres check recorded separately)",
+  "passed_count": 10,
+  "failed_count": 0,
+  "checks": [
+    {
+      "check": "list_returns_only_own_apps",
+      "passed": true,
+      "count": 1
+    },
+    {
+      "check": "cross_user_get_application",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    },
+    {
+      "check": "cross_user_put_application",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    },
+    {
+      "check": "cross_user_patch_status",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    },
+    {
+      "check": "cross_user_delete_application",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    },
+    {
+      "check": "cross_user_ai_delete_application",
+      "expected_status": 404,
+      "actual_status": 404,
+      "passed": true
+    },
+    {
+      "check": "owner_update_ignores_userId_mass_assign",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "check": "invalid_uppercase_status_rejected",
+      "expected_status": 400,
+      "actual_status": 400,
+      "passed": true
+    },
+    {
+      "check": "owner_get_application",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "check": "owner_delete_application",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    }
+  ]
+}
