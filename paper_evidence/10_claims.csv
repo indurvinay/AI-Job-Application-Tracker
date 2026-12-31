@@ -1,0 +1,24 @@
+claim_id,claim,proof,status
+C01,Frozen evidence commit SHA is 8696c12 (code) and 877b83d (protocol+raw E1/E4/E5),"git rev-parse HEAD; paper_evidence/00_snapshot.md",VERIFIED
+C02,Backend clean-clone npm ci and npm test pass 6/6 tests,"paper_evidence/raw/c02_backend_clean_clone.txt (NPM_CI_EXIT_CODE=0, NPM_TEST_EXIT_CODE=0); backend/tests/security_and_reminders.test.js",VERIFIED
+C03,AI service clean-clone venv installs requirements.txt and passes 13/13 Python tests,"paper_evidence/raw/c03_ai_service_clean_clone.txt (PIP_INSTALL_EXIT_CODE=0, UNITTEST_EXIT_CODE=0)",VERIFIED
+C04,Live gemini-embedding-2 probe returned non-null cosine similarity (status ok),"paper_evidence/raw/c04_gemini_embedding2_probe.json (embedding_cosine=84.53, dim=3072, status=ok, 0 gen calls)",VERIFIED
+C05,JWT middleware fails closed with 500 (missing secret) and 401 (missing/bad/fake token),"backend/src/middleware/auth.js; backend/tests/security_and_reminders.test.js; e5_security_results.json",VERIFIED
+C06,Cross-user read/update/status/delete return 404 (tested on in-memory Prisma stub),"evaluation/run_e5_cross_user.js; paper_evidence/raw/e5_cross_user_results.json",PARTIAL (stub only; live Postgres test NOT MEASURED)
+C07,Upload errors return 400 (non-PDF) and 413 (>5MB) rather than 500,"backend/src/middleware/upload.js; backend/src/index.js; backend/tests/security_and_reminders.test.js; e5_security_results.json (FastAPI 413)",VERIFIED
+C08,Live Render backend rejects unauth /api/applications and wrong password with 401,"paper_evidence/raw/e5_security_results.json (actual_status=401)",VERIFIED
+C09,Reminder sweep sends once after 7 days and skips duplicates/other statuses,"backend/src/jobs/reminderCron.js; backend/tests/security_and_reminders.test.js",VERIFIED
+C10,E1 synthetic N=100 original micro-F1=0.8571 macro-F1=0.8810,"paper_evidence/raw/e1_synthetic_metrics.json",VERIFIED
+C11,E1 synthetic N=100 corrected LOW_WORD_COUNT GT only micro-F1=0.8923 macro-F1=0.9048,"paper_evidence/raw/e1_synthetic_side_by_side.json",VERIFIED
+C12,E1 TABLE_DETECTED misses 3/3 horizontal-rule-only tables (recall 0.50),"paper_evidence/raw/e1_synthetic_metrics.json; evaluation/run_e1_synthetic.py",VERIFIED
+C13,E1 monotonicity: empty=0 hello=15 clean_median=100,"paper_evidence/raw/e1_synthetic_metrics.json",VERIFIED
+C14,E1 author-/friend-made PDFs meet 20+ target and have measured P/R/F1,"paper_evidence/raw/e1_external_unlabelled_summary.json (19 PDFs; e1_label_check.csv empty)",NOT MEASURED
+C15,E2 inter-rater exact=32/36 ordinal Krippendorff alpha=0.9817,"paper_evidence/raw/e2_offline_stats.json (re-verified in Stage 5)",VERIFIED (with reviewer 36/36 No & R2 author caveats)
+C16,E2 keyword_overlap Spearman rho=0.9672 [0.9251 0.9821] tfidf=0.9640 [0.9176 0.9810],"paper_evidence/raw/e2_offline_stats.json",VERIFIED (keyword-mirroring caveat)
+C17,E2 embedding_cosine llm_rubric hybrid_full and repeat-run variance outperform baselines,"paper_evidence/raw/e2_offline_stats.json",NOT MEASURED
+C18,E3 cover letter alignment preservation and unsupported-claim rate,"paper_evidence/sheets/e3_faithfulness_audit.csv (header-only)",NOT MEASURED
+C19,E4 /api/ai/ats-check through Express JWT + X-Service-Key: first-10 median=240.53ms max=466.21ms; warm c1 p50=220.52ms p95=273.00ms,"paper_evidence/raw/e4_ats_check_summary.json",VERIFIED
+C20,E4 linear scaling at c5/c10 caused by single-worker pdfplumber,"paper_evidence/raw/e4_ats_check_summary.json (queueing_explanation_status=UNTESTED)",UNTESTED HYPOTHESIS
+C21,E4 LLM endpoint latencies and E5 live prompt-injection LLM probes,"paper_evidence/raw/e4_llm_partial_summary.json; e4_llm_partial_raw.csv; e5_injection_probes_raw.json (cover-letter 1/5 ok at 8105ms; 4/5 cover-letter + 5/5 interview-prep + 3/3 INJ 503 timeout 30s; cold-email 5/5 503 Prisma DB lookup before FastAPI)",PARTIAL (mostly 503 timeout / DB bug; full E4/E5 NOT MEASURED)
+C22,FastAPI enforces X-Service-Key (401 missing/wrong),"ai-service/main.py; ai-service/tests/test_step_b_regressions.py; e5_security_results.json",VERIFIED
+C23,Cloudinary authenticated helper is wired to a live upload route,"backend/src/utils/cloudinary.js (helper only; not wired)",NOT IMPLEMENTED

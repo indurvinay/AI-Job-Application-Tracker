@@ -1,0 +1,41 @@
+{
+  "experiment": "E4_llm_partial_5_each",
+  "path_tested": "Client -> Express 5 (JWT, RATE_LIMIT_AI_MAX=1000, ALLOW_OUTBOUND_EMAIL=false) -> FastAPI (X-Service-Key) -> Gemini",
+  "model_requested": "gemini-3.6-flash",
+  "generation_calls_total_including_e5": 18,
+  "pacing_min_interval_seconds": 16.0,
+  "reporting_note": "n=5 per endpoint: report median and max (NOT p95). Remainder to reach protocol n=10 requires another day's quota.",
+  "emails_sent": 0,
+  "by_endpoint": {
+    "cover-letter": {
+      "n": 5,
+      "ok_count": 1,
+      "error_rate_pct": 80.0,
+      "valid_json_rate_pct": 20.0,
+      "emails_dispatched": 0,
+      "median_ms": 8105.15,
+      "max_ms": 8105.15,
+      "min_ms": 8105.15
+    },
+    "interview-prep": {
+      "n": 5,
+      "ok_count": 0,
+      "error_rate_pct": 100.0,
+      "valid_json_rate_pct": 0.0,
+      "emails_dispatched": 0,
+      "median_ms": null,
+      "max_ms": null,
+      "min_ms": null
+    },
+    "cold-email": {
+      "n": 5,
+      "ok_count": 0,
+      "error_rate_pct": 100.0,
+      "valid_json_rate_pct": 0.0,
+      "emails_dispatched": 0,
+      "median_ms": null,
+      "max_ms": null,
+      "min_ms": null
+    }
+  }
+}

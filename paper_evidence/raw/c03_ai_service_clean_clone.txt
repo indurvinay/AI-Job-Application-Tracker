@@ -1,0 +1,156 @@
+CLAIM: C03 — AI service clean-clone venv install and unittest
+COMMIT_SHA: 877b83d0c819fa4fee951fccc45c330e253e3a2f
+TIMESTAMP_UTC: 2026-12-31T07:26:09Z
+PYTHON_VERSION: Python 3.14.0
+--- pip install -r ai-service/requirements.txt ---
+Collecting fastapi==0.124.2 (from -r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 1))
+  Using cached fastapi-0.124.2-py3-none-any.whl.metadata (30 kB)
+Collecting uvicorn==0.38.0 (from -r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 2))
+  Using cached uvicorn-0.38.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting python-multipart==0.0.20 (from -r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 3))
+  Using cached python_multipart-0.0.20-py3-none-any.whl.metadata (1.8 kB)
+Collecting pdfplumber==0.11.9 (from -r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 4))
+  Using cached pdfplumber-0.11.9-py3-none-any.whl.metadata (43 kB)
+Collecting google-genai==1.66.0 (from -r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 5))
+  Using cached google_genai-1.66.0-py3-none-any.whl.metadata (51 kB)
+Collecting pydantic==2.12.5 (from -r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 6))
+  Using cached pydantic-2.12.5-py3-none-any.whl.metadata (90 kB)
+Collecting python-dotenv==1.2.1 (from -r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 7))
+  Using cached python_dotenv-1.2.1-py3-none-any.whl.metadata (25 kB)
+Collecting httpx==0.28.1 (from -r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 8))
+  Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting requests==2.32.5 (from -r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 9))
+  Using cached requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+Collecting starlette<0.51.0,>=0.40.0 (from fastapi==0.124.2->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 1))
+  Using cached starlette-0.50.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting typing-extensions>=4.8.0 (from fastapi==0.124.2->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 1))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi==0.124.2->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 1))
+  Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting annotated-types>=0.6.0 (from pydantic==2.12.5->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 6))
+  Using cached annotated_types-0.9.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.41.5 (from pydantic==2.12.5->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 6))
+  Using cached pydantic_core-2.41.5-cp314-cp314-win_amd64.whl.metadata (7.4 kB)
+Collecting typing-inspection>=0.4.2 (from pydantic==2.12.5->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 6))
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting click>=7.0 (from uvicorn==0.38.0->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 2))
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting h11>=0.8 (from uvicorn==0.38.0->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 2))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting pdfminer.six==20251230 (from pdfplumber==0.11.9->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 4))
+  Using cached pdfminer_six-20251230-py3-none-any.whl.metadata (4.3 kB)
+Collecting Pillow>=9.1 (from pdfplumber==0.11.9->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 4))
+  Using cached pillow-13.0.0-cp314-cp314-win_amd64.whl.metadata (9.3 kB)
+Collecting pypdfium2>=4.18.0 (from pdfplumber==0.11.9->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 4))
+  Using cached pypdfium2-5.16.1-py3-none-win_amd64.whl.metadata (66 kB)
+Collecting anyio<5.0.0,>=4.8.0 (from google-genai==1.66.0->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 5))
+  Using cached anyio-4.17.0-py3-none-any.whl.metadata (4.2 kB)
+Collecting google-auth<3.0.0,>=2.47.0 (from google-auth[requests]<3.0.0,>=2.47.0->google-genai==1.66.0->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 5))
+  Using cached google_auth-2.63.7-py3-none-any.whl.metadata (6.3 kB)
+Collecting tenacity<9.2.0,>=8.2.3 (from google-genai==1.66.0->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 5))
+  Using cached tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+Collecting websockets<17.0,>=13.0.0 (from google-genai==1.66.0->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 5))
+  Using cached websockets-16.1.1-cp314-cp314-win_amd64.whl.metadata (7.0 kB)
+Collecting distro<2,>=1.7.0 (from google-genai==1.66.0->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 5))
+  Using cached distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting sniffio (from google-genai==1.66.0->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 5))
+  Using cached sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting certifi (from httpx==0.28.1->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 8))
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx==0.28.1->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 8))
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx==0.28.1->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 8))
+  Using cached idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting charset_normalizer<4,>=2 (from requests==2.32.5->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 9))
+  Using cached charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl.metadata (44 kB)
+Collecting urllib3<3,>=1.21.1 (from requests==2.32.5->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 9))
+  Using cached urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting cryptography>=36.0.0 (from pdfminer.six==20251230->pdfplumber==0.11.9->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 4))
+  Using cached cryptography-51.0.1-cp311-abi3-win_amd64.whl.metadata (4.5 kB)
+Collecting pyasn1-modules>=0.2.1 (from google-auth<3.0.0,>=2.47.0->google-auth[requests]<3.0.0,>=2.47.0->google-genai==1.66.0->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 5))
+  Using cached pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting cffi>=2.0.0 (from cryptography>=36.0.0->pdfminer.six==20251230->pdfplumber==0.11.9->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 4))
+  Using cached cffi-2.1.1-cp314-cp314-win_amd64.whl.metadata (2.6 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=36.0.0->pdfminer.six==20251230->pdfplumber==0.11.9->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 4))
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.47.0->google-auth[requests]<3.0.0,>=2.47.0->google-genai==1.66.0->-r <USER_HOME>\AppData\Local\Temp\jt_c02_c03_verify\ai-service\requirements.txt (line 5))
+  Using cached pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+Using cached fastapi-0.124.2-py3-none-any.whl (112 kB)
+Using cached pydantic-2.12.5-py3-none-any.whl (463 kB)
+Using cached uvicorn-0.38.0-py3-none-any.whl (68 kB)
+Using cached python_multipart-0.0.20-py3-none-any.whl (24 kB)
+Using cached pdfplumber-0.11.9-py3-none-any.whl (60 kB)
+Using cached google_genai-1.66.0-py3-none-any.whl (732 kB)
+Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+Using cached requests-2.32.5-py3-none-any.whl (64 kB)
+Using cached python_dotenv-1.2.1-py3-none-any.whl (21 kB)
+Using cached pdfminer_six-20251230-py3-none-any.whl (6.6 MB)
+Using cached pydantic_core-2.41.5-cp314-cp314-win_amd64.whl (2.0 MB)
+Using cached anyio-4.17.0-py3-none-any.whl (134 kB)
+Using cached charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl (218 kB)
+Using cached distro-1.9.0-py3-none-any.whl (20 kB)
+Using cached google_auth-2.63.7-py3-none-any.whl (283 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Using cached idna-3.22-py3-none-any.whl (70 kB)
+Using cached starlette-0.50.0-py3-none-any.whl (74 kB)
+Using cached tenacity-9.1.4-py3-none-any.whl (28 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached urllib3-2.8.1-py3-none-any.whl (137 kB)
+Using cached websockets-16.1.1-cp314-cp314-win_amd64.whl (179 kB)
+Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Using cached annotated_types-0.9.0-py3-none-any.whl (13 kB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Using cached cryptography-51.0.1-cp311-abi3-win_amd64.whl (4.0 MB)
+Using cached cffi-2.1.1-cp314-cp314-win_amd64.whl (187 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached pillow-13.0.0-cp314-cp314-win_amd64.whl (7.3 MB)
+Using cached pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+Using cached pyasn1-0.6.5-py3-none-any.whl (84 kB)
+Using cached pypdfium2-5.16.1-py3-none-win_amd64.whl (4.3 MB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Using cached sniffio-1.3.1-py3-none-any.whl (10 kB)
+Installing collected packages: websockets, urllib3, typing-extensions, tenacity, sniffio, python-multipart, python-dotenv, pypdfium2, pycparser, pyasn1, Pillow, idna, h11, distro, click, charset_normalizer, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, requests, pydantic-core, pyasn1-modules, httpcore, cffi, anyio, starlette, pydantic, httpx, cryptography, pdfminer.six, google-auth, fastapi, pdfplumber, google-genai
+
+Successfully installed Pillow-13.0.0 annotated-doc-0.0.7 annotated-types-0.9.0 anyio-4.17.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cryptography-51.0.1 distro-1.9.0 fastapi-0.124.2 google-auth-2.63.7 google-genai-1.66.0 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.22 pdfminer.six-20251230 pdfplumber-0.11.9 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pydantic-2.12.5 pydantic-core-2.41.5 pypdfium2-5.16.1 python-dotenv-1.2.1 python-multipart-0.0.20 requests-2.32.5 sniffio-1.3.1 starlette-0.50.0 tenacity-9.1.4 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.1 uvicorn-0.38.0 websockets-16.1.1
+PIP_INSTALL_EXIT_CODE: 0
+--- unittest discover -s ai-service/tests -v ---
+python.exe : test_analyze_returns_real_scores_without_fake_llm_data 
+(test_scoring_and_api.TestApiWithoutGeminiKey.test_analyze_returns_real_scores_without_fake_llm_data) ... ok
+At line:44 char:11
++ $utOut = (& $vpy -m unittest discover -s ai-service/tests -v 2>&1 | O ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_analyze_re...lm_data) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_generative_routes_return_503_ai_unavailable 
+(test_scoring_and_api.TestApiWithoutGeminiKey.test_generative_routes_return_503_ai_unavailable) ... ok
+test_hello_scores_much_lower_than_complete_resume 
+(test_scoring_and_api.TestScoringAndAts.test_hello_scores_much_lower_than_complete_resume) ... ok
+test_match_scoring_methods_return_real_distinct_values 
+(test_scoring_and_api.TestScoringAndAts.test_match_scoring_methods_return_real_distinct_values) ... ok
+test_prompt_injection_delimiter_neutralizes_closing_tag 
+(test_scoring_and_api.TestScoringAndAts.test_prompt_injection_delimiter_neutralizes_closing_tag) ... ok
+test_unreadable_or_empty_pdf_scores_zero 
+(test_scoring_and_api.TestScoringAndAts.test_unreadable_or_empty_pdf_scores_zero) ... ok
+test_word_boundary_heading_rejects_noskills_false_hit 
+(test_scoring_and_api.TestScoringAndAts.test_word_boundary_heading_rejects_noskills_false_hit) ... ok
+test_1_embed_model_is_gemini_embedding_2 
+(test_step_b_regressions.TestStepBRegressions.test_1_embed_model_is_gemini_embedding_2) ... ok
+test_2_phone_regex_supports_indian_and_international 
+(test_step_b_regressions.TestStepBRegressions.test_2_phone_regex_supports_indian_and_international) ... ok
+test_3_tokenize_strips_trailing_punctuation_keeps_tech_and_R 
+(test_step_b_regressions.TestStepBRegressions.test_3_tokenize_strips_trailing_punctuation_keeps_tech_and_R) ... ok
+test_4a_single_column_with_right_aligned_dates_not_flagged 
+(test_step_b_regressions.TestStepBRegressions.test_4a_single_column_with_right_aligned_dates_not_flagged) ... ok
+test_4b_true_two_column_resume_is_detected 
+(test_step_b_regressions.TestStepBRegressions.test_4b_true_two_column_resume_is_detected) ... ok
+test_5_fastapi_enforces_x_service_key 
+(test_step_b_regressions.TestStepBRegressions.test_5_fastapi_enforces_x_service_key) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.225s
+
+OK
+UNITTEST_EXIT_CODE: 0

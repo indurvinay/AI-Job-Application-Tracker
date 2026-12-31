@@ -1,0 +1,56 @@
+﻿CLAIM: C02 — Backend clean-clone npm ci and npm test
+COMMIT_SHA: 877b83d0c819fa4fee951fccc45c330e253e3a2f
+TIMESTAMP_UTC: 2026-12-31T07:26:09Z
+NODE_VERSION: v24.11.1
+NPM_VERSION: 11.6.2
+--- npm ci ---
+
+> backend@1.0.0 postinstall
+> prisma generate
+
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 487ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+
+added 173 packages, and audited 174 packages in 3m
+
+38 packages are looking for funding
+  run `npm fund` for details
+
+16 vulnerabilities (4 moderate, 11 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+NPM_CI_EXIT_CODE: 0
+--- npm test ---
+
+> backend@1.0.0 test
+> node --test tests/*.test.js
+
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+[AUTH] JWT_SECRET environment variable is not configured.
+✔ protect fails with 500 when JWT_SECRET is missing (15.3089ms)
+✔ protect rejects missing header, fake tokens, and invalid JWT with 401 (81.4468ms)
+✔ protect accepts a valid signed JWT and attaches userId (31.1851ms)
+✔ rate limiter returns 429 after max requests in window (12.839ms)
+✔ reminder sweep sends once after 7 days and skips duplicates (2.9052ms)
+✔ uploadErrorHandler returns 413 for oversized PDF and 400 for non-PDF (never 500) (1.4572ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1486.854
+NPM_TEST_EXIT_CODE: 0

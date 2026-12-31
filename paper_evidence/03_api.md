@@ -40,9 +40,9 @@
 
 | Method | Path | Input (Form / File) | Output | Error Codes | Source |
 | :---: | :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/` | — | `{ status, model, ai_configured }` | — | `main.py:151-157` |
-| `POST` | `/ats-check` | `resume` (PDF, ≤5MB) | Weighted score (`0-100`), `score_method`, `score_weights`, `score_breakdown`, `contact_info`, `word_count`, `page_count`, `table_count`, `image_count`, `multi_column_pages`, `passed_checks`, `warnings` | `413` (>5MB), `422` (missing file) | `main.py:160-171` |
-| `POST` | `/analyze` | `job_description`, `resume?` (PDF ≤5MB), `resume_text_input?` | Hybrid & per-method scores (`keyword_overlap`, `tfidf_cosine`, `embedding_cosine`, `llm_rubric`), `weights_used`, `matched_keywords`, `missing_skills`, `required_resume_changes`, `suggestions`, `strengths`, `llm_status`, `model` | `400` (missing JD/text or unreadable PDF), `413` | `main.py:174-239` |
+| `GET` | `/` | — | `{ status, model, ai_configured, service_key_required }` | — | `main.py:151-157` |
+| `POST` | `/ats-check` | `resume` (PDF, ≤5MB) | Weighted score (`0-100`), `score_method`, `score_weights`, `score_breakdown`, `contact_info`, `word_count`, `page_count`, `table_count`, `image_count`, `multi_column_pages`, `passed_checks`, `warnings` | `401` (bad/missing `X-Service-Key`), `413` (>5MB), `422` (missing file) | `main.py:160-171` |
+| `POST` | `/analyze` | `job_description`, `resume?` (PDF ≤5MB), `resume_text_input?` | Hybrid & per-method scores (`keyword_overlap`, `tfidf_cosine`, `embedding_cosine`, `llm_rubric`), `weights_used`, `matched_keywords`, `missing_skills`, `required_resume_changes`, `suggestions`, `strengths`, `embedding_status`, `embed_model`, `llm_status`, `model` | `400` (missing JD/text or unreadable PDF), `401`, `413` | `main.py:174-239` |
 | `POST` | `/cover-letter` | `job_description?`, `company?`, `role?`, `tone?`, `resume?` | `{ cover_letter, tone, model }` | `413`, `503` (`AI unavailable`) | `main.py:242-274` |
 | `POST` | `/interview-prep` | `job_description?`, `company?`, `role?`, `resume?` | `{ questions[], skills[], linkedinTips, model }` | `413`, `503` (`AI unavailable`) | `main.py:277-305` |
 | `POST` | `/cold-email` | `job_description?`, `company?`, `role?`, `resume?` | `{ email, model }` | `413`, `503` (`AI unavailable`) | `main.py:308-338` |

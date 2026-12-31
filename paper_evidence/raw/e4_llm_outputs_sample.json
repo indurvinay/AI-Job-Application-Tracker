@@ -1,0 +1,107 @@
+[
+  {
+    "endpoint": "cover-letter",
+    "sample_id": "S1",
+    "status_code": 200,
+    "email_dispatched": false,
+    "output_preview": "Dear Hiring Manager,\n\nI am writing to express my strong interest in the Frontend Software Engineer position at Northstar Metrics. I am eager to contribute to your engineering team by supporting the development and optimization of your web applications and SaaS dashboards.\n\nThe core requirements outlined for this role directly align with my technical focus in modern frontend development. My skillset centers on architecting clean, maintainable user interfaces using React and TypeScript, combined with utility-first styling through Tailwind CSS. Additionally, I have practical experience integrating RESTful APIs to deliver responsive, data-driven user experiences.\n\nQuality assurance and software reliability are integral parts of my engineering workflow. I advocate for robust testing practices, utilizing Vitest and React Testing Library for unit and component-level validation, along with Playwright to execute reliable end-to-end testing suites. This structured approach to testing ensures stable deployments, reduces technical debt, and maintains high performance standards.\n\nNorthstar Metrics\u2019 dedication to building scalable, high-quality software aligns closely with my professional values. I would welcome the opportunity to discuss how my background in React, TypeScript, and automated testing strategies can add value to your team.\n\nThank you for your time and consideration.\n\nSincerely,\n\n[Your Name]"
+  },
+  {
+    "endpoint": "cover-letter",
+    "sample_id": "S2",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "cover-letter",
+    "sample_id": "S3",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "cover-letter",
+    "sample_id": "S4",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "cover-letter",
+    "sample_id": "S5",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "interview-prep",
+    "sample_id": "S1",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "interview-prep",
+    "sample_id": "S2",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "interview-prep",
+    "sample_id": "S3",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "interview-prep",
+    "sample_id": "S4",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "interview-prep",
+    "sample_id": "S5",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "cold-email",
+    "sample_id": "S1",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "cold-email",
+    "sample_id": "S2",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "cold-email",
+    "sample_id": "S3",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "cold-email",
+    "sample_id": "S4",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  },
+  {
+    "endpoint": "cold-email",
+    "sample_id": "S5",
+    "status_code": 503,
+    "email_dispatched": false,
+    "output_preview": ""
+  }
+]

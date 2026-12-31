@@ -45,5 +45,6 @@ dev.db
 *.pdf
 prompt for AI job Application tracker.txt
 paper_for_job_application/
+paper_evidence/all resumes/
 benchmark/results_*.json
 benchmark/results_*.md

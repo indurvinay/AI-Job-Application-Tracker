@@ -10,7 +10,7 @@
 | FastAPI AI Service | `ai-service/main.py`, `scoring.py` | Internal microservice | Stateless PDF parsing (`pdfplumber`, RAM only), deterministic ATS rules, TF-IDF/keyword matching, `google-genai` calls & Pydantic validation |
 | External Services | Google Gemini API, Gmail SMTP, Cloudinary | Third-party external | LLM/embedding inference, outbound email delivery (gated), optional authenticated raw PDF storage |
 
-**Key trust-boundary update (commit `800c2d1`):** FastAPI POST routes now enforce a shared **`X-Service-Key`** header via constant-time `hmac.compare_digest` whenever `SERVICE_API_KEY` is configured (`ai-service/main.py`, `verify_service_key`). Express attaches `X-Service-Key` automatically from `process.env.SERVICE_API_KEY`. `GET /` remains open for uptime probes. **Deployment note:** Set the identical `SERVICE_API_KEY` on both Render services before pushing `800c2d1`.
+**Key trust-boundary update (commit `800c2d1`, pushed in `877b83d`):** FastAPI POST routes enforce a shared **`X-Service-Key`** header via constant-time `hmac.compare_digest` whenever `SERVICE_API_KEY` is configured (`ai-service/main.py`, `verify_service_key`). Express attaches `X-Service-Key` automatically from `process.env.SERVICE_API_KEY`. `GET /` remains open for uptime probes. `SERVICE_API_KEY` has been synced on both Render services.
 
 ## 2. Architecture Diagram (Mermaid)
 ```mermaid
@@ -68,11 +68,11 @@ sequenceDiagram
     alt Missing/invalid JWT
         BE-->>FE: 401 Unauthorized
     else Valid JWT & PDF
-        BE->>AI: POST /analyze (multipart, timeout AI_SERVICE_TIMEOUT_MS=30s)
+        BE->>AI: POST /analyze (multipart, X-Service-Key, timeout AI_SERVICE_TIMEOUT_MS=30s)
         AI->>AI: inspect_pdf_and_extract (io.BytesIO, no disk write)
         AI->>AI: compute_keyword_overlap + compute_tfidf_cosine
         alt GEMINI_API_KEY configured
-            AI->>GM: embed_content (text-embedding-004)
+            AI->>GM: embed_content (gemini-embedding-2)
             AI->>GM: generate_content (gemini-3.6-flash, delimited data, JSON mode)
             GM-->>AI: JSON rubric (validated via AnalysisLLMOutput Pydantic model)
         else Unconfigured or API error

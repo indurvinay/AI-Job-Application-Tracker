@@ -1,0 +1,326 @@
+[
+  {
+    "pair_id": "P01",
+    "domain": "frontend",
+    "role_title": "Frontend Software Engineer",
+    "company_style": "B2B SaaS Analytics Company",
+    "resume_text": "CANDIDATE A — Bengaluru, IN | Portfolio: candidate-a.example\nEXPERIENCE\nSoftware Engineer (Frontend), Northstar Metrics | Jun 2023 – Present\n- Owned customer reporting screens built in React and strict TypeScript, cutting initial JS payload by 29% through route splitting and lazy chart imports.\n- Partnered with two product designers to standardize design tokens, keyboard navigation, and mobile breakpoints across 18 internal screens.\n- Added browser-level smoke checks and unit tests for table filtering, pagination, and API error states in CI.\nJunior Web Developer, Cedarline Studio | Jul 2022 – May 2023\n- Built interactive subscription billing forms connected to JSON REST endpoints using modern ES2022 and CSS utility classes.\nEDUCATION\nB.Tech in Computer Science, Deccan Institute of Technology (2018 – 2022)\nCORE TOOLS: React, TypeScript, modern JavaScript, semantic HTML, responsive CSS, SVG charting libraries, Git.",
+    "job_description": "We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P02",
+    "domain": "frontend",
+    "role_title": "Frontend Software Engineer",
+    "company_style": "B2B SaaS Analytics Company",
+    "resume_text": "Profile: Product-minded web engineer with 2.5 years building customer-facing dashboards and self-serve onboarding portals.\nWork History:\n• Web Developer at HarborPay Labs (Jan 2024 – Present): Delivered reusable modal, form, and invoice-table components in React 18 and JavaScript; integrated paginated REST services and client-side caching.\n• Frontend Associate at Brightpath Digital (Jul 2022 – Dec 2023): Maintained responsive marketing and account settings pages with Bootstrap, Tailwind, and semantic HTML/CSS; wrote Jest unit checks for validation helpers.\nAcademic Background: B.E. in Information Science, Cauvery Engineering College, 2022.\nStack: JavaScript, React, Node.js, Express, CSS3, Git, Postman, Jest.",
+    "job_description": "We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P03",
+    "domain": "frontend",
+    "role_title": "Frontend Software Engineer",
+    "company_style": "B2B SaaS Analytics Company",
+    "resume_text": "CANDIDATE C — UI Developer\nKestrel Creative Agency (Remote) | UI Developer Intern → Junior | Mar 2024 – Present\n• Converted Figma wireframes into responsive landing pages and multi-step inquiry forms using HTML5, CSS Grid, and React hooks.\n• Hooked contact and newsletter forms up to third-party REST webhooks and fixed layout shifts on Safari and mobile Chrome.\n• Managed feature branches and pull-request reviews on GitHub alongside two senior designers.\nEducation: B.Sc. in Computer Applications, Riverbend University, 2024.\nSkills: HTML, CSS, JavaScript, React basics, Figma, Git, Responsive Design.",
+    "job_description": "We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P04",
+    "domain": "frontend",
+    "role_title": "Frontend Software Engineer",
+    "company_style": "B2B SaaS Analytics Company",
+    "resume_text": "BACKEND SYSTEMS ENGINEER — Hyderabad, IN\nWORK EXPERIENCE\nSoftware Engineer II, Copperleaf Ledger | Aug 2023 – Present\n- Designed transactional REST microservices in Python and FastAPI serving 4M daily settlement reads.\n- Authored PostgreSQL schema migrations, composite indexes, and nightly reconciliation cron jobs in Dockerized Linux environments.\nAssociate Developer, Vertex Cloud Apps | Jul 2022 – Jul 2023\n- Maintained internal Flask tools and automated pytest suites; occasionally edited Jinja HTML status templates for ops teams.\nEDUCATION\nB.Tech in Information Technology, Osmania Technical College (2018 – 2022)",
+    "job_description": "We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P05",
+    "domain": "frontend",
+    "role_title": "Frontend Software Engineer",
+    "company_style": "B2B SaaS Analytics Company",
+    "resume_text": "MECHANICAL DESIGN ENGINEER\nOverview: Four years translating manufacturing specs into production CAD assemblies and fabrication drawings.\n• Senior CAD Designer, Meridian Precision Works (2022 – Present): Produced sheet-metal enclosures and fixture assemblies in SolidWorks; ran tolerance stack-up checks and released Bills of Materials for CNC machining.\n• Design Engineer, Anvil Components (2020 – 2022): Drafted 2D shop drawings in AutoCAD with GD&T callouts and supported incoming quality audits.\nEducation: B.E. in Mechanical Engineering, Bharati Institute of Engineering, 2020.\nTools: SolidWorks, AutoCAD, GD&T, ERP BOMs, MS Excel, Quality Inspection.",
+    "job_description": "We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P06",
+    "domain": "frontend",
+    "role_title": "Frontend Software Engineer",
+    "company_style": "B2B SaaS Analytics Company",
+    "resume_text": "RETAIL OPERATIONS SUPERVISOR\nGreenfield Mart, Store #114 | Shift Supervisor | Oct 2021 – Present\nSupervised daily front-end floor operations across 14 cashiers and stock clerks during peak weekend traffic.\nKey contributions:\n- Reconciled end-of-day POS drawers and reduced inventory shrinkage by 18% through bi-weekly cycle counts.\n- Onboarded and trained six seasonal associates on returns handling, shelf resets, and customer escalation policies.\nEducation: Diploma in Retail Management, City Commerce College, 2021.\nCore strengths: Shift Scheduling, POS Operations, Merchandising, Customer Care, Cash Reconciliation.",
+    "job_description": "We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P07",
+    "domain": "backend_python",
+    "role_title": "Backend Engineer (Python / APIs)",
+    "company_style": "Fintech Payments Platform",
+    "resume_text": "SENIOR PYTHON ENGINEER — Pune, IN\nEXPERIENCE\nBackend Engineer, ClearStream Payments | Apr 2022 – Present\n- Built idempotent webhook ingestion and merchant payout APIs in Python 3 using typed request schemas and async workers.\n- Diagnosed slow ledger queries via EXPLAIN ANALYZE, adding partial B-tree indexes in PostgreSQL that trimmed tail response times from 420 ms to 110 ms.\n- Containerized six internal services with multi-stage Docker builds, automated integration checks in CI, and deployed behind rate-limited gateways on Linux VMs.\nJunior Software Engineer, Finbridge Systems | Jul 2020 – Mar 2022\n- Maintained internal billing jobs, database migrations, and Redis session stores backed by token-based auth.\nEDUCATION\nB.E. in Computer Engineering, Sahyadri University (2016 – 2020)\nSKILLS: Python 3, FastAPI, PostgreSQL, Redis, Docker, pytest, Linux, SQLAlchemy, AWS, Message Queues.",
+    "job_description": "Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P08",
+    "domain": "backend_python",
+    "role_title": "Backend Engineer (Python / APIs)",
+    "company_style": "Fintech Payments Platform",
+    "resume_text": "Summary: Python web developer with 2.5 years shipping RESTful backend services and relational data pipelines.\nRoles:\n1) Software Engineer, SignalDesk Tech (May 2023 – Present) — Built Flask and FastAPI endpoints for ticketing and webhook relays; secured routes with signed JWTs and wrote unit/integration tests using pytest.\n2) Backend Intern → Associate, Bluepeak Data (Jul 2022 – Apr 2023) — Maintained PostgreSQL tables, scheduled ETL scripts, and shipped Docker images to staging servers via Git.\nEducation: B.Tech CSE, Krishna Valley Institute of Technology (2018 – 2022).\nLanguages & Tools: Python, SQL, PostgreSQL, Flask, FastAPI, Docker, pytest, Git, Linux CLI.",
+    "job_description": "Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P09",
+    "domain": "backend_python",
+    "role_title": "Backend Engineer (Python / APIs)",
+    "company_style": "Fintech Payments Platform",
+    "resume_text": "NODE.JS BACKEND DEVELOPER\nExperience\nSoftware Engineer, KartFlow Commerce | Aug 2023 – Present\n- Developed REST APIs in Node.js and Express with JWT middleware, Prisma ORM, and PostgreSQL for order fulfillment.\n- Packaged services in Docker and configured automated GitHub Actions linting and unit tests.\nJunior Developer, CloudMint Studios | Jul 2022 – Jul 2023\n- Wrote SQL reporting views, webhook handlers, and helper Python scripts for nightly CSV imports.\nEducation: B.Tech in Computer Science, Narmada College of Engineering (2018 – 2022).\nTechnical Profile: JavaScript, TypeScript, Node.js, Express, PostgreSQL, MongoDB, Docker, Git, Python scripting.",
+    "job_description": "Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P10",
+    "domain": "backend_python",
+    "role_title": "Backend Engineer (Python / APIs)",
+    "company_style": "Fintech Payments Platform",
+    "resume_text": "DATA & REPORTING ANALYST\nHorizon Retail Analytics | Oct 2022 – Present\n• Built executive revenue and inventory dashboards in Tableau fed by clean SQL warehouse views across 40 stores.\n• Automated weekly vendor-file cleanup and anomaly checks using Python Pandas scripts scheduled on Windows Task Scheduler.\n• Partnered with finance leads to reconcile monthly variance spreadsheets and document KPI definitions.\nEducation: B.Sc. in Statistics & Economics, Western Metro University (2019 – 2022).\nSkills: SQL, Excel (Pivot/Power Query), Tableau, Python (Pandas), PowerPoint, Data Hygiene.",
+    "job_description": "Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P11",
+    "domain": "backend_python",
+    "role_title": "Backend Engineer (Python / APIs)",
+    "company_style": "Fintech Payments Platform",
+    "resume_text": "BRAND & VISUAL DESIGNER\nFreelance / Studio Collective (RedBrick Design Co.) | 2021 – Present\nDelivered complete visual identity packages—logos, typography guides, packaging layouts, and social templates—for twelve regional consumer brands.\nJunior Graphic Artist, Prism Print House | 2019 – 2021\nPrepared print-ready brochures, exhibition banners, and product catalogs meeting CMYK press standards.\nEducation: B.Des in Visual Communication, Kalakshetra Design School (2015 – 2019).\nSoftware: Adobe Photoshop, Illustrator, InDesign, Canva, Typography, Color Systems.",
+    "job_description": "Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P12",
+    "domain": "backend_python",
+    "role_title": "Backend Engineer (Python / APIs)",
+    "company_style": "Fintech Payments Platform",
+    "resume_text": "SECONDARY SCIENCE EDUCATOR\nOakridge Public Academy | Biology Teacher | Jun 2019 – Present\n• Designed weekly lab demonstrations, safety protocols, and grading rubrics for cohorts of 120 senior high school biology students.\n• Coordinated annual science fairs and mentored student teams entering regional olympiads.\n• Tracked term-wide mastery progress and parent communications through Google Classroom.\nEducation: M.Sc. in Life Sciences & B.Ed., State Education University (2016 – 2019).",
+    "job_description": "Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P13",
+    "domain": "data_ml",
+    "role_title": "Junior Machine Learning Engineer",
+    "company_style": "E-Commerce Search Team",
+    "resume_text": "MACHINE LEARNING ENGINEER — Chennai, IN\nEXPERIENCE\nML Engineer, BasketGrid Search | Jun 2023 – Present\n- Built feature-engineering jobs over 60M clickstream rows using SQL and Pandas to feed customer-propensity and product-ranking models.\n- Trained gradient-boosted trees and tabular neural baselines, improving holdout PR-AUC from 0.79 to 0.86; logged hyperparameters and artifacts in MLflow.\n- Packaged batch inference pipelines in Docker and partnered with analytics to evaluate online A/B uplift across regional cohorts.\nData Science Intern, MetroCart Analytics | Jan 2023 – May 2023\n- Benchmarked demand-forecasting regressors in scikit-learn and presented weekly error breakdowns.\nEDUCATION\nB.Tech in Data Science & AI, Coromandel Institute of Technology (2019 – 2023)\nTOOLS: Python, SQL, Pandas, NumPy, scikit-learn, XGBoost, PyTorch, MLflow, Docker, Git.",
+    "job_description": "We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P14",
+    "domain": "data_ml",
+    "role_title": "Junior Machine Learning Engineer",
+    "company_style": "E-Commerce Search Team",
+    "resume_text": "Profile: Data Science graduate (M.Tech) with 1.5 years across academic research and retail forecasting internship.\nHighlights:\n• Data Science Intern, ShopPulse Retail (May 2024 – Dec 2024): Cleaned store-level sales histories in Python/SQL; built logistic and random-forest baselines evaluated with cross-validation and RMSE/AUC plots.\n• Graduate Research Assistant, Applied Stats Lab (Jul 2023 – Apr 2024): Implemented tabular feature selection benchmarks using Pandas, NumPy, scikit-learn, and Matplotlib in Jupyter notebooks.\nEducation: M.Tech in Data Analytics, Vindhya National University (2023 – 2025).\nCore Stack: Python, Statistics, scikit-learn, Pandas, NumPy, SQL, Git, Jupyter.",
+    "job_description": "We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P15",
+    "domain": "data_ml",
+    "role_title": "Junior Machine Learning Engineer",
+    "company_style": "E-Commerce Search Team",
+    "resume_text": "BUSINESS INTELLIGENCE ANALYST\nClearView Telecom | Oct 2022 – Present\n- Authored SQL cohort queries and semantic models powering daily churn, ARPU, and regional retention dashboards in Power BI and Tableau.\n- Standardized executive KPI definitions across marketing and support teams, eliminating duplicate spreadsheet reporting.\n- Used descriptive statistics and Pandas scripts for monthly segmentation deep dives.\nEducation: B.Com (Analytics), Southern Commerce University (2019 – 2022).\nSkills: SQL, Power BI, Tableau, Excel, Descriptive Statistics, Basic Python.",
+    "job_description": "We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P16",
+    "domain": "data_ml",
+    "role_title": "Junior Machine Learning Engineer",
+    "company_style": "E-Commerce Search Team",
+    "resume_text": "FRONTEND ENGINEER (E-COMMERCE)\nCartCraft Retail | Jul 2023 – Present\n• Built product listing grids, faceted search filters, and mobile cart drawers in React and TypeScript backed by existing REST APIs.\n• Integrated client-side analytics events and improved checkout form accessibility scores across Chrome and Safari.\nEducation: B.Tech in Computer Science, Lakeview Engineering College (2019 – 2023).\nTools: React, TypeScript, CSS, Node.js, Git, Web Analytics.",
+    "job_description": "We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P17",
+    "domain": "data_ml",
+    "role_title": "Junior Machine Learning Engineer",
+    "company_style": "E-Commerce Search Team",
+    "resume_text": "CIVIL SITE ENGINEER\nBuildRight Infra Pvt. Ltd. | Aug 2021 – Present\n- Supervised foundation pours, rebar inspections, and surveying checks for two 12-story residential towers.\n- Tracked daily material quantities, subcontractor milestones, and site-safety compliance logs using Primavera P6 and Excel.\nEducation: B.E. in Civil Engineering, Deccan Engineering University (2017 – 2021).\nCompetencies: AutoCAD, Total Station Surveying, Quantity Estimation, Site Safety, Primavera P6.",
+    "job_description": "We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P18",
+    "domain": "data_ml",
+    "role_title": "Junior Machine Learning Engineer",
+    "company_style": "E-Commerce Search Team",
+    "resume_text": "SOUS CHEF / KITCHEN LEAD\nSaffron Bistro (70-seat dining room) | Feb 2020 – Present\nDirected evening line service across six prep and grill stations, maintaining plating consistency during 180-cover weekend turns.\nManaged weekly supplier orders, FIFO inventory rotation, menu food-cost tracking, and HACCP hygiene audits.\nTraining: Diploma in Culinary Arts, Coastal Hospitality Institute (2018 – 2020).",
+    "job_description": "We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P19",
+    "domain": "devops_cloud",
+    "role_title": "Cloud / DevOps Engineer",
+    "company_style": "Enterprise Infrastructure Vendor",
+    "resume_text": "CLOUD INFRASTRUCTURE & SRE ENGINEER — Bengaluru, IN\nEXPERIENCE\nDevOps Engineer, Ironclad Cloud Systems | May 2022 – Present\n- Managed multi-region AWS networking, EKS clusters, and modular infrastructure-as-code templates in Terraform.\n- Standardized GitOps rollouts with Helm and ArgoCD triggered from GitHub Actions pipelines, cutting average deploy time by 60%.\n- Built Prometheus metrics alerts and Grafana SLO dashboards; hardened least-privilege IAM roles and served in weekly on-call rotations.\nLinux Systems Associate, OrbitHost | Jul 2021 – Apr 2022\n- Automated EC2 patching, log rotation, and Docker builds with Bash and Python scripts.\nEDUCATION\nB.Tech in Electronics & Communication, Mysore Tech University (2017 – 2021)",
+    "job_description": "We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P20",
+    "domain": "devops_cloud",
+    "role_title": "Cloud / DevOps Engineer",
+    "company_style": "Enterprise Infrastructure Vendor",
+    "resume_text": "BUILD & SYSTEMS ENGINEER\nStackline Software | Sep 2022 – Present\n• Administer Ubuntu application servers, Nginx reverse proxies, and AWS EC2/S3 environments for 14 internal services.\n• Migrated legacy build scripts to containerized Docker Compose setups orchestrated by Jenkins and GitHub Actions.\n• Wrote Python/Bash health-check scripts, automated nightly database backups, and authored starter Terraform modules for staging VPCs.\nEducation: B.E. in Computer Science, Godavari Engineering College (2018 – 2022).\nSkills: Linux, Docker, GitHub Actions, Jenkins, AWS (EC2/S3/IAM), Bash, Python, Terraform basics.",
+    "job_description": "We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P21",
+    "domain": "devops_cloud",
+    "role_title": "Cloud / DevOps Engineer",
+    "company_style": "Enterprise Infrastructure Vendor",
+    "resume_text": "FULL-STACK WEB DEVELOPER\nBrightleaf Apps | Jul 2023 – Present\n- Developed customer web features in React, Node.js, and Python with PostgreSQL persistence.\n- Wrote Dockerfiles for local development, pushed container previews to Render, and configured lint/test checks in GitHub Actions.\n- Troubleshot environment variables, TLS redirects, and Linux CLI logs during quarterly releases.\nEducation: B.Tech in Information Technology, Eastern Valley University (2019 – 2023).",
+    "job_description": "We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P22",
+    "domain": "devops_cloud",
+    "role_title": "Cloud / DevOps Engineer",
+    "company_style": "Enterprise Infrastructure Vendor",
+    "resume_text": "IT SUPPORT & HELPDESK TECHNICIAN\nApex Corporate Services | Mar 2023 – Present\n• Resolved 35+ daily Tier-1/Tier-2 tickets covering Windows 11 laptops, Microsoft 365 provisioning, VPN clients, and office Wi-Fi.\n• Managed user onboarding/offboarding, password resets, and group permissions in Active Directory.\n• Imaged new employee hardware and tracked asset warranties in Freshservice.\nCertification: CompTIA A+ (2023) | B.Sc. IT, City Science College (2020 – 2023).",
+    "job_description": "We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P23",
+    "domain": "devops_cloud",
+    "role_title": "Cloud / DevOps Engineer",
+    "company_style": "Enterprise Infrastructure Vendor",
+    "resume_text": "CONTENT WRITER & SEO SPECIALIST\nBeacon Media Agency | 2022 – Present\nAuthored 80+ long-form B2B SaaS blog posts, lifecycle email newsletters, and landing-page headlines.\nConducted keyword research, briefed graphic designers, and managed editorial calendars inside WordPress and Notion.\nEducation: B.A. in Journalism & Mass Communication, Central Arts University (2019 – 2022).",
+    "job_description": "We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P24",
+    "domain": "devops_cloud",
+    "role_title": "Cloud / DevOps Engineer",
+    "company_style": "Enterprise Infrastructure Vendor",
+    "resume_text": "PHARMACY TECHNICIAN\nSt. Jude Outpatient Hospital Pharmacy | Jan 2021 – Present\n- Processed high-volume outpatient prescription fills, verifying dosage labeling, expiration dates, and patient privacy compliance.\n- Assisted pharmacists with controlled-substance inventory counts and insurance billing code reconciliation.\nQualification: Diploma in Pharmacy (D.Pharm), Regional Medical College (2019 – 2021).",
+    "job_description": "We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P25",
+    "domain": "qa_testing",
+    "role_title": "QA Automation Engineer",
+    "company_style": "Healthcare Scheduling SaaS",
+    "resume_text": "QA AUTOMATION ENGINEER — Noida, IN\nEXPERIENCE\nSenior QA Engineer, MedQueue Systems | Mar 2022 – Present\n- Architected 180+ automated browser and API regression checks across patient booking and billing portals using Playwright, Cypress, and pytest.\n- Wired pull-request test gates into CI, cutting manual release sign-off effort by 70%, and validated role-based privacy controls for clinical records.\n- Ran scheduled k6 load profiles prior to quarterly upgrades and verified database state directly via SQL.\nQA Analyst, CarePulse Tech | Jul 2020 – Feb 2022\n- Authored Postman API collections, accessibility checklists, and reproducible defect reports in Jira.\nEDUCATION\nB.Tech in Computer Science, Yamuna Technical University (2016 – 2020)",
+    "job_description": "Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P26",
+    "domain": "qa_testing",
+    "role_title": "QA Automation Engineer",
+    "company_style": "Healthcare Scheduling SaaS",
+    "resume_text": "SOFTWARE DEVELOPMENT ENGINEER IN TEST (SDET)\nNovaDesk SaaS | Aug 2023 – Present\n• Automated login, workspace creation, and invoice UI journeys using Cypress and Selenium WebDriver in JavaScript.\n• Built Postman/Newman API contract checks executed nightly through GitHub Actions, validating status codes and SQL row updates.\n• Triaged flaky tests and cross-browser issues with developers inside Jira sprints.\nEducation: B.E. in Software Engineering, Kaveri Institute (2019 – 2023).\nStack: Cypress, Selenium, JavaScript, Postman, SQL, Jira, GitHub Actions.",
+    "job_description": "Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P27",
+    "domain": "qa_testing",
+    "role_title": "QA Automation Engineer",
+    "company_style": "Healthcare Scheduling SaaS",
+    "resume_text": "MANUAL QA TEST ENGINEER\nRedwood Freight Portal | Feb 2023 – Present\n- Designed detailed test plans, boundary-value scenarios, and exploratory regression checklists for dispatch scheduling releases.\n- Logged 400+ verified defects with network HAR captures and reproducible steps in Jira; spot-checked REST payloads in Postman and rows via SQL SELECT queries.\n- Verified layouts across Chrome, Firefox, Edge, and mobile viewports ahead of bi-weekly deployments.\nEducation: B.Sc. in Computer Science, Greenfield University (2019 – 2022).",
+    "job_description": "Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P28",
+    "domain": "qa_testing",
+    "role_title": "QA Automation Engineer",
+    "company_style": "Healthcare Scheduling SaaS",
+    "resume_text": "JUNIOR BACKEND DEVELOPER\nPayRoute Financial | Jul 2024 – Present\n• Implemented REST endpoints and service-layer business rules in Java and Spring Boot backed by PostgreSQL.\n• Wrote JUnit unit tests for core helper classes and maintained feature branches using Git pull requests.\nEducation: B.Tech CSE, Nalanda Engineering College (2020 – 2024).\nTools: Java, Spring Boot, SQL, Git, JUnit, Maven.",
+    "job_description": "Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P29",
+    "domain": "qa_testing",
+    "role_title": "QA Automation Engineer",
+    "company_style": "Healthcare Scheduling SaaS",
+    "resume_text": "EVENT & CONFERENCE COORDINATOR\nMetro Campus & Trade Events | 2022 – Present\nPlanned logistics, run-of-show schedules, sponsor decks, and vendor booths for annual 600-attendee symposiums.\nManaged event budgets in Excel, negotiated AV/catering contracts, and emceed opening plenary sessions.\nEducation: BBA in Marketing & Events, Harbor City University (2019 – 2022).",
+    "job_description": "Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P30",
+    "domain": "qa_testing",
+    "role_title": "QA Automation Engineer",
+    "company_style": "Healthcare Scheduling SaaS",
+    "resume_text": "AUTOMOTIVE SERVICE TECHNICIAN\nSummit Motors Service Center | Jun 2020 – Present\n- Performed 15+ daily vehicle diagnostics, brake repairs, wheel alignments, and electrical troubleshooting using OBD-II scanners.\n- Completed preventative maintenance checklists and documented service recommendations for advisors.\nCertification: ITI Motor Mechanic Vehicle Certificate (2020).",
+    "job_description": "Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P31",
+    "domain": "product_non_cs",
+    "role_title": "Associate Product Manager",
+    "company_style": "Consumer EdTech Platform",
+    "resume_text": "ASSOCIATE PRODUCT MANAGER — Mumbai, IN\nEXPERIENCE\nAPM, LearnLeap Consumer App | Jan 2023 – Present\n- Owned new-learner onboarding and Day-7 activation across mobile web and Android, lifting week-one retention by 11 percentage points via three iterative A/B tests.\n- Conducted 45+ interviews with students and teachers; converted findings into crisp PRDs and prioritized Jira backlogs with engineering and design.\n- Queried Amplitude funnels and SQL cohort tables weekly to track drop-offs and review experiments with leadership.\nProduct Intern, NoteNest EdTech | Jun 2022 – Dec 2022\n- Drafted wireframe flows in Figma and ran post-launch survey analyses.\nEDUCATION\nBBA (Hons), Western Business School (2019 – 2022)",
+    "job_description": "We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P32",
+    "domain": "product_non_cs",
+    "role_title": "Associate Product Manager",
+    "company_style": "Consumer EdTech Platform",
+    "resume_text": "PRODUCT ANALYST\nLoopShop Consumer Platform | Jul 2023 – Present\n• Supported two PM squads with SQL funnel analysis, retention cohorts, and A/B test readout decks in Excel and Mixpanel.\n• Synthesized quarterly in-app survey feedback into feature briefs and low-fidelity wireframes for sprint grooming.\n• Partnered with engineering to verify event tracking specs ahead of major checkout launches.\nEducation: B.Tech in Industrial Engineering, Sahyadri Institute (2019 – 2023).\nSkills: SQL, Mixpanel, Excel, A/B Testing, Survey Synthesis, Wireframing, PowerPoint.",
+    "job_description": "We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P33",
+    "domain": "product_non_cs",
+    "role_title": "Associate Product Manager",
+    "company_style": "Consumer EdTech Platform",
+    "resume_text": "BUSINESS OPERATIONS ASSOCIATE\nBridgeWork Staffing | Apr 2023 – Present\n- Streamlined client onboarding checklists, SOP playbooks, and SLA trackers in Notion and Google Sheets.\n- Coordinated cross-team rollouts between sales, compliance, and customer support; ran basic SQL exports for monthly Ops reviews.\nEducation: B.Com (Management), Capital City College (2020 – 2023).\nStrengths: Process Mapping, Stakeholder Communication, Excel/Sheets, Notion, SOP Writing.",
+    "job_description": "We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P34",
+    "domain": "product_non_cs",
+    "role_title": "Associate Product Manager",
+    "company_style": "Consumer EdTech Platform",
+    "resume_text": "FRONTEND SOFTWARE ENGINEER\nPixelCraft Web Apps | Jul 2023 – Present\n• Translated designer Figma handoffs into production React and TypeScript screens following specs delivered by product managers.\n• Participated in bi-weekly sprint demos, estimated Jira tickets, and fixed responsive CSS bugs across desktop and mobile.\nEducation: B.Tech in Computer Science, Coastal Tech University (2019 – 2023).\nTools: React, TypeScript, CSS, Git, Jira, Figma handoff.",
+    "job_description": "We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P35",
+    "domain": "product_non_cs",
+    "role_title": "Associate Product Manager",
+    "company_style": "Consumer EdTech Platform",
+    "resume_text": "EMBEDDED FIRMWARE INTERN\nVoltLabs Robotics | Jan 2024 – Dec 2024\n- Wrote bare-metal C drivers for STM32 microcontrollers controlling PWM motor loops and SPI/I2C sensor buses.\n- Verified timing waveforms with oscilloscopes, soldered prototype PCBs, and debugged timer interrupts in Git-versioned repos.\nEducation: B.E. in Electronics Engineering, Valley Engineering College (2021 – 2025).",
+    "job_description": "We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  },
+  {
+    "pair_id": "P36",
+    "domain": "product_non_cs",
+    "role_title": "Associate Product Manager",
+    "company_style": "Consumer EdTech Platform",
+    "resume_text": "WAREHOUSE LOGISTICS OPERATOR\nSwiftLine Distribution Hub | Sep 2021 – Present\n- Operated counterbalance forklifts for pallet intake, cross-dock staging, and overnight outbound truck loading.\n- Maintained 99% shipment scan accuracy using handheld WMS barcode scanners while adhering to OSHA-style safety SOPs.\nCertification: Certified Forklift Operator License (2021).",
+    "job_description": "We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.",
+    "review_status": "V2 DRAFT — awaiting independent reviewer check; NOT scored"
+  }
+]

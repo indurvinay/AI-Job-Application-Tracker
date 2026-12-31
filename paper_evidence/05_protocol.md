@@ -1,7 +1,7 @@
 # 05 — Experiment Protocol (Stage 2 — STOP FOR APPROVAL)
 
-> **Status:** APPROVED WITH REVISIONS — **NO Stage 3 experiments executed yet.** Waiting for author reply `"run Stage 3"`.  
-> **Frozen Code Version:** Commit `8696c123c1ba0cdf9ece231ce5aeeccf2f5c869e` (`8696c12`, local-only until author pushes after secret check; no force push). **No code, prompt, threshold, or weight changes permitted once any test set is run.**  
+> **Status:** APPROVED — **Stage 3 PARTIALLY EXECUTED** (E1 synthetic `N=100`, E1 external unlabelled scan `n=19`, E2 offline baselines `n=36`, E4 `/ats-check`, and E5 offline/stub completed; **all live Gemini calls for E2/E3/E4/E5-injection remain PAUSED** pending resolution of `reviewer.xlsx` `36/36 "No"` flags or explicit author override).  
+> **Frozen Code Version:** Commit `8696c123c1ba0cdf9ece231ce5aeeccf2f5c869e` (`8696c12`, pushed to `origin/main`; protocol & initial Stage 3 raw outputs pushed in `877b83d`). **No code, prompt, threshold, or weight changes permitted once any test set is run.**  
 > **Excluded Artifact:** `benchmark/benchmark_ai_service.py` stays untracked and excluded from all paper evidence.
 
 ## 1. Study Metadata
@@ -120,9 +120,9 @@
 
 ---
 
-**STOP — Waiting for `"run Stage 3"`:**  
-No experiments have been executed. Before replying `"run Stage 3"`, please provide/complete:
-1. Department & college name, 3 rater names/backgrounds, and daily Gemini API Studio limit.
-2. Independent person's review/edit of `evaluation/e2_pairs.json` (draft already created with blank shuffled sheets in `paper_evidence/sheets/e2_rater_{1,2,3}.csv`).
-3. **REQUIRED:** At least `20` author- or friend-made Word/Canva/LaTeX PDFs for E1 Subset 2, stating who made each file (must be collected and labelled before completing Stage 4 E1 reporting).
-4. Remember to sync `SERVICE_API_KEY` on both Render services before pushing `800c2d1` and `8696c12` to GitHub.
+**Protocol Note (Updated Post Stage 3 Partial Run):**
+Stage 3 offline/non-Gemini experiments have been executed and Stage 4/5 drafts generated (`06_results.md`–`11_self_audit.md`). Before completing remaining Stage 3 live runs and final submission:
+1. Supply department & college name, `R1`/`R3`/`Reviewer` backgrounds, and daily Gemini AI Studio limit.
+2. Resolve `reviewer.xlsx` (`36/36 "No"` flags) — either rewrite `evaluation/e2_pairs.json` and re-rate (recommended) or explicitly authorize an override run (`<= 18` gen calls/day, `<= 4`/min).
+3. **REQUIRED:** Add at least `1` more author- or friend-made PDF (currently `19/20`) and complete `paper_evidence/sheets/e1_label_check.csv` (`creator` + verified labels).
+4. Complete `paper_evidence/sheets/e3_faithfulness_audit.csv` after E3 cover letters are generated.

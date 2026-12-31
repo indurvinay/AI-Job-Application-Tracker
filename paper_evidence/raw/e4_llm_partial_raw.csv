@@ -1,0 +1,16 @@
+endpoint,sample_id,timestamp_utc,model_requested,model_returned,status_code,valid_json,latency_ms,words_or_questions,email_dispatched,error
+cover-letter,S1,2026-12-31T07:33:20Z,gemini-3.6-flash,gemini-3.6-flash,200,True,8105.15,194,False,
+cover-letter,S2,2026-12-31T07:33:36Z,gemini-3.6-flash,,503,False,30213.13,0,False,"{""error"":""AI unavailable"",""detail"":""timeout of 30000ms exceeded""}"
+cover-letter,S3,2026-12-31T07:34:06Z,gemini-3.6-flash,,503,False,30177.78,0,False,"{""error"":""AI unavailable"",""detail"":""timeout of 30000ms exceeded""}"
+cover-letter,S4,2026-12-31T07:34:36Z,gemini-3.6-flash,,503,False,30067.05,0,False,"{""error"":""AI unavailable"",""detail"":""timeout of 30000ms exceeded""}"
+cover-letter,S5,2026-12-31T07:35:06Z,gemini-3.6-flash,,503,False,30048.73,0,False,"{""error"":""AI unavailable"",""detail"":""timeout of 30000ms exceeded""}"
+interview-prep,S1,2026-12-31T07:35:36Z,gemini-3.6-flash,,503,False,30053.5,0,False,"{""error"":""AI unavailable"",""detail"":""timeout of 30000ms exceeded""}"
+interview-prep,S2,2026-12-31T07:36:06Z,gemini-3.6-flash,,503,False,30037.89,0,False,"{""error"":""AI unavailable"",""detail"":""timeout of 30000ms exceeded""}"
+interview-prep,S3,2026-12-31T07:36:36Z,gemini-3.6-flash,,503,False,30028.57,0,False,"{""error"":""AI unavailable"",""detail"":""timeout of 30000ms exceeded""}"
+interview-prep,S4,2026-12-31T07:37:06Z,gemini-3.6-flash,,503,False,30077.4,0,False,"{""error"":""AI unavailable"",""detail"":""timeout of 30000ms exceeded""}"
+interview-prep,S5,2026-12-31T07:37:36Z,gemini-3.6-flash,,503,False,30073.01,0,False,"{""error"":""AI unavailable"",""detail"":""timeout of 30000ms exceeded""}"
+cold-email,S1,2026-12-31T07:38:06Z,gemini-3.6-flash,,503,False,2204.79,0,False,"{""error"":""AI unavailable"",""detail"":""\nInvalid `prisma.user.findUnique()` invocation in\n<USER_HOME>\\.gemini\\antigravity\\scratch\\job-tracker\\backend\\src\\controllers\\aiController.js:260:36\n\n  257   if (!"
+cold-email,S2,2026-12-31T07:38:22Z,gemini-3.6-flash,,503,False,2056.1,0,False,"{""error"":""AI unavailable"",""detail"":""\nInvalid `prisma.user.findUnique()` invocation in\n<USER_HOME>\\.gemini\\antigravity\\scratch\\job-tracker\\backend\\src\\controllers\\aiController.js:260:36\n\n  257   if (!"
+cold-email,S3,2026-12-31T07:38:38Z,gemini-3.6-flash,,503,False,2118.0,0,False,"{""error"":""AI unavailable"",""detail"":""\nInvalid `prisma.user.findUnique()` invocation in\n<USER_HOME>\\.gemini\\antigravity\\scratch\\job-tracker\\backend\\src\\controllers\\aiController.js:260:36\n\n  257   if (!"
+cold-email,S4,2026-12-31T07:38:54Z,gemini-3.6-flash,,503,False,2128.84,0,False,"{""error"":""AI unavailable"",""detail"":""\nInvalid `prisma.user.findUnique()` invocation in\n<USER_HOME>\\.gemini\\antigravity\\scratch\\job-tracker\\backend\\src\\controllers\\aiController.js:260:36\n\n  257   if (!"
+cold-email,S5,2026-12-31T08:02:00Z,gemini-3.6-flash,,503,False,12101.71,0,False,"{""error"":""AI unavailable"",""detail"":""\nInvalid `prisma.user.findUnique()` invocation in\n<USER_HOME>\\.gemini\\antigravity\\scratch\\job-tracker\\backend\\src\\controllers\\aiController.js:260:36\n\n  257   if (!"

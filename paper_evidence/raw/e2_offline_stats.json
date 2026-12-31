@@ -1,0 +1,40 @@
+{
+  "experiment": "E2_offline_partial",
+  "complete_cases_n": 36,
+  "dropped_pairs": 0,
+  "reviewer_caveat": "reviewer.xlsx (renamed from reviewer (1).xlsx) marked No on 36/36 synthetic pairs; R1/R3 metadata blank; R2 is first author (independence threat).",
+  "bootstrap_B": 5000,
+  "seed": 20261230,
+  "inter_rater_agreement": {
+    "exact_3way_agreement": "32/36",
+    "krippendorff_alpha_ordinal": 0.9817,
+    "spearman_r1_r2": 0.9779,
+    "spearman_r1_r3": 0.9779,
+    "spearman_r2_r3": 0.9902
+  },
+  "method_correlations_vs_median_human": {
+    "keyword_overlap": {
+      "spearman_rho": 0.9672,
+      "ci_95_low": 0.9251,
+      "ci_95_high": 0.9821,
+      "n": 36
+    },
+    "tfidf_cosine": {
+      "spearman_rho": 0.964,
+      "ci_95_low": 0.9176,
+      "ci_95_high": 0.981,
+      "n": 36
+    },
+    "embedding_cosine": "NOT MEASURED \u2014 live Gemini run awaiting reviewer/override approval",
+    "llm_rubric": "NOT MEASURED \u2014 live Gemini run awaiting reviewer/override approval",
+    "hybrid_full": "NOT MEASURED \u2014 requires embedding_cosine and llm_rubric"
+  },
+  "paired_delta_rho": {
+    "tfidf_minus_keyword": {
+      "delta_rho": -0.0032,
+      "ci_95_low": -0.0173,
+      "ci_95_high": 0.0
+    }
+  },
+  "llm_repeat_variance": "NOT MEASURED \u2014 live Gemini run not executed"
+}

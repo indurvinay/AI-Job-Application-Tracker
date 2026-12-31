@@ -1,0 +1,10 @@
+{
+  "claim": "C04",
+  "timestamp_utc": "2026-12-31T07:32:44Z",
+  "embed_model": "gemini-embedding-2",
+  "generation_calls_made": 0,
+  "key_configured": true,
+  "embedding_cosine": 84.53,
+  "embedding_dim": 3072,
+  "embedding_status": "ok"
+}
