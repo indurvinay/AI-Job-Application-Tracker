@@ -8,7 +8,9 @@
 - **Target Venue & Page Limit:** **ICCICSS 2027**, IEEE two-column conference format, provisionally **6 pages**.
 - **Authors (in order):** **I. Vinay Kumar**; **D. Pranay Kumar** (guide). *Department and college: `[TO BE SUPPLIED BY AUTHOR]`.*
 - **Deadline:** **25 January 2027**.
-- **Daily Gemini API Quota Cap (AI Studio):** `[TO BE SUPPLIED BY AUTHOR]` *(Stage 3 scripts track daily call counts and can split runs across days to stay within quota).*
+- **Daily Gemini API Quota Cap (AI Studio):** **`<= 18` `gemini-3.6-flash` generation calls per day** and **`<= 4` calls per minute** (`>= 15.5 s` pacing between calls). All Stage 3 LLM scripts cache completed rows in `paper_evidence/raw/` and enforce `--max-calls` so runs split cleanly across multiple days.
+- **Excluded Earlier Files (Quarantined):** `paper_evidence/sheets/Rating_Sheet_Format_(1).xlsx` and `paper_evidence/sheets/Review_Sheet_Format (1).xlsx` are **EXCLUDED from all evidence** because their `P01–P36` text did not match `evaluation/e2_pairs.json` (and `Rating_Sheet_Format_(1).xlsx` contained an overwritten `P01` resume + missing rater metadata).
+- **Required Validation for Upcoming `reviewer.xlsx` and `rater_1..3.xlsx`:** Before using them in E2, **every `pair_id`, `job_description`, and `resume_text`** must be checked verbatim against `evaluation/e2_pairs.json` (any mismatch or post-rating edit halts E2 until re-rated).
 - **Independent Raters (E2 & E3):** `[THREE NAMES AND BACKGROUND — TO BE SUPPLIED BY AUTHOR]`. Raters work independently and never see system scores or intended fit levels.
 - **Model Recording Policy:** Every live run logs exact `GEMINI_MODEL` (`gemini-3.6-flash`), `GEMINI_EMBED_MODEL` (`gemini-embedding-2`), UTC date/timestamp, HTTP status, and failures. Because `gemini-3.6-flash` ignores `temperature`/`top_p`, repeat-run variance is measured explicitly (E2).
 
@@ -104,15 +106,15 @@
 4. **Heuristic Weight Choices:** Untuned weights (`ATS_WEIGHTS`, equal `0.25` hybrid) reflect baseline design rather than optimal learned weights.
 5. **Localhost vs. Cloud Latency:** Local `i3-10110U` timings exclude Render cold starts, TLS, and Supabase network hops.
 
-## 5. Corrected Live API Call Budget (Stage 3 — Spread Across Days If Quota Requires)
-| Experiment | `gemini-3.6-flash` Generation Calls | `gemini-embedding-2` Embed Calls (each `embed_content` call embeds 1 pair = 2 texts) |
-| :--- | :---: | :---: |
-| E1 (ATS rules) | `0` | `0` |
-| E2 (36 base + 12×2 repeat = 60, or 36+36 = 72 if fresh 3×) | `60`–`72` | `36` |
-| E3 (20 cover letters + 20×2 embed pairs: C–J & C–R) | `20` | `40` |
-| E4 (4 LLM endpoints × 10 + 5 concurrent `/analyze`) | **`45`** | **`15`** *(10 warm + 5 concurrent `/analyze`)* |
-| E5 (3 prompt-injection `/analyze` probes) | `3` | `3` |
-| **Total** | **`128`–`140`** | **`94`** |
+## 5. Corrected Live API Call Budget (Stage 3 — `<= 18 gen calls/day`, `<= 4/min`)
+| Experiment | `gemini-3.6-flash` Generation Calls | `gemini-embedding-2` Embed Calls (1 call = 2 texts) | Estimated Days at `<= 18` gen/day |
+| :--- | :---: | :---: | :---: |
+| E1 (ATS rules) | `0` | `0` | `0` *(100 synthetic done; 20+ human PDFs pending)* |
+| E2 (36 base + 12×2 repeat = 60, or 36+36 = 72) | `60`–`72` | `36` | `4` days |
+| E3 (20 cover letters + 20×2 embed pairs: C–J & C–R) | `20` | `40` | `2` days |
+| E4 (4 LLM endpoints × 10 + 5 concurrent `/analyze`) | **`45`** | **`15`** *(10 warm + 5 concurrent `/analyze`)* | `3` days *(`/ats-check` part already done)* |
+| E5 (3 prompt-injection `/analyze` probes) | `3` | `3` | shares day with E4 |
+| **Total** | **`128`–`140`** | **`94`** | **`~8–9` days** *(resumable via cache)* |
 
 *(Each Stage 3 script enforces `--max-calls` and caches completed rows in `/paper_evidence/raw/` so runs can safely resume across multiple days.)*
 
