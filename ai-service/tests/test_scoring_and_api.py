@@ -109,9 +109,23 @@ class TestApiWithoutGeminiKey(unittest.TestCase):
         importlib.reload(ai_main)
         cls.client = TestClient(ai_main.app)
 
-    def test_generative_routes_return_503_ai_unavailable(self):
+    def test_generative_routes_require_resume_return_400(self):
         for path in ("/cover-letter", "/interview-prep", "/cold-email"):
             r = self.client.post(path, data={"job_description": SAMPLE_JD, "company": "Acme", "role": "Dev"})
+            self.assertEqual(r.status_code, 400, f"{path} returned {r.status_code}: {r.text}")
+            self.assertIn("resume", r.text.lower())
+
+    def test_generative_routes_return_503_ai_unavailable(self):
+        for path in ("/cover-letter", "/interview-prep", "/cold-email"):
+            r = self.client.post(
+                path,
+                data={
+                    "job_description": SAMPLE_JD,
+                    "company": "Acme",
+                    "role": "Dev",
+                    "resume_text_input": FULL_RESUME,
+                },
+            )
             self.assertEqual(r.status_code, 503, f"{path} returned {r.status_code}: {r.text}")
             self.assertIn("AI unavailable", r.text)
 

@@ -6,7 +6,7 @@ const { sendColdEmailToRecruiter } = require('../utils/mailer');
 
 const prisma = new PrismaClient();
 const AI_SERVICE_URL = (process.env.AI_SERVICE_URL || 'http://localhost:8000').replace(/\/$/, '');
-const AI_SERVICE_TIMEOUT_MS = Number.parseInt(process.env.AI_SERVICE_TIMEOUT_MS || '30000', 10);
+const AI_SERVICE_TIMEOUT_MS = Number.parseInt(process.env.AI_SERVICE_TIMEOUT_MS || '120000', 10);
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const parseId = (rawId) => {
@@ -51,7 +51,25 @@ const forwardToAiService = async (path, formData) => {
   });
 };
 
+const isPrismaOrInternalError = (err) => {
+  if (!err) return false;
+  const name = err.name || '';
+  const ctorName = err.constructor?.name || '';
+  const code = typeof err.code === 'string' ? err.code : '';
+  const msg = typeof err.message === 'string' ? err.message : '';
+  return (
+    name.includes('Prisma') ||
+    ctorName.includes('Prisma') ||
+    /^P\d{4}$/.test(code) ||
+    msg.toLowerCase().includes('prisma.')
+  );
+};
+
 const handleAiError = (res, err, context) => {
+  if (isPrismaOrInternalError(err)) {
+    console.error(`[DB ERROR] ${context}:`, err.name || 'Error', err.code || '');
+    return res.status(500).json({ error: 'Database error while processing request.' });
+  }
   const status = err.response?.status;
   const detail = err.response?.data?.detail || err.message || 'AI service request failed.';
   console.error(`[AI ERROR] ${context}:`, status || 'NO_RESPONSE', detail);
@@ -126,7 +144,11 @@ const analyzeApplication = async (req, res) => {
 const generateCoverLetter = async (req, res) => {
   try {
     const { applicationId } = req.params;
-    const { jobDescription, tone, company, role } = req.body || {};
+    const { jobDescription, tone, company, role, resumeText } = req.body || {};
+
+    if (!req.file && (!resumeText || !resumeText.trim())) {
+      return res.status(400).json({ error: 'Please upload a PDF resume or provide resume text.' });
+    }
 
     let ownedApp = null;
     if (applicationId) {
@@ -139,6 +161,7 @@ const generateCoverLetter = async (req, res) => {
       company: company || ownedApp?.company || '',
       role: role || ownedApp?.role || '',
       tone: tone || 'professional',
+      resume_text_input: resumeText || '',
     });
 
     const pythonRes = await forwardToAiService('/cover-letter', formData);
@@ -171,7 +194,11 @@ const generateCoverLetter = async (req, res) => {
 const generateInterviewPrep = async (req, res) => {
   try {
     const { applicationId } = req.params;
-    const { jobDescription, company, role } = req.body || {};
+    const { jobDescription, company, role, resumeText } = req.body || {};
+
+    if (!req.file && (!resumeText || !resumeText.trim())) {
+      return res.status(400).json({ error: 'Please upload a PDF resume or provide resume text.' });
+    }
 
     let ownedApp = null;
     if (applicationId) {
@@ -183,6 +210,7 @@ const generateInterviewPrep = async (req, res) => {
       job_description: jobDescription || ownedApp?.jobDescription || '',
       company: company || ownedApp?.company || '',
       role: role || ownedApp?.role || '',
+      resume_text_input: resumeText || '',
     });
 
     const pythonRes = await forwardToAiService('/interview-prep', formData);
@@ -249,7 +277,11 @@ const atsCheck = async (req, res) => {
 const generateColdEmail = async (req, res) => {
   try {
     const { applicationId } = req.params;
-    const { company, role, recruiterEmail, jobDescription, confirmSendEmail } = req.body || {};
+    const { company, role, recruiterEmail, jobDescription, confirmSendEmail, resumeText } = req.body || {};
+
+    if (!req.file && (!resumeText || !resumeText.trim())) {
+      return res.status(400).json({ error: 'Please upload a PDF resume or provide resume text.' });
+    }
 
     let ownedApp = null;
     if (applicationId) {
@@ -257,15 +289,11 @@ const generateColdEmail = async (req, res) => {
       if (!ownedApp) return res.status(404).json({ error: 'Application not found' });
     }
 
-    const user = await prisma.user.findUnique({ where: { id: req.userId } });
-    if (!user) {
-      return res.status(401).json({ error: 'Authenticated user not found.' });
-    }
-
     const formData = buildMultipart(req.file, {
       job_description: jobDescription || ownedApp?.jobDescription || '',
       company: company || ownedApp?.company || '',
       role: role || ownedApp?.role || '',
+      resume_text_input: resumeText || '',
     });
 
     const pythonRes = await forwardToAiService('/cold-email', formData);
@@ -297,6 +325,10 @@ const generateColdEmail = async (req, res) => {
       if (!EMAIL_REGEX.test(recipient)) {
         return res.status(400).json({ error: 'A valid recruiter email address is required to send mail.' });
       }
+      const user = await prisma.user.findUnique({ where: { id: req.userId } });
+      if (!user) {
+        return res.status(401).json({ error: 'Authenticated user not found.' });
+      }
       const sent = await sendColdEmailToRecruiter(
         recipient,
         user.name || 'Applicant',
@@ -311,13 +343,17 @@ const generateColdEmail = async (req, res) => {
       statusMessage = `Cold email sent to ${recipient}.`;
     }
 
-    await createNotification(
-      req.userId,
-      'INFO',
-      emailDispatched
-        ? `Cold email sent for ${company || ownedApp?.company || 'application'}.`
-        : `Cold email draft created for ${company || ownedApp?.company || 'application'}.`
-    );
+    try {
+      await createNotification(
+        req.userId,
+        'INFO',
+        emailDispatched
+          ? `Cold email sent for ${company || ownedApp?.company || 'application'}.`
+          : `Cold email draft created for ${company || ownedApp?.company || 'application'}.`
+      );
+    } catch (notifyErr) {
+      console.error('[NOTIFY WARN] cold-email notification failed:', notifyErr.name || 'Error');
+    }
 
     return res.json({
       message: statusMessage,

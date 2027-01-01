@@ -1,0 +1,26 @@
+{
+  "diagnosis": "2a_single_direct_fastapi_call",
+  "timestamp_utc_start": "2027-01-01T11:25:33Z",
+  "model": "gemini-3.6-flash",
+  "gemini_calls_intended": 1,
+  "http_status": 200,
+  "duration_ms": 62362.77,
+  "duration_s": 62.36,
+  "saw_429_in_logs": false,
+  "saw_retry_in_logs": false,
+  "body_preview": "{\"cover_letter\":\"Dear ClearStream Payments Team,\\n\\nI am thrilled to submit my application for the Backend Engineer role. ClearStream Payments is building modern, high-throughput financial infrastructure, and I am amped about the opportunity to help construct the fast, reliable Python APIs driving your platform forward.\\n\\nYour tech stack and engineering priorities hit the exact sweet spot of mode",
+  "http_events": [
+    {
+      "t_utc": "2027-01-01T11:26:35.168195Z",
+      "logger": "httpx",
+      "level": "INFO",
+      "msg": "HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent \"HTTP/1.1 200 OK\""
+    },
+    {
+      "t_utc": "2027-01-01T11:26:36.342422Z",
+      "logger": "httpx",
+      "level": "INFO",
+      "msg": "HTTP Request: POST http://testserver/cover-letter \"HTTP/1.1 200 OK\""
+    }
+  ]
+}

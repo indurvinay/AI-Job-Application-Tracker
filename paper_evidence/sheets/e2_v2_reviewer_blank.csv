@@ -1,5 +1,5 @@
 Pair ID,Job title,Job description,Resume,Realistic? (Yes/No),What should be corrected
-P01,Frontend Software Engineer,"We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.","CANDIDATE A — Bengaluru, IN | Portfolio: candidate-a.example
+P01,Frontend Software Engineer,"We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.","CANDIDATE A | Bengaluru, IN | Portfolio: candidate-a.example
 EXPERIENCE
 Software Engineer (Frontend), Northstar Metrics | Jun 2023 – Present
 - Owned customer reporting screens built in React and strict TypeScript, cutting initial JS payload by 29% through route splitting and lazy chart imports.
@@ -9,244 +9,294 @@ Junior Web Developer, Cedarline Studio | Jul 2022 – May 2023
 - Built interactive subscription billing forms connected to JSON REST endpoints using modern ES2022 and CSS utility classes.
 EDUCATION
 B.Tech in Computer Science, Deccan Institute of Technology (2018 – 2022)
-CORE TOOLS: React, TypeScript, modern JavaScript, semantic HTML, responsive CSS, SVG charting libraries, Git.",,
-P02,Frontend Software Engineer,"We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.","Profile: Product-minded web engineer with 2.5 years building customer-facing dashboards and self-serve onboarding portals.
+TOOLS: React, TypeScript, JavaScript, HTML5, CSS3, SVG charting, Git.",,
+P02,Frontend Software Engineer,"We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.","Profile: Product-minded web engineer with 2.5 years building customer-facing dashboards, invoice workflows, and self-serve onboarding portals for SaaS clients.
 Work History:
-• Web Developer at HarborPay Labs (Jan 2024 – Present): Delivered reusable modal, form, and invoice-table components in React 18 and JavaScript; integrated paginated REST services and client-side caching.
-• Frontend Associate at Brightpath Digital (Jul 2022 – Dec 2023): Maintained responsive marketing and account settings pages with Bootstrap, Tailwind, and semantic HTML/CSS; wrote Jest unit checks for validation helpers.
-Academic Background: B.E. in Information Science, Cauvery Engineering College, 2022.
+• Web Developer at HarborPay Labs (Jan 2024 – Present): Delivered reusable modal, form, and invoice-table components in React 18 and JavaScript; integrated paginated REST services, optimistic updates, and client-side caching. Reduced duplicate API calls during tab switches by 41%.
+• Frontend Associate at Brightpath Digital (Jul 2022 – Dec 2023): Maintained responsive marketing and account settings pages using Bootstrap, utility CSS, and semantic HTML; authored Jest unit checks covering client-side validation helpers.
+Academic Background: B.E. in Information Science, Cauvery Engineering College (2018 – 2022).
 Stack: JavaScript, React, Node.js, Express, CSS3, Git, Postman, Jest.",,
-P03,Frontend Software Engineer,"We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.","CANDIDATE C — UI Developer
+P03,Frontend Software Engineer,"We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.","CANDIDATE C — UI Developer | Pune, IN
 Kestrel Creative Agency (Remote) | UI Developer Intern → Junior | Mar 2024 – Present
-• Converted Figma wireframes into responsive landing pages and multi-step inquiry forms using HTML5, CSS Grid, and React hooks.
-• Hooked contact and newsletter forms up to third-party REST webhooks and fixed layout shifts on Safari and mobile Chrome.
-• Managed feature branches and pull-request reviews on GitHub alongside two senior designers.
-Education: B.Sc. in Computer Applications, Riverbend University, 2024.
-Skills: HTML, CSS, JavaScript, React basics, Figma, Git, Responsive Design.",,
-P04,Frontend Software Engineer,"We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.","BACKEND SYSTEMS ENGINEER — Hyderabad, IN
+• Converted 22 Figma wireframes into responsive landing pages, pricing selectors, and multi-step inquiry forms using semantic HTML5, CSS Grid, and React hooks.
+• Connected contact and newsletter forms to third-party REST webhooks, validated client payloads, and fixed layout shifts on mobile Safari and Chrome.
+• Collaborated with two senior designers and one backend contractor through structured GitHub branches and weekly pull-request reviews.
+Campus Web Project (2023): Built a responsive club event calendar storing RSVPs in browser local storage with keyboard-accessible tabs.
+Education: B.Sc. in Computer Applications, Riverbend University (2021 – 2024).
+Skills: HTML, CSS, JavaScript, React hooks, Figma, Git, Responsive Design.",,
+P04,Frontend Software Engineer,"We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.","BACKEND SYSTEMS ENGINEER | Hyderabad, IN
 WORK EXPERIENCE
 Software Engineer II, Copperleaf Ledger | Aug 2023 – Present
-- Designed transactional REST microservices in Python and FastAPI serving 4M daily settlement reads.
-- Authored PostgreSQL schema migrations, composite indexes, and nightly reconciliation cron jobs in Dockerized Linux environments.
+- Designed transactional REST microservices in Python and FastAPI serving 4M daily settlement reads with strict schema validation and structured error codes.
+- Authored PostgreSQL migrations, composite B-tree indexes, and nightly reconciliation cron jobs packaged inside Dockerized Linux containers.
+- Tuned SQLAlchemy connection pools and added Prometheus latency alerts cutting timeout incidents by 52% during end-of-month settlement peaks.
 Associate Developer, Vertex Cloud Apps | Jul 2022 – Jul 2023
-- Maintained internal Flask tools and automated pytest suites; occasionally edited Jinja HTML status templates for ops teams.
+- Maintained internal Flask tools, automated pytest suites, and scheduled report generators writing summary CSVs for finance operations.
 EDUCATION
-B.Tech in Information Technology, Osmania Technical College (2018 – 2022)",,
-P05,Frontend Software Engineer,"We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.","MECHANICAL DESIGN ENGINEER
-Overview: Four years translating manufacturing specs into production CAD assemblies and fabrication drawings.
-• Senior CAD Designer, Meridian Precision Works (2022 – Present): Produced sheet-metal enclosures and fixture assemblies in SolidWorks; ran tolerance stack-up checks and released Bills of Materials for CNC machining.
-• Design Engineer, Anvil Components (2020 – 2022): Drafted 2D shop drawings in AutoCAD with GD&T callouts and supported incoming quality audits.
-Education: B.E. in Mechanical Engineering, Bharati Institute of Engineering, 2020.
+B.Tech in Information Technology, Osmania Technical College (2018 – 2022)
+SKILLS: Python, FastAPI, Flask, PostgreSQL, Docker, Linux, pytest, Git.",,
+P05,Frontend Software Engineer,"We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.","MECHANICAL DESIGN ENGINEER | Coimbatore, IN
+Overview: Four years translating customer manufacturing specifications into production 3D CAD assemblies, sheet-metal enclosures, and inspection drawings.
+• Senior CAD Designer, Meridian Precision Works (May 2022 – Present): Produced fixture assemblies and bracket enclosures in SolidWorks for automotive stamping lines; ran tolerance stack-up checks, coordinated prototype tooling trials, and released Bills of Materials for CNC machining across 30+ parts per quarter.
+• Design Engineer, Anvil Components (Jul 2020 – Apr 2022): Drafted 2D fabrication drawings in AutoCAD with GD&T callouts, verified weldment clearances with shop-floor machinists, and supported incoming CMM quality audits.
+Education: B.E. in Mechanical Engineering, Bharati Institute of Engineering (2016 – 2020).
 Tools: SolidWorks, AutoCAD, GD&T, ERP BOMs, MS Excel, Quality Inspection.",,
-P06,Frontend Software Engineer,"We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.","RETAIL OPERATIONS SUPERVISOR
+P06,Frontend Software Engineer,"We are hiring a Frontend Software Engineer to build accessible customer dashboards and interactive workflow tools. Responsibilities: develop reusable React and TypeScript UI components, manage asynchronous state with REST APIs, optimize bundle size and Core Web Vitals, collaborate with product designers on responsive Tailwind CSS layouts, and write automated component tests using Vitest or React Testing Library. Required: 2+ years with React, modern JavaScript/TypeScript, HTML/CSS, Git workflows, and API integration. Preferred: Recharts or D3 data visualization, Vite, and Playwright end-to-end testing.","RETAIL OPERATIONS SUPERVISOR | Nagpur, IN
 Greenfield Mart, Store #114 | Shift Supervisor | Oct 2021 – Present
-Supervised daily front-end floor operations across 14 cashiers and stock clerks during peak weekend traffic.
+Supervised daily front-end floor operations across 14 cashiers and stock clerks serving 900+ weekday transactions and peak weekend traffic.
 Key contributions:
-- Reconciled end-of-day POS drawers and reduced inventory shrinkage by 18% through bi-weekly cycle counts.
-- Onboarded and trained six seasonal associates on returns handling, shelf resets, and customer escalation policies.
-Education: Diploma in Retail Management, City Commerce College, 2021.
-Core strengths: Shift Scheduling, POS Operations, Merchandising, Customer Care, Cash Reconciliation.",,
-P07,Backend Engineer (Python / APIs),"Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.","SENIOR PYTHON ENGINEER — Pune, IN
+- Reconciled end-of-day POS registers, verified vendor delivery manifests, and reduced inventory shrinkage by 18% through bi-weekly cycle counts.
+- Onboarded and trained six seasonal associates on returns processing, planogram shelf resets, loss-prevention habits, and customer escalation policies.
+- Rebuilt weekly shift rosters using historical footfall logs to trim overtime hours by 11%.
+Sales Associate, Metro Corner Mart (Jun 2020 – Sep 2021): Assisted checkout lanes and restocked grocery aisles.
+Education: Diploma in Retail Management, City Commerce College (2020).",,
+P07,Backend Engineer (Python / APIs),"Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.","SENIOR PYTHON ENGINEER | Pune, IN
 EXPERIENCE
 Backend Engineer, ClearStream Payments | Apr 2022 – Present
-- Built idempotent webhook ingestion and merchant payout APIs in Python 3 using typed request schemas and async workers.
+- Built idempotent webhook ingestion and merchant payout APIs in Python 3 using typed request schemas and asynchronous background workers.
 - Diagnosed slow ledger queries via EXPLAIN ANALYZE, adding partial B-tree indexes in PostgreSQL that trimmed tail response times from 420 ms to 110 ms.
 - Containerized six internal services with multi-stage Docker builds, automated integration checks in CI, and deployed behind rate-limited gateways on Linux VMs.
 Junior Software Engineer, Finbridge Systems | Jul 2020 – Mar 2022
-- Maintained internal billing jobs, database migrations, and Redis session stores backed by token-based auth.
+- Maintained internal billing jobs, schema migrations, and Redis session stores protected by signed token auth.
 EDUCATION
 B.E. in Computer Engineering, Sahyadri University (2016 – 2020)
-SKILLS: Python 3, FastAPI, PostgreSQL, Redis, Docker, pytest, Linux, SQLAlchemy, AWS, Message Queues.",,
-P08,Backend Engineer (Python / APIs),"Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.","Summary: Python web developer with 2.5 years shipping RESTful backend services and relational data pipelines.
+SKILLS: Python 3, FastAPI, PostgreSQL, Redis, Docker, pytest, Linux, SQLAlchemy.",,
+P08,Backend Engineer (Python / APIs),"Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.","Summary: Python web developer with 2.5 years shipping RESTful backend services, webhook integrations, and relational data pipelines for B2B operations software.
 Roles:
-1) Software Engineer, SignalDesk Tech (May 2023 – Present) — Built Flask and FastAPI endpoints for ticketing and webhook relays; secured routes with signed JWTs and wrote unit/integration tests using pytest.
-2) Backend Intern → Associate, Bluepeak Data (Jul 2022 – Apr 2023) — Maintained PostgreSQL tables, scheduled ETL scripts, and shipped Docker images to staging servers via Git.
-Education: B.Tech CSE, Krishna Valley Institute of Technology (2018 – 2022).
+1) Software Engineer, SignalDesk Tech (May 2023 – Present) — Built Flask and FastAPI endpoints for ticketing queues and outbound webhooks; secured routes with signed JWTs, enforced pagination limits, and wrote unit/integration tests using pytest. Maintained zero-downtime staging deployments twice per week.
+2) Backend Intern → Associate, Bluepeak Data (Jul 2022 – Apr 2023) — Maintained PostgreSQL schemas, scheduled nightly Python ETL scripts, documented OpenAPI payloads, and shipped Docker images to staging servers via Git.
+Education: B.Tech in Computer Science, Krishna Valley Institute of Technology (2018 – 2022).
 Languages & Tools: Python, SQL, PostgreSQL, Flask, FastAPI, Docker, pytest, Git, Linux CLI.",,
-P09,Backend Engineer (Python / APIs),"Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.","NODE.JS BACKEND DEVELOPER
+P09,Backend Engineer (Python / APIs),"Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.","NODE.JS BACKEND DEVELOPER | Indore, IN
 Experience
 Software Engineer, KartFlow Commerce | Aug 2023 – Present
-- Developed REST APIs in Node.js and Express with JWT middleware, Prisma ORM, and PostgreSQL for order fulfillment.
-- Packaged services in Docker and configured automated GitHub Actions linting and unit tests.
+- Developed transactional REST APIs in Node.js and Express with JWT middleware, Prisma ORM, and PostgreSQL backing order fulfillment for 120 retail merchants.
+- Packaged backend services inside Docker images and configured automated GitHub Actions linting, migration checks, and unit test runs on every pull request.
+- Implemented webhook retry schedules with exponential backoff to handle flaky courier callbacks.
 Junior Developer, CloudMint Studios | Jul 2022 – Jul 2023
-- Wrote SQL reporting views, webhook handlers, and helper Python scripts for nightly CSV imports.
+- Wrote SQL reporting views, Express webhook handlers, and Python helper scripts for nightly CSV catalog imports.
 Education: B.Tech in Computer Science, Narmada College of Engineering (2018 – 2022).
-Technical Profile: JavaScript, TypeScript, Node.js, Express, PostgreSQL, MongoDB, Docker, Git, Python scripting.",,
-P10,Backend Engineer (Python / APIs),"Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.","DATA & REPORTING ANALYST
+Stack: JavaScript, TypeScript, Node.js, Express, PostgreSQL, MongoDB, Docker, Git.",,
+P10,Backend Engineer (Python / APIs),"Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.","DATA & REPORTING ANALYST | Jaipur, IN
 Horizon Retail Analytics | Oct 2022 – Present
-• Built executive revenue and inventory dashboards in Tableau fed by clean SQL warehouse views across 40 stores.
-• Automated weekly vendor-file cleanup and anomaly checks using Python Pandas scripts scheduled on Windows Task Scheduler.
-• Partnered with finance leads to reconcile monthly variance spreadsheets and document KPI definitions.
+• Built executive revenue, margin, and inventory-turn dashboards in Tableau fed by clean SQL warehouse views spanning 40 regional stores.
+• Automated weekly vendor-file cleanup, duplicate checks, and outlier alerts using Python Pandas scripts scheduled on Windows Task Scheduler, saving 6 analyst hours weekly.
+• Partnered with finance leads to reconcile monthly variance spreadsheets, define SKU-level KPI formulas, and deliver quarterly category review decks.
+Analytics Intern, Silverline Distribution (Jan 2022 – Sep 2022): Cleaned ERP exports in Excel Power Query and verified invoice totals against ledger tables.
 Education: B.Sc. in Statistics & Economics, Western Metro University (2019 – 2022).
-Skills: SQL, Excel (Pivot/Power Query), Tableau, Python (Pandas), PowerPoint, Data Hygiene.",,
-P11,Backend Engineer (Python / APIs),"Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.","BRAND & VISUAL DESIGNER
-Freelance / Studio Collective (RedBrick Design Co.) | 2021 – Present
-Delivered complete visual identity packages—logos, typography guides, packaging layouts, and social templates—for twelve regional consumer brands.
-Junior Graphic Artist, Prism Print House | 2019 – 2021
-Prepared print-ready brochures, exhibition banners, and product catalogs meeting CMYK press standards.
+Skills: SQL, Excel, Tableau, Python (Pandas), PowerPoint.",,
+P11,Backend Engineer (Python / APIs),"Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.","BRAND & VISUAL DESIGNER | Kochi, IN
+Freelance / Studio Collective (RedBrick Design Co.) | Jun 2021 – Present
+• Delivered complete visual identity packages—logos, custom typography guides, carton packaging dielines, and modular social templates—for twelve regional consumer brands across food, apparel, and wellness.
+• Led client discovery workshops, presented three creative concept directions per engagement, and handed off press-verified vector files to offset printers.
+Junior Graphic Artist, Prism Print House | Jul 2019 – May 2021
+• Prepared print-ready product catalogs, tri-fold brochures, and exhibition banners meeting strict CMYK bleed and color-proofing standards.
 Education: B.Des in Visual Communication, Kalakshetra Design School (2015 – 2019).
 Software: Adobe Photoshop, Illustrator, InDesign, Canva, Typography, Color Systems.",,
-P12,Backend Engineer (Python / APIs),"Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.","SECONDARY SCIENCE EDUCATOR
+P12,Backend Engineer (Python / APIs),"Join our core API team building reliable payment reconciliation and webhook services. Responsibilities: design REST endpoints with FastAPI and Pydantic validation, maintain PostgreSQL schemas and indexes, implement JWT authentication and rate limiting, integrate asynchronous message queues, and monitor p95 latency. Required: strong Python 3, SQL/PostgreSQL query tuning, Docker containerization, automated pytest coverage, and Linux basics. Preferred: Redis caching, SQLAlchemy or Alembic migrations, and cloud deployment on AWS or Render.","SECONDARY SCIENCE EDUCATOR | Bhopal, IN
 Oakridge Public Academy | Biology Teacher | Jun 2019 – Present
-• Designed weekly lab demonstrations, safety protocols, and grading rubrics for cohorts of 120 senior high school biology students.
-• Coordinated annual science fairs and mentored student teams entering regional olympiads.
-• Tracked term-wide mastery progress and parent communications through Google Classroom.
-Education: M.Sc. in Life Sciences & B.Ed., State Education University (2016 – 2019).",,
-P13,Junior Machine Learning Engineer,"We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.","MACHINE LEARNING ENGINEER — Chennai, IN
+• Designed weekly microscopy lab demonstrations, chemical safety protocols, and structured grading rubrics for cohorts of 120 senior high school biology students.
+• Improved board-exam distinction rates by 14% over three academic cycles through spaced-retrieval quizzes and small-group revision clinics.
+• Coordinated annual inter-school science fairs, judged poster presentations, and mentored six student teams entering regional biology olympiads.
+• Tracked term-wide mastery progress, attendance alerts, and parent conferences through Google Classroom.
+Education: M.Sc. in Life Sciences (2018) and B.Ed. (2019), State Education University.
+Strengths: Curriculum Planning, Lab Safety, Student Assessment, Differentiated Instruction, Science Outreach, Google Classroom, Parent Communication.",,
+P13,Junior Machine Learning Engineer,"We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.","MACHINE LEARNING ENGINEER | Chennai, IN
 EXPERIENCE
 ML Engineer, BasketGrid Search | Jun 2023 – Present
-- Built feature-engineering jobs over 60M clickstream rows using SQL and Pandas to feed customer-propensity and product-ranking models.
-- Trained gradient-boosted trees and tabular neural baselines, improving holdout PR-AUC from 0.79 to 0.86; logged hyperparameters and artifacts in MLflow.
-- Packaged batch inference pipelines in Docker and partnered with analytics to evaluate online A/B uplift across regional cohorts.
+- Built feature-engineering jobs over 60M clickstream rows using SQL and Pandas to feed customer-propensity and product-ranking pipelines.
+- Trained gradient-boosted trees and tabular neural baselines, lifting holdout PR-AUC from 0.79 to 0.86; tracked hyperparameters and serialized artifacts in MLflow.
+- Packaged batch inference jobs in Docker and partnered with analytics to measure online A/B uplift across four regional cohorts.
 Data Science Intern, MetroCart Analytics | Jan 2023 – May 2023
-- Benchmarked demand-forecasting regressors in scikit-learn and presented weekly error breakdowns.
+- Benchmarked weekly demand-forecasting regressors in scikit-learn and presented SKU error breakdowns.
 EDUCATION
 B.Tech in Data Science & AI, Coromandel Institute of Technology (2019 – 2023)
-TOOLS: Python, SQL, Pandas, NumPy, scikit-learn, XGBoost, PyTorch, MLflow, Docker, Git.",,
-P14,Junior Machine Learning Engineer,"We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.","Profile: Data Science graduate (M.Tech) with 1.5 years across academic research and retail forecasting internship.
-Highlights:
-• Data Science Intern, ShopPulse Retail (May 2024 – Dec 2024): Cleaned store-level sales histories in Python/SQL; built logistic and random-forest baselines evaluated with cross-validation and RMSE/AUC plots.
-• Graduate Research Assistant, Applied Stats Lab (Jul 2023 – Apr 2024): Implemented tabular feature selection benchmarks using Pandas, NumPy, scikit-learn, and Matplotlib in Jupyter notebooks.
-Education: M.Tech in Data Analytics, Vindhya National University (2023 – 2025).
+TOOLS: Python, SQL, Pandas, NumPy, scikit-learn, XGBoost, PyTorch, MLflow, Docker.",,
+P14,Junior Machine Learning Engineer,"We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.","Profile: Data Science postgraduate with 1.5 years across academic tabular modeling research and retail forecasting internship work.
+Experience & Research:
+• Data Science Intern, ShopPulse Retail (May 2024 – Dec 2024): Cleaned two years of store-level sales histories in Python and SQL; built logistic and random-forest baselines evaluated through rolling cross-validation, RMSE tables, and ROC/AUC plots.
+• Graduate Research Assistant, Applied Stats Lab (Jul 2023 – Apr 2024): Implemented tabular feature-selection benchmarks comparing mutual information and permutation importance using Pandas, NumPy, scikit-learn, and Matplotlib in reproducible Jupyter notebooks.
+Education: M.Tech in Data Analytics, Vindhya National University (2023 – 2025); B.Sc. Mathematics (2022).
 Core Stack: Python, Statistics, scikit-learn, Pandas, NumPy, SQL, Git, Jupyter.",,
-P15,Junior Machine Learning Engineer,"We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.","BUSINESS INTELLIGENCE ANALYST
+P15,Junior Machine Learning Engineer,"We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.","BUSINESS INTELLIGENCE ANALYST | Visakhapatnam, IN
 ClearView Telecom | Oct 2022 – Present
-- Authored SQL cohort queries and semantic models powering daily churn, ARPU, and regional retention dashboards in Power BI and Tableau.
-- Standardized executive KPI definitions across marketing and support teams, eliminating duplicate spreadsheet reporting.
-- Used descriptive statistics and Pandas scripts for monthly segmentation deep dives.
-Education: B.Com (Analytics), Southern Commerce University (2019 – 2022).
-Skills: SQL, Power BI, Tableau, Excel, Descriptive Statistics, Basic Python.",,
-P16,Junior Machine Learning Engineer,"We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.","FRONTEND ENGINEER (E-COMMERCE)
+- Authored SQL cohort queries, window functions, and semantic models powering daily churn, ARPU, and regional retention dashboards in Power BI and Tableau for 18 branch managers.
+- Standardized executive KPI definitions across marketing, billing, and customer support teams, retiring seven duplicate manual spreadsheets.
+- Conducted monthly segmentation deep dives with descriptive statistics and Pandas scripts, identifying prepaid recharge drop-off patterns across rural towers.
+Reporting Associate, Sunline Cable Network (Jul 2021 – Sep 2022): Reconciled subscriber renewal logs and exported weekly collection summaries in Excel.
+Education: B.Com (Analytics), Southern Commerce University (2018 – 2021).
+Skills: SQL, Power BI, Tableau, Excel, Descriptive Statistics, Python.",,
+P16,Junior Machine Learning Engineer,"We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.","FRONTEND ENGINEER (E-COMMERCE) | Surat, IN
 CartCraft Retail | Jul 2023 – Present
-• Built product listing grids, faceted search filters, and mobile cart drawers in React and TypeScript backed by existing REST APIs.
-• Integrated client-side analytics events and improved checkout form accessibility scores across Chrome and Safari.
+• Built product listing grids, faceted brand/price filters, and mobile cart drawers in React and TypeScript backed by paginated REST endpoints.
+• Integrated client-side analytics event tags, reduced image CLS shifts, and raised checkout form accessibility audit scores from 78 to 95 across Chrome and Safari.
+• Wrote Vitest component tests covering coupon validation, stock badges, and out-of-stock states inside GitHub pull requests.
+Web Intern, LoomBazaar Digital (Jan 2023 – Jun 2023): Styled promotional banners and responsive size-guide modals with Tailwind CSS.
 Education: B.Tech in Computer Science, Lakeview Engineering College (2019 – 2023).
-Tools: React, TypeScript, CSS, Node.js, Git, Web Analytics.",,
-P17,Junior Machine Learning Engineer,"We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.","CIVIL SITE ENGINEER
+Tools: React, TypeScript, CSS, Node.js, Git, Vitest, Web Analytics.",,
+P17,Junior Machine Learning Engineer,"We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.","CIVIL SITE ENGINEER | Vijayawada, IN
 BuildRight Infra Pvt. Ltd. | Aug 2021 – Present
-- Supervised foundation pours, rebar inspections, and surveying checks for two 12-story residential towers.
-- Tracked daily material quantities, subcontractor milestones, and site-safety compliance logs using Primavera P6 and Excel.
-Education: B.E. in Civil Engineering, Deccan Engineering University (2017 – 2021).
-Competencies: AutoCAD, Total Station Surveying, Quantity Estimation, Site Safety, Primavera P6.",,
-P18,Junior Machine Learning Engineer,"We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.","SOUS CHEF / KITCHEN LEAD
+- Supervised excavation, foundation concrete pours, rebar binding inspections, and slump tests for two 12-story residential towers totaling 190,000 sq ft.
+- Coordinated daily labor gang allocations, concrete batching schedules, and Total Station survey checks to hold slab-cycle duration under 11 days.
+- Tracked material quantities, subcontractor billing measurements, and PPE safety-compliance audits inside Primavera P6 and Excel ledgers.
+Graduate Engineer Trainee, Krishna Highway Projects (Jul 2020 – Jul 2021): Assisted culvert drainage layout checks and asphalt compaction logs.
+Education: B.E. in Civil Engineering, Deccan Engineering University (2016 – 2020).
+Competencies: AutoCAD, Surveying, Quantity Estimation, Site Safety, Primavera P6.",,
+P18,Junior Machine Learning Engineer,"We are looking for a Junior ML Engineer to improve product ranking and demand forecasting pipelines. Responsibilities: clean and analyze large tabular datasets using Python, Pandas, and SQL; train and evaluate classification and gradient-boosted models with scikit-learn and XGBoost; run offline A/B metric analyses; and package inference jobs with reproducible tracking. Required: Python, statistics, scikit-learn, Pandas, NumPy, SQL, and Git. Preferred: PyTorch, MLflow, Docker, and cloud notebooks.","SOUS CHEF & KITCHEN LEAD | Mysuru, IN
 Saffron Bistro (70-seat dining room) | Feb 2020 – Present
-Directed evening line service across six prep and grill stations, maintaining plating consistency during 180-cover weekend turns.
-Managed weekly supplier orders, FIFO inventory rotation, menu food-cost tracking, and HACCP hygiene audits.
-Training: Diploma in Culinary Arts, Coastal Hospitality Institute (2018 – 2020).",,
-P19,Cloud / DevOps Engineer,"We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.","CLOUD INFRASTRUCTURE & SRE ENGINEER — Bengaluru, IN
+• Directed evening line service across six prep, saute, and grill stations, sustaining plating speed and temperature standards during 180-cover weekend turns.
+• Built seasonal tasting menus, standardized recipe yield cards, and lowered kitchen food-waste costs by 14% through strict FIFO walk-in inventory rotation.
+• Managed weekly produce and protein supplier purchase orders, cold-chain receiving checks, and quarterly HACCP food-hygiene inspections.
+• Mentored four commis chefs on knife safety, stock reductions, and allergen separation.
+Commis Chef, Banyan Courtyard Hotel (Jun 2018 – Jan 2020): Prepared banquet mise en place and sauces.
+Training: Diploma in Culinary Arts, Coastal Hospitality Institute (2018).",,
+P19,Cloud / DevOps Engineer,"We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.","CLOUD INFRASTRUCTURE & SRE ENGINEER | Bengaluru, IN
 EXPERIENCE
 DevOps Engineer, Ironclad Cloud Systems | May 2022 – Present
-- Managed multi-region AWS networking, EKS clusters, and modular infrastructure-as-code templates in Terraform.
-- Standardized GitOps rollouts with Helm and ArgoCD triggered from GitHub Actions pipelines, cutting average deploy time by 60%.
-- Built Prometheus metrics alerts and Grafana SLO dashboards; hardened least-privilege IAM roles and served in weekly on-call rotations.
+- Managed multi-region AWS networking, EKS clusters, and modular infrastructure-as-code templates authored in Terraform across staging and production accounts.
+- Standardized GitOps rollouts with Helm and ArgoCD triggered from GitHub Actions pipelines, cutting average deploy lead time by 60%.
+- Built Prometheus metrics alerts and Grafana SLO dashboards; hardened least-privilege IAM roles and participated in weekly on-call rotations.
 Linux Systems Associate, OrbitHost | Jul 2021 – Apr 2022
-- Automated EC2 patching, log rotation, and Docker builds with Bash and Python scripts.
+- Automated EC2 security patching, log rotation, and Docker builds with Bash and Python scripts.
 EDUCATION
 B.Tech in Electronics & Communication, Mysore Tech University (2017 – 2021)",,
-P20,Cloud / DevOps Engineer,"We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.","BUILD & SYSTEMS ENGINEER
+P20,Cloud / DevOps Engineer,"We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.","BUILD & SYSTEMS ENGINEER | Lucknow, IN
 Stackline Software | Sep 2022 – Present
-• Administer Ubuntu application servers, Nginx reverse proxies, and AWS EC2/S3 environments for 14 internal services.
-• Migrated legacy build scripts to containerized Docker Compose setups orchestrated by Jenkins and GitHub Actions.
-• Wrote Python/Bash health-check scripts, automated nightly database backups, and authored starter Terraform modules for staging VPCs.
-Education: B.E. in Computer Science, Godavari Engineering College (2018 – 2022).
-Skills: Linux, Docker, GitHub Actions, Jenkins, AWS (EC2/S3/IAM), Bash, Python, Terraform basics.",,
-P21,Cloud / DevOps Engineer,"We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.","FULL-STACK WEB DEVELOPER
+• Administer Ubuntu application servers, Nginx reverse proxies, TLS renewals, and AWS EC2/S3 environments hosting 14 internal business services.
+• Migrated brittle manual release scripts into containerized Docker Compose setups orchestrated through Jenkins and GitHub Actions with Slack status hooks.
+• Wrote Python and Bash disk/memory health-check scripts, automated nightly PostgreSQL backup verification, and authored starter Terraform modules for staging VPC subnets.
+Junior SysAdmin, NorthGrid Hosting (Jul 2021 – Aug 2022): Handled SSH key rotations, firewall rules, and cron-job monitoring tickets.
+Education: B.E. in Computer Science, Godavari Engineering College (2017 – 2021).
+Skills: Linux, Docker, GitHub Actions, Jenkins, AWS, Bash, Python, Terraform.",,
+P21,Cloud / DevOps Engineer,"We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.","FULL-STACK WEB DEVELOPER | Thiruvananthapuram, IN
 Brightleaf Apps | Jul 2023 – Present
-- Developed customer web features in React, Node.js, and Python with PostgreSQL persistence.
-- Wrote Dockerfiles for local development, pushed container previews to Render, and configured lint/test checks in GitHub Actions.
-- Troubleshot environment variables, TLS redirects, and Linux CLI logs during quarterly releases.
-Education: B.Tech in Information Technology, Eastern Valley University (2019 – 2023).",,
-P22,Cloud / DevOps Engineer,"We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.","IT SUPPORT & HELPDESK TECHNICIAN
+- Built customer workflow modules in React, Node.js, and Python backed by PostgreSQL tables and RESTful endpoints.
+- Authored Dockerfiles for reproducible local development, configured preview environments on Render, and wired lint plus automated unit tests inside GitHub Actions.
+- Diagnosed environment-variable mismatches, CORS rules, TLS redirects, and Linux CLI container logs during quarterly customer rollouts.
+Software Intern, CoralWave Tech (Jan 2023 – Jun 2023): Implemented CRUD API routes and assisted QA teams during staging smoke checks.
+Education: B.Tech in Information Technology, Eastern Valley University (2019 – 2023).
+Stack: React, Node.js, Python, PostgreSQL, Docker, Git, GitHub Actions, Linux CLI.",,
+P22,Cloud / DevOps Engineer,"We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.","IT SUPPORT & HELPDESK TECHNICIAN | Chandigarh, IN
 Apex Corporate Services | Mar 2023 – Present
-• Resolved 35+ daily Tier-1/Tier-2 tickets covering Windows 11 laptops, Microsoft 365 provisioning, VPN clients, and office Wi-Fi.
-• Managed user onboarding/offboarding, password resets, and group permissions in Active Directory.
-• Imaged new employee hardware and tracked asset warranties in Freshservice.
-Certification: CompTIA A+ (2023) | B.Sc. IT, City Science College (2020 – 2023).",,
-P23,Cloud / DevOps Engineer,"We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.","CONTENT WRITER & SEO SPECIALIST
-Beacon Media Agency | 2022 – Present
-Authored 80+ long-form B2B SaaS blog posts, lifecycle email newsletters, and landing-page headlines.
-Conducted keyword research, briefed graphic designers, and managed editorial calendars inside WordPress and Notion.
-Education: B.A. in Journalism & Mass Communication, Central Arts University (2019 – 2022).",,
-P24,Cloud / DevOps Engineer,"We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.","PHARMACY TECHNICIAN
+• Resolved 35+ daily Tier-1 and Tier-2 tickets covering Windows 11 laptops, Microsoft 365 provisioning, VPN clients, conference-room AV, and office Wi-Fi drops.
+• Managed employee onboarding/offboarding, password resets, MFA tokens, and role-group permissions inside Active Directory.
+• Imaged new employee hardware, tracked laptop warranties and toner stock in Freshservice, and reduced average first-response time from 52 minutes to 19 minutes.
+Desktop Support Trainee, SilverNet Solutions (Jul 2022 – Feb 2023): Assisted BIOS updates, printer networking, and LAN cable terminations.
+Education: B.Sc. IT, City Science College (2019 – 2022) | CompTIA A+ Certified (2023).
+Tools: Windows 11, Active Directory, Microsoft 365, Freshservice, VPN Support, Hardware Imaging.",,
+P23,Cloud / DevOps Engineer,"We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.","CONTENT WRITER & SEO SPECIALIST | Ahmedabad, IN
+Beacon Media Agency | May 2022 – Present
+• Authored 80+ long-form B2B SaaS blog guides, customer case studies, lifecycle email newsletters, and paid-search landing-page headlines across HR and fintech accounts.
+• Conducted keyword-gap audits in Ahrefs and Search Console, lifting organic blog sessions by 63% across six client domains over twelve months.
+• Built editorial calendars inside Notion, briefed freelance illustrators, proofread draft submissions for brand voice, and published formatted articles in WordPress.
+Editorial Intern, Metro Ink Publishing (Jun 2021 – Apr 2022): Drafted product roundups and social captions.
+Education: B.A. in Journalism & Mass Communication, Central Arts University (2018 – 2021).
+Skills: B2B Copywriting, SEO Audits, Ahrefs, Search Console, WordPress, Notion, Editorial Calendars.",,
+P24,Cloud / DevOps Engineer,"We need a DevOps Engineer to automate builds, environment provisioning, and service reliability across AWS. Responsibilities: maintain Terraform infrastructure modules, manage Kubernetes clusters and Helm charts, author GitHub Actions CI/CD pipelines, configure Prometheus/Grafana alerting dashboards, and harden IAM policies. Required: Linux administration, Docker, CI/CD, Terraform, networking basics, and bash or Python scripting. Preferred: AWS EKS, ArgoCD, and incident-response on-call experience.","PHARMACY TECHNICIAN | Vadodara, IN
 St. Jude Outpatient Hospital Pharmacy | Jan 2021 – Present
-- Processed high-volume outpatient prescription fills, verifying dosage labeling, expiration dates, and patient privacy compliance.
-- Assisted pharmacists with controlled-substance inventory counts and insurance billing code reconciliation.
-Qualification: Diploma in Pharmacy (D.Pharm), Regional Medical College (2019 – 2021).",,
-P25,QA Automation Engineer,"Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.","QA AUTOMATION ENGINEER — Noida, IN
+- Processed 140+ daily outpatient prescription fills under pharmacist supervision, verifying generic/brand equivalence, dosage labeling, batch numbers, and expiration dates.
+- Conducted weekly controlled-substance cycle counts, cold-storage temperature logs, and expiry quarantines to sustain zero audit non-conformities.
+- Reconciled outpatient insurance billing codes, co-pay receipts, and supplier replenishment orders using hospital pharmacy software while maintaining strict patient confidentiality.
+Pharmacy Apprentice, CareFirst Chemist (Jun 2020 – Dec 2020): Stocked OTC shelves, rotated short-dated vials, and guided patients to licensed pharmacists for counseling.
+Qualification: Diploma in Pharmacy (D.Pharm), Regional Medical College (2018 – 2020).
+Skills: Prescription Dispensing, Cold-Chain Logs, Inventory Audits, Billing Codes, Patient Privacy.",,
+P25,QA Automation Engineer,"Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.","QA AUTOMATION ENGINEER | Noida, IN
 EXPERIENCE
 Senior QA Engineer, MedQueue Systems | Mar 2022 – Present
 - Architected 180+ automated browser and API regression checks across patient booking and billing portals using Playwright, Cypress, and pytest.
-- Wired pull-request test gates into CI, cutting manual release sign-off effort by 70%, and validated role-based privacy controls for clinical records.
-- Ran scheduled k6 load profiles prior to quarterly upgrades and verified database state directly via SQL.
+- Wired pull-request test gates into CI, cutting manual release sign-off effort by 70%, and validated role-based privacy controls across clinical record views.
+- Ran scheduled k6 load profiles prior to quarterly upgrades and verified persisted rows directly via SQL.
 QA Analyst, CarePulse Tech | Jul 2020 – Feb 2022
-- Authored Postman API collections, accessibility checklists, and reproducible defect reports in Jira.
+- Authored Postman API collections, cross-browser accessibility checklists, and reproducible defect reports with HAR traces in Jira.
 EDUCATION
 B.Tech in Computer Science, Yamuna Technical University (2016 – 2020)",,
-P26,QA Automation Engineer,"Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.","SOFTWARE DEVELOPMENT ENGINEER IN TEST (SDET)
+P26,QA Automation Engineer,"Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.","SOFTWARE DEVELOPMENT ENGINEER IN TEST (SDET) | Nashik, IN
 NovaDesk SaaS | Aug 2023 – Present
-• Automated login, workspace creation, and invoice UI journeys using Cypress and Selenium WebDriver in JavaScript.
-• Built Postman/Newman API contract checks executed nightly through GitHub Actions, validating status codes and SQL row updates.
-• Triaged flaky tests and cross-browser issues with developers inside Jira sprints.
+• Automated login, workspace provisioning, role permissions, and invoice checkout journeys using Cypress and Selenium WebDriver in JavaScript.
+• Built Postman/Newman API contract checks executed nightly via GitHub Actions, asserting response schemas, status codes, and PostgreSQL row updates.
+• Triaged flaky UI locators, mobile viewport regressions, and defect severity labels alongside developers during bi-weekly Jira sprints.
+QA Intern, SwiftApps India (Jan 2023 – Jul 2023): Wrote smoke-test spreadsheets and verified bug fixes across staging builds.
 Education: B.E. in Software Engineering, Kaveri Institute (2019 – 2023).
 Stack: Cypress, Selenium, JavaScript, Postman, SQL, Jira, GitHub Actions.",,
-P27,QA Automation Engineer,"Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.","MANUAL QA TEST ENGINEER
+P27,QA Automation Engineer,"Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.","MANUAL QA TEST ENGINEER | Bhopal, IN
 Redwood Freight Portal | Feb 2023 – Present
-- Designed detailed test plans, boundary-value scenarios, and exploratory regression checklists for dispatch scheduling releases.
-- Logged 400+ verified defects with network HAR captures and reproducible steps in Jira; spot-checked REST payloads in Postman and rows via SQL SELECT queries.
-- Verified layouts across Chrome, Firefox, Edge, and mobile viewports ahead of bi-weekly deployments.
-Education: B.Sc. in Computer Science, Greenfield University (2019 – 2022).",,
-P28,QA Automation Engineer,"Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.","JUNIOR BACKEND DEVELOPER
+- Designed structured test plans, boundary-value scenarios, and exploratory regression checklists for dispatch scheduling and driver invoicing releases.
+- Logged 400+ verified defects with clear reproduction steps, screenshots, and network HAR captures in Jira; spot-checked REST payloads in Postman and database state using SQL SELECT queries.
+- Verified responsive layouts across Chrome, Firefox, Edge, Android, and iOS viewports ahead of every bi-weekly release cut.
+Support Analyst, FreightEase (Jul 2022 – Jan 2023): Reproduced customer-reported tickets and escalated severity-1 bugs to engineering.
+Education: B.Sc. in Computer Science, Greenfield University (2019 – 2022).
+Skills: Manual Testing, Test Plans, Jira, Postman, SQL, Cross-Browser QA.",,
+P28,QA Automation Engineer,"Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.","JUNIOR BACKEND DEVELOPER | Patna, IN
 PayRoute Financial | Jul 2024 – Present
-• Implemented REST endpoints and service-layer business rules in Java and Spring Boot backed by PostgreSQL.
-• Wrote JUnit unit tests for core helper classes and maintained feature branches using Git pull requests.
+• Implemented REST endpoints and service-layer business rules in Java and Spring Boot backed by PostgreSQL tables for merchant fee calculations.
+• Wrote JUnit and Mockito unit tests for core helper classes, maintained clean feature branches using Git pull requests, and fixed SonarQube code-smell warnings.
+• Documented Swagger request/response examples used by partner integrators during sandbox onboarding.
+Software Intern, DeltaCore Systems (Jan 2024 – Jun 2024): Built SQL lookup queries, added Maven dependencies, and assisted senior engineers with log debugging during staging dry runs.
 Education: B.Tech CSE, Nalanda Engineering College (2020 – 2024).
-Tools: Java, Spring Boot, SQL, Git, JUnit, Maven.",,
-P29,QA Automation Engineer,"Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.","EVENT & CONFERENCE COORDINATOR
-Metro Campus & Trade Events | 2022 – Present
-Planned logistics, run-of-show schedules, sponsor decks, and vendor booths for annual 600-attendee symposiums.
-Managed event budgets in Excel, negotiated AV/catering contracts, and emceed opening plenary sessions.
-Education: BBA in Marketing & Events, Harbor City University (2019 – 2022).",,
-P30,QA Automation Engineer,"Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.","AUTOMOTIVE SERVICE TECHNICIAN
+Tools: Java, Spring Boot, PostgreSQL, SQL, Git, JUnit, Maven.",,
+P29,QA Automation Engineer,"Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.","EVENT & CONFERENCE COORDINATOR | Thiruvananthapuram, IN
+Metro Campus & Trade Events | Jun 2022 – Present
+• Planned full logistics, run-of-show schedules, speaker travel, sponsor pitch decks, and 28 vendor booths for annual 600-attendee technology and design symposiums.
+• Managed event budgets exceeding ₹25L inside Excel trackers, negotiated AV/catering contracts to trim venue spend by 12%, and coordinated 20 student volunteers on show days.
+• Built post-event attendee feedback surveys and summarized sponsor ROI metrics in PowerPoint recap reports.
+Event Assistant, Harbor Cultural Forum (Jul 2021 – May 2022): Handled registration desks, badge printing, and stage mic transitions.
+Education: BBA in Marketing & Events, Harbor City University (2018 – 2021).
+Skills: Conference Logistics, Vendor Negotiation, Budget Tracking, Sponsor Decks, Volunteer Management, Survey Analytics.",,
+P30,QA Automation Engineer,"Help safeguard clinical scheduling workflows by expanding automated regression and API test suites. Responsibilities: design end-to-end Playwright or Cypress scripts, automate REST API contract tests in Postman/pytest, triage defects in Jira, verify cross-browser accessibility, and gate pull requests in CI. Required: test automation experience, JavaScript or Python, REST API testing, SQL verification queries, and defect tracking. Preferred: performance testing with k6 or JMeter and HIPAA privacy awareness.","AUTOMOTIVE SERVICE TECHNICIAN | Ludhiana, IN
 Summit Motors Service Center | Jun 2020 – Present
-- Performed 15+ daily vehicle diagnostics, brake repairs, wheel alignments, and electrical troubleshooting using OBD-II scanners.
-- Completed preventative maintenance checklists and documented service recommendations for advisors.
-Certification: ITI Motor Mechanic Vehicle Certificate (2020).",,
-P31,Associate Product Manager,"We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.","ASSOCIATE PRODUCT MANAGER — Mumbai, IN
+- Performed 15+ daily passenger-vehicle inspections, brake-pad replacements, suspension repairs, wheel alignments, and electrical fault tracing using OBD-II diagnostic scanners.
+- Completed factory preventative-maintenance checklists, road-tested serviced cars for vibration/noise resolution, and documented recommended part replacements clearly for service advisors.
+- Maintained bay torque tools, hydraulic-lift safety logs, and waste-oil disposal compliance while sustaining a 96% first-time-fix rating.
+Apprentice Mechanic, Highway Auto Works (Aug 2019 – May 2020): Assisted routine oil changes, coolant flushes, battery load checks, and tire balancing.
+Certification: ITI Motor Mechanic Vehicle Certificate (2019) | Valid Commercial Driving Permit.
+Core Skills: OBD-II Diagnostics, Brake & Suspension Service, Wheel Alignment, Electrical Tracing, Shop Safety.",,
+P31,Associate Product Manager,"We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.","ASSOCIATE PRODUCT MANAGER | Mumbai, IN
 EXPERIENCE
 APM, LearnLeap Consumer App | Jan 2023 – Present
 - Owned new-learner onboarding and Day-7 activation across mobile web and Android, lifting week-one retention by 11 percentage points via three iterative A/B tests.
-- Conducted 45+ interviews with students and teachers; converted findings into crisp PRDs and prioritized Jira backlogs with engineering and design.
-- Queried Amplitude funnels and SQL cohort tables weekly to track drop-offs and review experiments with leadership.
+- Conducted 45+ interviews with students and teachers; converted findings into crisp PRDs and prioritized Jira backlogs with engineering and design leads.
+- Queried Amplitude funnels and SQL cohort tables weekly to pinpoint drop-offs and present experiment readouts to leadership.
 Product Intern, NoteNest EdTech | Jun 2022 – Dec 2022
-- Drafted wireframe flows in Figma and ran post-launch survey analyses.
+- Drafted wireframe flows in Figma, compiled competitor tear-downs, and summarized post-launch NPS surveys.
 EDUCATION
 BBA (Hons), Western Business School (2019 – 2022)",,
-P32,Associate Product Manager,"We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.","PRODUCT ANALYST
+P32,Associate Product Manager,"We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.","PRODUCT ANALYST | Gurugram, IN
 LoopShop Consumer Platform | Jul 2023 – Present
-• Supported two PM squads with SQL funnel analysis, retention cohorts, and A/B test readout decks in Excel and Mixpanel.
-• Synthesized quarterly in-app survey feedback into feature briefs and low-fidelity wireframes for sprint grooming.
-• Partnered with engineering to verify event tracking specs ahead of major checkout launches.
+• Supported two product squads with SQL funnel queries, weekly retention cohorts, and statistically powered A/B test readout decks built in Excel and Mixpanel.
+• Synthesized quarterly in-app survey responses and support tags into concise feature briefs and low-fidelity wireframes ahead of sprint grooming.
+• Partnered with mobile engineers to audit analytics event schemas and fix tracking gaps before seasonal checkout launches.
+Data Intern, QuickBasket Retail (Jan 2023 – Jun 2023): Automated weekly cancellation trackers and compared coupon redemption rates across cities.
 Education: B.Tech in Industrial Engineering, Sahyadri Institute (2019 – 2023).
 Skills: SQL, Mixpanel, Excel, A/B Testing, Survey Synthesis, Wireframing, PowerPoint.",,
-P33,Associate Product Manager,"We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.","BUSINESS OPERATIONS ASSOCIATE
+P33,Associate Product Manager,"We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.","BUSINESS OPERATIONS ASSOCIATE | Kolkata, IN
 BridgeWork Staffing | Apr 2023 – Present
-- Streamlined client onboarding checklists, SOP playbooks, and SLA trackers in Notion and Google Sheets.
-- Coordinated cross-team rollouts between sales, compliance, and customer support; ran basic SQL exports for monthly Ops reviews.
-Education: B.Com (Management), Capital City College (2020 – 2023).
+- Streamlined client onboarding checklists, SOP playbooks, and SLA escalation trackers inside Notion and Google Sheets across 45 enterprise accounts.
+- Coordinated cross-functional rollouts between sales, compliance, and customer support teams, shrinking average client go-live turnaround from 14 days to 8 days.
+- Pulled basic SQL exports each month to reconcile invoice accuracy, seat counts, and SLA breach logs for leadership Ops reviews.
+Operations Executive, ClearPath Staffing (Jun 2022 – Mar 2023): Verified contractor KYC paperwork, maintained attendance sheets, and scheduled induction calls.
+Education: B.Com (Management), Capital City College (2019 – 2022).
 Strengths: Process Mapping, Stakeholder Communication, Excel/Sheets, Notion, SOP Writing.",,
-P34,Associate Product Manager,"We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.","FRONTEND SOFTWARE ENGINEER
+P34,Associate Product Manager,"We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.","FRONTEND SOFTWARE ENGINEER | Bengaluru, IN
 PixelCraft Web Apps | Jul 2023 – Present
-• Translated designer Figma handoffs into production React and TypeScript screens following specs delivered by product managers.
-• Participated in bi-weekly sprint demos, estimated Jira tickets, and fixed responsive CSS bugs across desktop and mobile.
+• Translated designer Figma handoffs into production React and TypeScript screens implementing specifications prepared by product managers across dashboard and settings modules.
+• Participated in bi-weekly sprint demos, estimated Jira story points, reviewed peer pull requests, and resolved responsive CSS defects across desktop and mobile browsers.
+• Reduced client-side API flicker on filter toggles by adding debounced fetch hooks and loading skeletons.
+UI Engineering Intern, BrightPixel Studio (Jan 2023 – Jun 2023): Built reusable button, tooltip, and modal components in Tailwind CSS and Storybook.
 Education: B.Tech in Computer Science, Coastal Tech University (2019 – 2023).
-Tools: React, TypeScript, CSS, Git, Jira, Figma handoff.",,
-P35,Associate Product Manager,"We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.","EMBEDDED FIRMWARE INTERN
-VoltLabs Robotics | Jan 2024 – Dec 2024
-- Wrote bare-metal C drivers for STM32 microcontrollers controlling PWM motor loops and SPI/I2C sensor buses.
-- Verified timing waveforms with oscilloscopes, soldered prototype PCBs, and debugged timer interrupts in Git-versioned repos.
-Education: B.E. in Electronics Engineering, Valley Engineering College (2021 – 2025).",,
-P36,Associate Product Manager,"We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.","WAREHOUSE LOGISTICS OPERATOR
+Tools: React, TypeScript, CSS, Git, Jira, Figma.",,
+P35,Associate Product Manager,"We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.","EMBEDDED FIRMWARE ENGINEER | Pune, IN
+VoltLabs Robotics | Jan 2024 – Present (Intern → Associate)
+- Wrote bare-metal C drivers on STM32 ARM microcontrollers controlling closed-loop PWM motor speed profiles and SPI/I2C inertial sensor buses.
+- Verified timing waveforms and voltage transients using digital oscilloscopes and logic analyzers; debugged timer interrupts and ring-buffer overruns inside Git-versioned repositories.
+- Hand-soldered SMD sensor breakout boards, drafted bench validation checklists, and assisted mechanical teams during chassis thermal soak tests.
+Undergraduate Hardware Project (2023): Designed an ultrasonic obstacle-avoiding rover using FreeRTOS tasks on ESP32 hardware.
+Education: B.E. in Electronics Engineering, Valley Engineering College (2020 – 2024).
+Tools: C, STM32, FreeRTOS, SPI/I2C, Oscilloscope, Soldering, Git.",,
+P36,Associate Product Manager,"We are seeking an Associate Product Manager to own learner onboarding and retention experiments. Responsibilities: interview students and teachers, synthesize user feedback into PRDs, prioritize backlog items with engineering and design leads, define funnel KPIs (activation, weekly retention), and run A/B experiments. Required: structured problem solving, clear written specs, spreadsheet or SQL funnel analysis, and stakeholder communication. Preferred: familiarity with Figma, Mixpanel/Amplitude, and prior EdTech or B2C product work.","WAREHOUSE LOGISTICS OPERATOR | Nashik, IN
 SwiftLine Distribution Hub | Sep 2021 – Present
-- Operated counterbalance forklifts for pallet intake, cross-dock staging, and overnight outbound truck loading.
-- Maintained 99% shipment scan accuracy using handheld WMS barcode scanners while adhering to OSHA-style safety SOPs.
-Certification: Certified Forklift Operator License (2021).",,
+- Operated counterbalance and reach forklifts for daily pallet intake, high-bay racking put-away, cross-dock staging, and overnight outbound truck loading averaging 140 pallets per shift.
+- Maintained 99.4% shipment scan accuracy using handheld WMS barcode scanners, cycle-counting loose cartons and flagging damaged goods before dispatch.
+- Completed daily battery/brake pre-shift forklift inspections and adhered strictly to aisle-pedestrian and load-stacking safety SOPs.
+Dispatch Assistant, Metro Parcel Freight (Jun 2020 – Aug 2021): Sorted parcel bins by pincode, applied shipping labels, weighed freight cartons, and verified driver manifest signatures.
+Certification: Certified Forklift Operator License (2021) | Higher Secondary (2019).
+Skills: Counterbalance & Reach Forklift, WMS Scanning, Cycle Counting, Pallet Staging, Loading-Dock Safety.",,

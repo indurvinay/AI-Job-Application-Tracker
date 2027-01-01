@@ -264,10 +264,25 @@ async def generate_cover_letter(
     role: str = Form(""),
     tone: str = Form("professional"),
     resume: Optional[UploadFile] = File(None),
+    resume_text_input: str = Form(""),
 ):
+    resume_text = resume_text_input.strip()
+    if resume is not None:
+        pdf_info = await _read_optional_pdf_text(resume)
+        assert pdf_info is not None
+        if pdf_info["parse_error"] or not pdf_info["text"]:
+            raise HTTPException(
+                status_code=400,
+                detail="Could not extract selectable text from the uploaded PDF.",
+            )
+        resume_text = pdf_info["text"]
+    if not resume_text:
+        raise HTTPException(
+            status_code=400,
+            detail="Please upload a readable PDF resume or provide resume text.",
+        )
+
     client = _require_genai_client()
-    pdf_info = await _read_optional_pdf_text(resume)
-    resume_text = pdf_info["text"] if pdf_info else ""
 
     tone_guide = {
         "professional": "formal, clear corporate tone",
@@ -301,10 +316,25 @@ async def interview_prep(
     company: str = Form(""),
     role: str = Form(""),
     resume: Optional[UploadFile] = File(None),
+    resume_text_input: str = Form(""),
 ):
+    resume_text = resume_text_input.strip()
+    if resume is not None:
+        pdf_info = await _read_optional_pdf_text(resume)
+        assert pdf_info is not None
+        if pdf_info["parse_error"] or not pdf_info["text"]:
+            raise HTTPException(
+                status_code=400,
+                detail="Could not extract selectable text from the uploaded PDF.",
+            )
+        resume_text = pdf_info["text"]
+    if not resume_text:
+        raise HTTPException(
+            status_code=400,
+            detail="Please upload a readable PDF resume or provide resume text.",
+        )
+
     _require_genai_client()
-    pdf_info = await _read_optional_pdf_text(resume)
-    resume_text = pdf_info["text"] if pdf_info else ""
 
     prompt = (
         f"{INJECTION_GUARD}\n\n"
@@ -331,10 +361,25 @@ async def cold_email(
     company: str = Form(""),
     role: str = Form(""),
     resume: Optional[UploadFile] = File(None),
+    resume_text_input: str = Form(""),
 ):
+    resume_text = resume_text_input.strip()
+    if resume is not None:
+        pdf_info = await _read_optional_pdf_text(resume)
+        assert pdf_info is not None
+        if pdf_info["parse_error"] or not pdf_info["text"]:
+            raise HTTPException(
+                status_code=400,
+                detail="Could not extract selectable text from the uploaded PDF.",
+            )
+        resume_text = pdf_info["text"]
+    if not resume_text:
+        raise HTTPException(
+            status_code=400,
+            detail="Please upload a readable PDF resume or provide resume text.",
+        )
+
     client = _require_genai_client()
-    pdf_info = await _read_optional_pdf_text(resume)
-    resume_text = pdf_info["text"] if pdf_info else ""
 
     prompt = (
         f"{INJECTION_GUARD}\n\n"
