@@ -1,0 +1,73 @@
+﻿RERUN: Post-fix automated test suite (0 Gemini calls)
+COMMIT_SHA: d9fb950e16ad1076cedda016f6577f5ea68f6da0
+TIMESTAMP_UTC: 2027-01-01T12:34:22Z
+PYTHON_VERSION: Python 3.14.0
+NODE_VERSION: v24.11.1
+--- python -m unittest discover -s ai-service/tests -v ---
+python : test_analyze_returns_real_scores_without_fake_llm_data 
+(test_scoring_and_api.TestApiWithoutGeminiKey.test_analyze_returns_real_scores_without_fake_llm_data) ... ok
+At line:10 char:11
++ $pyOut = (python -m unittest discover -s ai-service/tests -v 2>&1 | O ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_analyze_re...lm_data) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_generative_routes_require_resume_return_400 
+(test_scoring_and_api.TestApiWithoutGeminiKey.test_generative_routes_require_resume_return_400) ... ok
+test_generative_routes_return_503_ai_unavailable 
+(test_scoring_and_api.TestApiWithoutGeminiKey.test_generative_routes_return_503_ai_unavailable) ... ok
+test_hello_scores_much_lower_than_complete_resume 
+(test_scoring_and_api.TestScoringAndAts.test_hello_scores_much_lower_than_complete_resume) ... ok
+test_match_scoring_methods_return_real_distinct_values 
+(test_scoring_and_api.TestScoringAndAts.test_match_scoring_methods_return_real_distinct_values) ... ok
+test_prompt_injection_delimiter_neutralizes_closing_tag 
+(test_scoring_and_api.TestScoringAndAts.test_prompt_injection_delimiter_neutralizes_closing_tag) ... ok
+test_unreadable_or_empty_pdf_scores_zero 
+(test_scoring_and_api.TestScoringAndAts.test_unreadable_or_empty_pdf_scores_zero) ... ok
+test_word_boundary_heading_rejects_noskills_false_hit 
+(test_scoring_and_api.TestScoringAndAts.test_word_boundary_heading_rejects_noskills_false_hit) ... ok
+test_1_embed_model_is_gemini_embedding_2 
+(test_step_b_regressions.TestStepBRegressions.test_1_embed_model_is_gemini_embedding_2) ... ok
+test_2_phone_regex_supports_indian_and_international 
+(test_step_b_regressions.TestStepBRegressions.test_2_phone_regex_supports_indian_and_international) ... ok
+test_3_tokenize_strips_trailing_punctuation_keeps_tech_and_R 
+(test_step_b_regressions.TestStepBRegressions.test_3_tokenize_strips_trailing_punctuation_keeps_tech_and_R) ... ok
+test_4a_single_column_with_right_aligned_dates_not_flagged 
+(test_step_b_regressions.TestStepBRegressions.test_4a_single_column_with_right_aligned_dates_not_flagged) ... ok
+test_4b_true_two_column_resume_is_detected 
+(test_step_b_regressions.TestStepBRegressions.test_4b_true_two_column_resume_is_detected) ... ok
+test_5_fastapi_enforces_x_service_key 
+(test_step_b_regressions.TestStepBRegressions.test_5_fastapi_enforces_x_service_key) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.442s
+
+OK
+PY_EXIT_CODE: 0
+--- backend npm test ---
+
+> backend@1.0.0 test
+> node --test tests/*.test.js
+
+[DB ERROR] cold-email: PrismaClientInitializationError P1001
+✔ cover-letter, interview-prep, and cold-email return 400 when no resume is provided (11.85ms)
+✔ cover-letter, interview-prep, and cold-email forward JSON resumeText as resume_text_input (8.5291ms)
+✔ cold-email queries user only when sending and never leaks Prisma errors or stack traces (9.4594ms)
+✔ cold-email multipart string confirmSendEmail="false" never sends mail or queries user (6.4654ms)
+◇ injected env (0) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[AUTH] JWT_SECRET environment variable is not configured.
+✔ protect fails with 500 when JWT_SECRET is missing (5.3881ms)
+✔ protect rejects missing header, fake tokens, and invalid JWT with 401 (50.0533ms)
+✔ protect accepts a valid signed JWT and attaches userId (14.2015ms)
+✔ rate limiter returns 429 after max requests in window (3.2025ms)
+✔ reminder sweep sends once after 7 days and skips duplicates (1.2013ms)
+✔ uploadErrorHandler returns 413 for oversized PDF and 400 for non-PDF (never 500) (0.4979ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2105.6262
+BE_EXIT_CODE: 0

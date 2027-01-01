@@ -1,9 +1,11 @@
 """
-Stage 4 generator: reads ONLY from paper_evidence/raw/*.json & *.csv (never modifies them).
+System Design & Implementation paper evidence generator.
+Reads ONLY from paper_evidence/raw/* (never modifies raw files).
+No E2 (matching accuracy) or E3 (cover-letter faithfulness) rating/review data is read or emitted.
+
 Generates:
   - paper_evidence/08_figures/fig1_e1_ats_f1_side_by_side.png
   - paper_evidence/08_figures/fig2_e4_ats_latency_concurrency.png
-  - paper_evidence/08_figures/fig3_e2_offline_rater_vs_methods.png
   - paper_evidence/08_figures/fig4_e1_external_unlabelled_flags.png
   - paper_evidence/06_results.md
 """
@@ -11,6 +13,7 @@ Generates:
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import matplotlib
@@ -82,30 +85,6 @@ def make_fig2(e4: dict):
     plt.close(fig)
 
 
-def make_fig3(e2: dict):
-    mc = e2["method_correlations_vs_median_human"]
-    names = ["keyword_overlap\n(measured, n=36)", "tfidf_cosine\n(measured, n=36)"]
-    pts = [mc["keyword_overlap"]["spearman_rho"], mc["tfidf_cosine"]["spearman_rho"]]
-    lo_err = [pts[0] - mc["keyword_overlap"]["ci_95_low"], pts[1] - mc["tfidf_cosine"]["ci_95_low"]]
-    hi_err = [mc["keyword_overlap"]["ci_95_high"] - pts[0], mc["tfidf_cosine"]["ci_95_high"] - pts[1]]
-
-    fig, ax = plt.subplots(figsize=(6.2, 3.6), dpi=300)
-    y = np.arange(len(names))
-    ax.errorbar(pts, y, xerr=[lo_err, hi_err], fmt="o", color="#1d4ed8", ecolor="#64748b", elinewidth=2, capsize=5, markersize=8)
-    for yi, p, le, he in zip(y, pts, lo_err, hi_err):
-        ax.text(p, yi + 0.16, f"ρ={p:.4f} [{p-le:.4f}, {p+he:.4f}]", ha="center", fontsize=8)
-    ax.set_yticks(y)
-    ax.set_yticklabels(names, fontsize=8.5)
-    ax.set_xlim(0.85, 1.01)
-    ax.set_ylim(-0.6, 1.6)
-    ax.set_xlabel("Spearman ρ vs. Median Human Rating (95% Bootstrap CI, B=5000)")
-    ax.set_title("E2 Offline Baselines (Live Gemini Methods NOT MEASURED)")
-    ax.grid(axis="x", linestyle=":", alpha=0.5)
-    fig.tight_layout()
-    fig.savefig(FIGS / "fig3_e2_offline_rater_vs_methods.png", dpi=300)
-    plt.close(fig)
-
-
 def make_fig4(e1_ext: dict):
     wc = e1_ext["warning_flag_counts"]
     items = sorted(wc.items(), key=lambda kv: kv[1], reverse=True)
@@ -128,15 +107,38 @@ def make_fig4(e1_ext: dict):
     plt.close(fig)
 
 
-def build_06_results(e1_m, e1_sbs, e1_ext, e2, e4, e5_sec, e5_cu):
+def parse_summary_line(text: str, pattern: str) -> str:
+    m = re.search(pattern, text)
+    return m.group(0) if m else "NOT FOUND"
+
+
+def build_06_results(e1_m, e1_sbs, e1_ext, e4_ats, e4_llm, diag, e5_sec, e5_cu, e5_inj, c04, c02_txt, c03_txt, rerun_txt):
+    om = e1_sbs["original"]["micro"]
+    cm = e1_sbs["corrected_low_word_count_gt_only"]["micro"]
+    c02_pass = parse_summary_line(c02_txt, r"pass \d+")
+    c03_pass = parse_summary_line(c03_txt, r"Ran \d+ tests in [\d.]+s")
+    rerun_sha = parse_summary_line(rerun_txt, r"COMMIT_SHA: [0-9a-f]+")
+    rerun_py = parse_summary_line(rerun_txt, r"Ran \d+ tests in [\d.]+s")
+    rerun_be = parse_summary_line(rerun_txt, r"pass \d+")
+    inj_503 = sum(1 for p in e5_inj["probes"] if p["status_code"] == 503)
+
     lines = [
-        "# 06 — Empirical Results (Stage 4 — Built Strictly from `paper_evidence/raw/`)",
+        "# 06 — Empirical Results (System Design & Implementation Paper)",
         "",
-        "> **Zero interpretation beyond raw data.** Every number below is generated directly by `python evaluation/build_stage4_figures_and_results.py` from saved raw JSON/CSV artifacts. Unexecuted items are explicitly marked **`NOT MEASURED`**.",
+        "> **Scope:** System design and implementation evaluation built strictly from `paper_evidence/raw/` via `python evaluation/build_stage4_figures_and_results.py`. **All E2 rating/review data, results, and figures have been removed.** Matching accuracy (E2) and cover-letter faithfulness (E3) were **NOT EVALUATED**.",
         "",
-        "## 1. E1 — Deterministic ATS Auditing",
+        "## 1. Automated Verification & Integration Probes (`C02`–`C04` & Post-Fix Rerun)",
         "",
-        "### 1.1 Synthetic Set (`N = 100`, Seed `20261230`)",
+        "| Check | Raw Evidence File | Observed Result |",
+        "| :--- | :--- | :--- |",
+        f"| Clean-clone backend `npm ci && npm test` (`C02`) | `paper_evidence/raw/c02_backend_clean_clone.txt` | `NPM_CI_EXIT_CODE: 0`, `NPM_TEST_EXIT_CODE: 0` (`{c02_pass}`, `0` fail) |",
+        f"| Clean-clone AI service venv + `unittest` (`C03`) | `paper_evidence/raw/c03_ai_service_clean_clone.txt` | `PIP_INSTALL_EXIT_CODE: 0`, `UNITTEST_EXIT_CODE: 0` (`{c03_pass}`, `OK`) |",
+        f"| Live `{c04['embed_model']}` probe (`C04`, `0` gen calls) | `paper_evidence/raw/c04_gemini_embedding2_probe.json` | `embedding_cosine = {c04['embedding_cosine']}`, `dim = {c04['embedding_dim']}`, `status = {c04['embedding_status']}` |",
+        f"| Post-fix test rerun (`{rerun_sha}`, `0` Gemini calls) | `paper_evidence/raw/d9fb950_post_fix_tests.txt` | Python: `{rerun_py}` (`PY_EXIT_CODE: 0`); Node: `{rerun_be}`, `0` fail (`BE_EXIT_CODE: 0`) |",
+        "",
+        "## 2. E1 — Deterministic ATS Auditing",
+        "",
+        "### 2.1 Synthetic Set (`N = 100`, Seed `20261230`)",
         "- **Commands:** `python evaluation/run_e1_synthetic.py` and `python evaluation/analyze_e1_side_by_side.py`",
         "- **Raw files:** `paper_evidence/raw/e1_synthetic_cases.csv`, `e1_synthetic_metrics.json`, `e1_synthetic_side_by_side.json`",
         f"- **Score monotonicity:** `empty = {e1_m['monotonicity']['empty']}`, `\"hello\" = {e1_m['monotonicity']['hello']}`, `clean_median = {e1_m['monotonicity']['clean_median']}`",
@@ -152,73 +154,72 @@ def build_06_results(e1_m, e1_sbs, e1_ext, e2, e4, e5_sec, e5_cu):
             f"| `{code}` | {o['tp']}/{o['fp']}/{o['fn']} | {o['precision']:.4f} / {o['recall']:.4f} / {o['f1']:.4f} | "
             f"{c['tp']}/{c['fp']}/{c['fn']} | {c['precision']:.4f} / {c['recall']:.4f} / {c['f1']:.4f} |"
         )
-    om, cm = e1_sbs["original"]["micro"], e1_sbs["corrected_low_word_count_gt_only"]["micro"]
     lines.extend([
         f"| **Micro-Average** | **{om['tp']}/{om['fp']}/{om['fn']}** | **{om['precision']:.4f} / {om['recall']:.4f} / {om['f1']:.4f}** | **{cm['tp']}/{cm['fp']}/{cm['fn']}** | **{cm['precision']:.4f} / {cm['recall']:.4f} / {cm['f1']:.4f}** |",
         f"| **Macro-F1** | — | **{e1_sbs['original']['macro_f1']:.4f}** | — | **{e1_sbs['corrected_low_word_count_gt_only']['macro_f1']:.4f}** |",
         "",
-        "### 1.2 Author- or Friend-Made Set (`paper_evidence/all resumes/`)",
-        "- **Command:** `python evaluation/scan_e1_external_local.py` (0 Gemini calls, 0 PII saved)",
+        "### 2.2 Author- or Friend-Made Set (`paper_evidence/all resumes/` — Unlabelled)",
+        "- **Command:** `python evaluation/scan_e1_external_local.py` (`0` Gemini calls, `0` PII saved)",
         "- **Raw files:** `paper_evidence/raw/e1_external_unlabelled_scan.csv`, `e1_external_unlabelled_summary.json`",
         f"- **Files by extension:** `{e1_ext['files_by_extension']}` (`pdfs_scanned = {e1_ext['pdfs_scanned']}`, `meets_20_pdf_requirement = {e1_ext['meets_20_pdf_requirement']}`)",
         f"- **Parseability score [min, median, max]:** `{e1_ext['scores_min_median_max']}`",
         f"- **Warning counts:** `{e1_ext['warning_flag_counts']}`",
         f"- **Precision / Recall / F1:** `{e1_ext['precision_recall_f1']}`",
         "",
-        "## 2. E2 — Resume–JD Matching (Offline Partial Only)",
-        "- **Command:** `python evaluation/compute_e2_offline_stats.py`",
-        "- **Raw files:** `paper_evidence/raw/e2_offline_scores.csv`, `e2_offline_stats.json`",
-        f"- **Complete cases:** `n = {e2['complete_cases_n']}` (`dropped_pairs = {e2['dropped_pairs']}`)",
-        f"- **Inter-rater agreement:** exact 3-way = `{e2['inter_rater_agreement']['exact_3way_agreement']}`, ordinal Krippendorff's α = **`{e2['inter_rater_agreement']['krippendorff_alpha_ordinal']:.4f}`**, Spearman `R1–R2 = {e2['inter_rater_agreement']['spearman_r1_r2']:.4f}`, `R1–R3 = {e2['inter_rater_agreement']['spearman_r1_r3']:.4f}`, `R2–R3 = {e2['inter_rater_agreement']['spearman_r2_r3']:.4f}`",
+        "## 3. E2 (Matching Accuracy) & E3 (Cover-Letter Faithfulness)",
+        "- **E2 — Matching accuracy:** **`NOT EVALUATED`** (out of scope for this system design and implementation paper; all prior rating/review data, statistics, and figures were removed).",
+        "- **E3 — Cover-letter faithfulness & claim audit:** **`NOT EVALUATED`** (not executed; `e3_faithfulness_audit.csv` header-only).",
         "",
-        "| Method | Spearman ρ | 95% Bootstrap CI (B=5000) | Status |",
-        "| :--- | :---: | :---: | :--- |",
-    ])
-    mc = e2["method_correlations_vs_median_human"]
-    for mname in ("keyword_overlap", "tfidf_cosine"):
-        d = mc[mname]
-        lines.append(f"| `{mname}` | `{d['spearman_rho']:.4f}` | `[{d['ci_95_low']:.4f}, {d['ci_95_high']:.4f}]` | Measured (n={d['n']}) |")
-    pd = e2["paired_delta_rho"]["tfidf_minus_keyword"]
-    lines.extend([
-        f"| `Δρ (tfidf − keyword)` | `{pd['delta_rho']:.4f}` | `[{pd['ci_95_low']:.4f}, {pd['ci_95_high']:.4f}]` | Paired bootstrap |",
-        f"| `embedding_cosine` | — | — | `{mc['embedding_cosine']}` |",
-        f"| `llm_rubric` | — | — | `{mc['llm_rubric']}` |",
-        f"| `hybrid_full` | — | — | `{mc['hybrid_full']}` |",
-        f"| Repeat-run SD / range / ICC | — | — | `{e2['llm_repeat_variance']}` |",
+        "## 4. E4 — Performance, Latency & Timeout Diagnosis",
         "",
-        "## 3. E3 — Cover Letter Faithfulness & Alignment",
-        "- **`job_alignment` (overlap / embedding):** `NOT MEASURED`",
-        "- **`content_preservation` (overlap / embedding):** `NOT MEASURED`",
-        "- **Human unsupported-claim audit (`e3_faithfulness_audit.csv`):** `NOT MEASURED` (header-only, 0 rows)",
-        "",
-        "## 4. E4 — Performance & Concurrency",
-        "- **Command (`/api/ai/ats-check` only):** `python evaluation/run_e4_ats_check.py` (0 Gemini calls; `RATE_LIMIT_AI_MAX = 1000` test override; production default = `60`)",
+        "### 4.1 Deterministic `/api/ai/ats-check` Through Authenticated Express Gateway",
+        "- **Command:** `python evaluation/run_e4_ats_check.py` (`0` Gemini calls; `RATE_LIMIT_AI_MAX = 1000` test override; production default = `60`)",
         "- **Raw files:** `paper_evidence/raw/e4_ats_check_raw.csv`, `e4_ats_check_summary.json`",
-        f"- **Note:** {e4['initial_10_note']}",
-        f"- **Queueing explanation status:** {e4['queueing_explanation_status']}",
+        f"- **Note:** {e4_ats['initial_10_note']}",
+        f"- **Queueing explanation status:** {e4_ats['queueing_explanation_status']}",
         "",
         "| Run | n | Error % | Valid JSON % | Min (ms) | Median (ms) | p95 (ms) | Max (ms) |",
         "| :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |",
-        f"| First 10 calls after one boot | {e4['initial_10']['n']} | {e4['initial_10']['error_rate_pct']:.1f}% | {e4['initial_10']['valid_json_rate_pct']:.1f}% | — | {e4['initial_10']['median_ms']:.2f} | N/A (n=10) | {e4['initial_10']['max_ms']:.2f} |",
+        f"| First 10 calls after one boot | {e4_ats['initial_10']['n']} | {e4_ats['initial_10']['error_rate_pct']:.1f}% | {e4_ats['initial_10']['valid_json_rate_pct']:.1f}% | — | {e4_ats['initial_10']['median_ms']:.2f} | N/A (n=10) | {e4_ats['initial_10']['max_ms']:.2f} |",
     ])
     for ck in ("c1", "c5", "c10"):
-        d = e4["warm_30_by_concurrency"][ck]
+        d = e4_ats["warm_30_by_concurrency"][ck]
         lines.append(
             f"| Warm {ck} | {d['n']} | {d['error_rate_pct']:.1f}% | {d['valid_json_rate_pct']:.1f}% | {d['min_ms']:.2f} | {d['median_ms']:.2f} | {d['p95_ms']:.2f} | {d['max_ms']:.2f} |"
         )
     lines.extend([
-        "| `/api/ai/analyze`, `/cover-letter`, `/interview-prep`, `/cold-email` | — | — | — | — | — | — | **`NOT MEASURED`** |",
+        "",
+        "### 4.2 Pre-Fix Live LLM Partial Run (`AI_SERVICE_TIMEOUT_MS = 30000`, `n = 5` each, `0` Emails Sent)",
+        "- **Raw files:** `paper_evidence/raw/e4_llm_partial_raw.csv`, `e4_llm_partial_summary.json`, `e4_llm_outputs_sample.json`",
+        f"- **Model requested:** `{e4_llm['model_requested']}` | **Pacing:** `>= {e4_llm['pacing_min_interval_seconds']} s` | **Emails sent:** `{e4_llm['emails_sent']}`",
+        "- **Note:** Pre-fix run (`17b8b70`) hit `30 s` Express timeouts and did not forward JSON `resumeText`; kept unchanged as historical baseline.",
+        "",
+        "| Endpoint | n | 200 OK | Error % | Valid JSON % | Median OK (ms) | Max OK (ms) |",
+        "| :--- | :-: | :-: | :-: | :-: | :-: | :-: |",
+    ])
+    for ep in ("cover-letter", "interview-prep", "cold-email"):
+        d = e4_llm["by_endpoint"][ep]
+        med_s = f"{d['median_ms']:.2f}" if d["median_ms"] is not None else "—"
+        max_s = f"{d['max_ms']:.2f}" if d["max_ms"] is not None else "—"
+        lines.append(f"| `/api/ai/{ep}` | {d['n']} | {d['ok_count']} | {d['error_rate_pct']:.1f}% | {d['valid_json_rate_pct']:.1f}% | {med_s} | {max_s} |")
+    lines.extend([
+        "",
+        "### 4.3 Post-Fix Direct FastAPI Timeout Diagnosis (`2027-01-01`, `1` Call)",
+        "- **Raw file:** `paper_evidence/raw/diag_fastapi_timeout_20270101.json`",
+        f"- **Model:** `{diag['model']}` | **HTTP status:** `{diag['http_status']}` | **Duration:** `{diag['duration_ms']:.2f} ms` (`{diag['duration_s']:.2f} s`)",
+        f"- **HTTP `429` seen:** `{diag['saw_429_in_logs']}` | **Retries seen:** `{diag['saw_retry_in_logs']}`",
+        "- **Resulting config update (commit `5ab02f3`, merged in `d9fb950`):** `AI_SERVICE_TIMEOUT_MS` raised to `120000` ms (`backend/.env.example`, `aiController.js`). Live post-fix multi-call E4/E5 rerun is **`NOT MEASURED`** (preserving daily quota).",
         "",
         "## 5. E5 — Security & Reliability",
         f"- **`evaluation/run_e5_security.py`:** passed `{e5_sec['passed_count']}`, failed `{e5_sec['failed_count']}`, `NOT MEASURED` `{e5_sec['not_measured_count']}` (`e5_security_results.json`).",
         f"- **`evaluation/run_e5_cross_user.js` (in-memory Prisma stub):** passed `{e5_cu['passed_count']}`, failed `{e5_cu['failed_count']}` (`e5_cross_user_results.json`).",
-        "- **Live PostgreSQL cross-user test & live prompt-injection LLM probes:** `NOT MEASURED`.",
+        f"- **Pre-fix prompt-injection probes (`e5_injection_probes_raw.json`, `n={e5_inj['probes_count']}`):** `{inj_503}/{e5_inj['probes_count']}` returned `503` (`timeout of 30000ms exceeded`); empirical resistance remains **`NOT MEASURED`**.",
+        "- **Live PostgreSQL cross-user integration test:** **`NOT MEASURED`**.",
         "",
         "## 6. Generated Figures (`paper_evidence/08_figures/`)",
-        "- `fig1_e1_ats_f1_side_by_side.png` — E1 per-defect F1 (original vs. corrected `LOW_WORD_COUNT` GT)",
+        "- `fig1_e1_ats_f1_side_by_side.png` — E1 synthetic per-defect F1 (original vs. corrected `LOW_WORD_COUNT` GT)",
         "- `fig2_e4_ats_latency_concurrency.png` — E4 `/api/ai/ats-check` latency across boot & concurrency 1/5/10",
-        "- `fig3_e2_offline_rater_vs_methods.png` — E2 offline baseline Spearman ρ & 95% bootstrap CIs",
-        "- `fig4_e1_external_unlabelled_flags.png` — E1 author-/friend-made unlabelled warning counts (n=19)",
+        "- `fig4_e1_external_unlabelled_flags.png` — E1 author-/friend-made unlabelled warning counts (`n=19`)",
         "",
     ])
     (ROOT / "paper_evidence" / "06_results.md").write_text("\n".join(lines), encoding="utf-8")
@@ -228,17 +229,22 @@ def main():
     e1_m = json.loads((RAW / "e1_synthetic_metrics.json").read_text(encoding="utf-8"))
     e1_sbs = json.loads((RAW / "e1_synthetic_side_by_side.json").read_text(encoding="utf-8"))
     e1_ext = json.loads((RAW / "e1_external_unlabelled_summary.json").read_text(encoding="utf-8"))
-    e2 = json.loads((RAW / "e2_offline_stats.json").read_text(encoding="utf-8"))
-    e4 = json.loads((RAW / "e4_ats_check_summary.json").read_text(encoding="utf-8"))
+    e4_ats = json.loads((RAW / "e4_ats_check_summary.json").read_text(encoding="utf-8"))
+    e4_llm = json.loads((RAW / "e4_llm_partial_summary.json").read_text(encoding="utf-8"))
+    diag = json.loads((RAW / "diag_fastapi_timeout_20270101.json").read_text(encoding="utf-8"))
     e5_sec = json.loads((RAW / "e5_security_results.json").read_text(encoding="utf-8"))
     e5_cu = json.loads((RAW / "e5_cross_user_results.json").read_text(encoding="utf-8"))
+    e5_inj = json.loads((RAW / "e5_injection_probes_raw.json").read_text(encoding="utf-8"))
+    c04 = json.loads((RAW / "c04_gemini_embedding2_probe.json").read_text(encoding="utf-8"))
+    c02_txt = (RAW / "c02_backend_clean_clone.txt").read_text(encoding="utf-8")
+    c03_txt = (RAW / "c03_ai_service_clean_clone.txt").read_text(encoding="utf-8")
+    rerun_txt = (RAW / "d9fb950_post_fix_tests.txt").read_text(encoding="utf-8")
 
     make_fig1(e1_sbs)
-    make_fig2(e4)
-    make_fig3(e2)
+    make_fig2(e4_ats)
     make_fig4(e1_ext)
-    build_06_results(e1_m, e1_sbs, e1_ext, e2, e4, e5_sec, e5_cu)
-    print("Generated 4 PNG figures and paper_evidence/06_results.md successfully.")
+    build_06_results(e1_m, e1_sbs, e1_ext, e4_ats, e4_llm, diag, e5_sec, e5_cu, e5_inj, c04, c02_txt, c03_txt, rerun_txt)
+    print("Generated 3 PNG figures and paper_evidence/06_results.md (zero E2/E3 rating data).")
 
 
 if __name__ == "__main__":
