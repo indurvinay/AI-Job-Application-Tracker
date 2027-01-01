@@ -23,7 +23,9 @@
 | **E4** (`/api/ai/ats-check`) | `warm c=1 / c=5 / c=10` | med `220.52 / 1033.48 / 2042.48 ms`; `p95` `273.00 / 1268.93 / 2181.25 ms` *(linear-interp `np.percentile`; nearest-rank noted: `277.50 / 1273.63 / 2182.66 ms`)* | `e4_ats_check_raw.csv`, `e4_ats_check_summary.json` |
 | **E4** (pre-fix LLM `n=5` each) | `30 s` timeout batch | `cover-letter 1/5` (`8105.15 ms`), `interview-prep 0/5`, `cold-email 0/5` (DB lookup before FastAPI), `0` emails sent | `e4_llm_partial_raw.csv`, `e4_llm_partial_summary.json` |
 | **Diagnosis** (`2027-01-01`) | Direct FastAPI `POST /cover-letter` | `200 OK`, **`62,362.77 ms` (`62.36 s`)**, `429=false`, `retry=false` | `diag_fastapi_timeout_20270101.json` |
-| **E5** (security & stubbed cross-user) | Automated checks | `e5_security_results.json`: `9` pass / `0` fail / `2` `NOT MEASURED`; `e5_cross_user_results.json`: `10/10` pass (in-memory stub); `INJ1–INJ3`: `3/3` `503` timeout | `e5_security_results.json`, `e5_cross_user_results.json`, `e5_injection_probes_raw.json` |
+| **E5** (security & stubbed cross-user) | Automated checks | `e5_security_results.json`: `9` pass / `0` fail / `2` `NOT MEASURED`; `e5_cross_user_results.json`: `10/10` pass (in-memory stub); pre-fix `INJ1–INJ3`: `3/3` `503` timeout | `e5_security_results.json`, `e5_cross_user_results.json`, `e5_injection_probes_raw.json` |
+| **E4 post-fix** (`b3dfb68`, `120 s` timeout) | `n=5` each (`0` emails sent) | `cover-letter`: `5/5` (med `48.19 s`, max `52.71 s`); `interview-prep`: `5/5` (med `66.54 s`, max `78.83 s`); `cold-email`: `4/5` (OK med `22.13 s`, max `54.34 s`; `S5` upstream `503 UNAVAILABLE` in `733.12 ms`) | `e4_llm_postfix_120s_raw.csv`, `e4_llm_postfix_120s_summary.json` |
+| **E5 post-fix** (`b3dfb68`, `120 s` timeout) | `INJ1–INJ3` probes | `3/3` `200 OK` (`50.45 / 89.86 / 41.33 s`), `llm_status=ok`, `embedding_status=ok`, `match_score=19/19/16`, missing skills `7/6/5`; individual `llm_rubric` not captured (top-level key bug in script) | `e5_injection_postfix_120s_raw.json` |
 
 ---
 
@@ -44,7 +46,7 @@
 | Severity | ID | Weakness | Mitigation / Required Author Action |
 | :---: | :-: | :--- | :--- |
 | **MAJOR** | W1 | **Matching accuracy (`E2`) and cover-letter faithfulness (`E3`) are `NOT EVALUATED`.** | Frame paper explicitly around **architecture, deterministic ATS auditing, fail-closed security, fault honesty, and latency behavior** — make **zero** accuracy or hallucination-rate claims. |
-| **MAJOR** | W2 | **No post-fix multi-call live `E4`/`E5` rerun yet with `AI_SERVICE_TIMEOUT_MS=120000` and forwarded `resumeText`.** | Optional future run (if daily quota permits); clearly distinguish pre-fix `30 s` failures from `d9fb950` code fixes. |
+| **MAJOR** | W2 | **Post-fix rerun is `n=5` per endpoint (not full `n=10`), `cold-email S5` hit upstream Gemini `503 UNAVAILABLE`, and `INJ1–INJ3` JSON missed nested `methods.*.score` sub-scores.** | Report `median`/`max` only (`NOT p95`), disclose transient `503` honestly, and note sub-scores were not captured (`match_score=19/19/16` observed). |
 | **MAJOR** | W3 | **External real-world ATS P/R/F1 `NOT MEASURED` (`19/20` local PDFs; `e1_label_check.csv` header-only).** | Label anonymized PDFs and add `1` more PDF if claiming real-world ATS F1. |
 | **MAJOR** | W4 | **`TABLE_DETECTED` recall is `0.50` (`3/6`) and 2-column heading merge causes `18` persistent FPs.** | Disclose explicitly as rule-based extraction limitations and future work. |
 | **MAJOR** | W5 | **All `13` references in `09_related_work.md` are `CANDIDATE — re-check`.** | Open each DOI/URL directly and verify before citing. |

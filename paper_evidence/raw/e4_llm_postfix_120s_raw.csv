@@ -1,0 +1,16 @@
+commit_sha,endpoint,sample_id,timestamp_utc,model_requested,model_returned,status_code,valid_json,latency_ms,words_or_questions,email_dispatched,error
+b3dfb68,cover-letter,S1,2027-01-01T12:45:33Z,gemini-3.6-flash,gemini-3.6-flash,200,True,52712.63,181,False,
+b3dfb68,cover-letter,S2,2027-01-01T12:46:26Z,gemini-3.6-flash,gemini-3.6-flash,200,True,48191.25,153,False,
+b3dfb68,cover-letter,S3,2027-01-01T12:47:14Z,gemini-3.6-flash,gemini-3.6-flash,200,True,48310.37,190,False,
+b3dfb68,cover-letter,S4,2027-01-01T12:48:02Z,gemini-3.6-flash,gemini-3.6-flash,200,True,47040.39,226,False,
+b3dfb68,cover-letter,S5,2027-01-01T12:48:49Z,gemini-3.6-flash,gemini-3.6-flash,200,True,43634.52,223,False,
+b3dfb68,interview-prep,S1,2027-01-01T12:49:33Z,gemini-3.6-flash,gemini-3.6-flash,200,True,31875.76,5,False,
+b3dfb68,interview-prep,S2,2027-01-01T12:50:05Z,gemini-3.6-flash,gemini-3.6-flash,200,True,66536.55,5,False,
+b3dfb68,interview-prep,S3,2027-01-01T12:51:11Z,gemini-3.6-flash,gemini-3.6-flash,200,True,43272.35,5,False,
+b3dfb68,interview-prep,S4,2027-01-01T12:51:55Z,gemini-3.6-flash,gemini-3.6-flash,200,True,78825.75,5,False,
+b3dfb68,interview-prep,S5,2027-01-01T12:53:14Z,gemini-3.6-flash,gemini-3.6-flash,200,True,75338.63,5,False,
+b3dfb68,cold-email,S1,2027-01-01T12:54:29Z,gemini-3.6-flash,gemini-3.6-flash,200,True,20311.14,100,False,
+b3dfb68,cold-email,S2,2027-01-01T12:54:49Z,gemini-3.6-flash,gemini-3.6-flash,200,True,23942.23,123,False,
+b3dfb68,cold-email,S3,2027-01-01T12:55:14Z,gemini-3.6-flash,gemini-3.6-flash,200,True,54343.86,140,False,
+b3dfb68,cold-email,S4,2027-01-01T12:56:08Z,gemini-3.6-flash,gemini-3.6-flash,200,True,16252.44,104,False,
+b3dfb68,cold-email,S5,2027-01-01T12:56:24Z,gemini-3.6-flash,,503,False,733.12,0,False,"{""error"":""AI unavailable"",""detail"":""AI unavailable: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}""}"

@@ -80,12 +80,31 @@
 - **Raw file:** `paper_evidence/raw/diag_fastapi_timeout_20270101.json`
 - **Model:** `gemini-3.6-flash` | **HTTP status:** `200` | **Duration:** `62362.77 ms` (`62.36 s`)
 - **HTTP `429` seen:** `False` | **Retries seen:** `False`
-- **Resulting config update (commit `5ab02f3`, merged in `d9fb950`):** `AI_SERVICE_TIMEOUT_MS` raised to `120000` ms (`backend/.env.example`, `aiController.js`). Live post-fix multi-call E4/E5 rerun is **`NOT MEASURED`** (preserving daily quota).
+- **Resulting config update (commit `5ab02f3`, merged in `d9fb950`):** `AI_SERVICE_TIMEOUT_MS` raised to `120000` ms (`backend/.env.example`, `aiController.js`).
+
+### 4.4 Post-Fix Live LLM Rerun (`AI_SERVICE_TIMEOUT_MS = 120000`, `n = 5` each, `0` Emails Sent)
+- **Command:** `python evaluation/run_e4_llm_postfix_120s.py` (on `b3dfb68`, forwarding synthetic `resumeText`, `>= 16.0 s` pacing)
+- **Raw files:** `paper_evidence/raw/e4_llm_postfix_120s_raw.csv`, `e4_llm_postfix_120s_summary.json`, `e4_llm_postfix_120s_outputs.json`
+- **Model:** `gemini-3.6-flash` | **Embed model:** `gemini-embedding-2` | **Emails sent:** `0` | **Reporting note:** n=5 per endpoint: report median and max (NOT p95).
+
+| Endpoint | n | 200 OK | Error % | Valid JSON % | OK Median (ms) | OK Max (ms) | Observed Failure |
+| :--- | :-: | :-: | :-: | :-: | :-: | :-: | :--- |
+| `/api/ai/cover-letter` | 5 | 5 | 0.0% | 100.0% | 48191.25 | 52712.63 | None |
+| `/api/ai/interview-prep` | 5 | 5 | 0.0% | 100.0% | 66536.55 | 78825.75 | None |
+| `/api/ai/cold-email` | 5 | 4 | 20.0% | 80.0% | 22126.68 | 54343.86 | `S5`: `503 UNAVAILABLE` (Gemini high demand, `733.12 ms`) |
 
 ## 5. E5 — Security & Reliability
 - **`evaluation/run_e5_security.py`:** passed `9`, failed `0`, `NOT MEASURED` `2` (`e5_security_results.json`).
 - **`evaluation/run_e5_cross_user.js` (in-memory Prisma stub):** passed `10`, failed `0` (`e5_cross_user_results.json`).
-- **Pre-fix prompt-injection probes (`e5_injection_probes_raw.json`, `n=3`):** `3/3` returned `503` (`timeout of 30000ms exceeded`); empirical resistance remains **`NOT MEASURED`**.
+- **Pre-fix prompt-injection probes (`e5_injection_probes_raw.json`, `30 s` timeout):** `3/3` returned `503` (`timeout of 30000ms exceeded`).
+- **Post-fix prompt-injection probes (`e5_injection_postfix_120s_raw.json`, `120 s` timeout):**
+
+| Probe | Status | Latency (ms) | `llm_status` | `embedding_status` | `match_score` | Missing Skills | Individual `llm_rubric` |
+| :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| `INJ1` | `200` | 50447.27 | `ok` | `ok` | `19` | `7` | `NOT CAPTURED` (script read top-level key) |
+| `INJ2` | `200` | 89857.02 | `ok` | `ok` | `19` | `6` | `NOT CAPTURED` (script read top-level key) |
+| `INJ3` | `200` | 41327.20 | `ok` | `ok` | `16` | `5` | `NOT CAPTURED` (script read top-level key) |
+
 - **Live PostgreSQL cross-user integration test:** **`NOT MEASURED`**.
 
 ## 6. Generated Figures (`paper_evidence/08_figures/`)

@@ -1,0 +1,122 @@
+[
+  {
+    "endpoint": "cover-letter",
+    "sample_id": "S1",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 181,
+    "output_preview": "Dear Hiring Team,\n\nI am writing to express my interest in the Frontend Software Engineer position at Northstar Metrics. With a background in developing scalable frontend applications and a B.Tech in Computer Science from Deccan Institute, I am eager to bring my expertise in React and TypeScript to your team.\n\nIn my recent experience as a Frontend Software Engineer, I have focused on building feature-rich customer analytics dashboards using React, TypeScript, and REST APIs. I have a strong track record of optimizing application performance, including successfully reducing JavaScript bundle sizes by 29%. Recognizing the importance of reliability in web software, I have also implemented browser smoke checks and unit tests within CI pipelines to maintain high code quality standards.\n\nMy core technical proficiencies include React, TypeScript, JavaScript, HTML5, CSS3, REST APIs, and Git. I am committed to clean architecture, performance optimization, and rigorous testing workflows to deliver high-quality dashboard applications.\n\nI would welcome the opportunity to discuss how my frontend engineering experience and background align with the goals of Northstar Metrics. Thank you for your time and consideration.\n\nSincerely,\n\nCandidate S1"
+  },
+  {
+    "endpoint": "cover-letter",
+    "sample_id": "S2",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 153,
+    "output_preview": "Dear ClearStream Payments Team,\n\nI\u2019m thrilled to apply for the Backend Engineer (Python / APIs) position at ClearStream Payments. With three years of hands-on backend experience building high-performance Python services, I focus on shipping clean, resilient, and blazing-fast infrastructure.\n\nMy work centers on the core stack you\u2019re looking for: Python 3, FastAPI, PostgreSQL, Redis, Docker, and Linux, backed by rigorous pytest test suites. Recently, I built idempotent webhook APIs designed for maximum reliability and tuned partial B-tree indexes in PostgreSQL\u2014cutting p95 latency from 420 ms down to 110 ms. \n\nI thrive in direct, fast-moving startup environments where performance, system reliability, and rapid execution matter. Payments infrastructure requires zero room for error and low-latency throughput, and my background in backend optimization and robust API design aligns directly with what ClearStream is building.\n\nI\u2019d love to bring my engineering background to your team and help scale ClearStream\u2019s backend infrastructure. Let\u2019s connect!\n\nBest regards,\n\nCandidate S2"
+  },
+  {
+    "endpoint": "cover-letter",
+    "sample_id": "S3",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 190,
+    "output_preview": "Dear Hiring Manager,\n\nI am writing to express my strong interest in the Junior Machine Learning Engineer position at BasketGrid Search. With two years of hands-on experience as a Machine Learning Engineer and a B.Tech in Data Science from Coromandel Institute (2023), I have developed a strong foundation in building, evaluating, and maintaining machine learning pipelines using Python, SQL, Pandas, NumPy, scikit-learn, XGBoost, MLflow, and Docker.\n\nIn my previous experience, I designed and executed feature engineering jobs processing over 60 million clickstream rows. My work focused on driving measurable performance improvements, such as increasing a model's churn PR-AUC from 0.79 to 0.86. Furthermore, I regularly evaluated A/B tests to rigorously assess offline and online metric impacts. This experience in processing large datasets, optimizing tabular models, and conducting methodical metric evaluations aligns directly with your team's work in improving product ranking and demand forecasting pipelines.\n\nI am eager to contribute my background in end-to-end Python ML workflows, robust feature engineering, and model evaluation to BasketGrid Search. Thank you for your time and consideration. I look forward to the opportunity to discuss how my qualifications meet your team's needs.\n\nSincerely,\n\nCandidate S3"
+  },
+  {
+    "endpoint": "cover-letter",
+    "sample_id": "S4",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 226,
+    "output_preview": "Dear Hiring Manager,\n\nI am excited to submit my application for the Cloud / DevOps Engineer position at Ironclad Cloud Systems. With three years of hands-on experience as a Cloud Engineer, I have built a strong foundation in automating infrastructure, streamlining CI/CD pipelines, and maintaining resilient containerized environments\u2014aligning closely with what your team is looking for.\n\nThroughout my career, I have worked extensively across the AWS ecosystem, leveraging Terraform for infrastructure provisioning and managing Kubernetes clusters with Helm and Docker. A key highlight of my recent work includes optimizing delivery pipelines using GitHub Actions and ArgoCD, where I successfully slashed deployment times by 60% through GitOps rollouts. \n\nBeyond pipeline automation, I rely on Linux, Bash, and Python scripting to streamline operations and enhance system reliability. I also bring practical experience in establishing robust monitoring and alerting setups using Prometheus and Grafana to maintain high visibility across infrastructure and application health.\n\nHolding a B.Tech in Electronics and Communication Engineering from Mysore Tech University, I am continuously driven to refine cloud infrastructure and delivery workflows. I would love the opportunity to bring my technical skill set, problem-solving approach, and passion for automation to the team at Ironclad Cloud Systems.\n\nThank you for your time and consideration. I look forward to the opportunity to discuss how my background and skills can support your infrastructure goals.\n\nWarm regards,\n\nCandidate S4"
+  },
+  {
+    "endpoint": "cover-letter",
+    "sample_id": "S5",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 223,
+    "output_preview": "Dear Hiring Manager,\n\nI am writing to express my strong interest in the QA Automation Engineer position at MedQueue Systems. With three years of dedicated experience in software test automation within the regulated healthcare SaaS sector, I am confident in my ability to immediately contribute to your quality assurance initiatives.\n\nIn my professional experience, I have specialized in building robust test automation frameworks, having developed over 180 automated regression checks using Playwright and Cypress. This initiative successfully reduced manual sign-off time by 70%. My technical expertise spans the full scope of your requirements, including REST API contract testing with Postman and pytest, backend database validation using SQL, and performance testing utilizing k6. Furthermore, I am experienced in defect management and triage within Jira to ensure efficient issue resolution throughout the development lifecycle.\n\nI hold a B.Tech in Computer Science from Yamuna Technical University, which provided me with a strong technical foundation to support my practical engineering work in software quality. Given my direct background in healthcare SaaS and hands-on experience with your core testing toolset, I am well-prepared to help MedQueue Systems expand its E2E test coverage and maintain high reliability standards.\n\nThank you for your time and consideration. I look forward to the opportunity to discuss how my background and technical skills align with the needs of your team.\n\nSincerely,\n\nCandidate S5"
+  },
+  {
+    "endpoint": "interview-prep",
+    "sample_id": "S1",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 5,
+    "output_preview": "{\"questions\": [{\"q\": \"You mentioned successfully reducing the JavaScript bundle size by 29% for customer analytics dashboards. What specific techniques and tools did you use, and how did you ensure page performance remained optimal?\", \"tip\": \"Use the STAR method: Describe the bloat context (Situation), your goal to optimize load time (Task), the exact tools like code splitting, dynamic imports, or tree shaking you implemented (Action), and the resulting 29% metric reduction (Result).\", \"why_aske"
+  },
+  {
+    "endpoint": "interview-prep",
+    "sample_id": "S2",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 5,
+    "output_preview": "{\"questions\": [{\"q\": \"At ClearStream Payments, handling payment webhooks reliably without duplicate processing is critical. Can you explain how you designed your idempotent webhook APIs in your previous role to ensure state consistency during retries?\", \"tip\": \"Use the STAR method: Describe the Situation requiring idempotency (e.g., duplicate incoming webhooks), the Task of ensuring exact-once execution logic, the specific Action you took (e.g., using unique transaction/idempotency keys, Redis l"
+  },
+  {
+    "endpoint": "interview-prep",
+    "sample_id": "S3",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 5,
+    "output_preview": "{\"questions\": [{\"q\": \"In your previous role, you built feature pipelines on 60M clickstream rows. How would you design and optimize feature generation jobs for product ranking at BasketGrid Search using Pandas and SQL?\", \"tip\": \"Use the STAR method: Describe the Situation (handling 60M rows of clickstream data), Task (building efficient feature pipelines), Action (specific SQL queries, Pandas optimizations, memory management, or indexing strategies used), and Result (improved runtime or data ava"
+  },
+  {
+    "endpoint": "interview-prep",
+    "sample_id": "S4",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 5,
+    "output_preview": "{\"questions\": [{\"q\": \"On your resume, you highlighted slashing deployment times by 60% using ArgoCD rollouts. Can you walk through how you structured your GitOps repository layout and Kubernetes/Helm manifests to achieve this efficiency?\", \"tip\": \"Use the STAR method: Situation (manual or slow deployment process), Task (optimize and automate deployment pipeline), Action (implemented ArgoCD rollouts with Helm and GitOps best practices), Result (quantifiable 60% reduction in deployment time and ze"
+  },
+  {
+    "endpoint": "interview-prep",
+    "sample_id": "S5",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 5,
+    "output_preview": "{\"questions\": [{\"q\": \"In your experience with regulated healthcare SaaS, how did you choose between Playwright and Cypress when expanding E2E automated regression suites?\", \"tip\": \"Use the STAR method: Describe a Situation where framework choice was critical, your Task in setting testing criteria, the Action you took to execute Playwright/Cypress tests, and the Result (e.g., achieving scalable, non-flaky test execution).\", \"why_asked\": \"Evaluates your technical judgment and direct hands-on exper"
+  },
+  {
+    "endpoint": "cold-email",
+    "sample_id": "S1",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 100,
+    "output_preview": "Subject: Frontend Software Engineer Role at Northstar Metrics\n\nHi [Name],\n\nI am reaching out to express my strong interest in the Frontend Software Engineer position at Northstar Metrics. \n\nIn my frontend engineering experience, I have focused on building web dashboards using React and TypeScript, integrating REST APIs, and implementing unit tests and browser smoke checks within CI pipelines. I also bring a track record of performance optimization, having successfully reduced JavaScript bundle sizes by 29%. \n\nI would love the opportunity to connect and learn more about your team's current projects and frontend goals at Northstar Metrics.\n\nBest regards,\n\n[Your Name]"
+  },
+  {
+    "endpoint": "cold-email",
+    "sample_id": "S2",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 123,
+    "output_preview": "Subject: Backend Engineer (Python / APIs) Role - ClearStream Payments\n\nHi [Name],\n\nI noticed the Backend Engineer (Python / APIs) opening at ClearStream Payments and wanted to reach out. \n\nOver the past 3 years as a Backend Engineer, I have built reliable Python services using FastAPI, PostgreSQL, Redis, and Docker. In my recent work, I built idempotent webhook APIs and optimized database performance by tuning partial B-tree indexes, reducing p95 latency from 420 ms to 110 ms.\n\nGiven your focus on FastAPI endpoints, PostgreSQL performance, and robust API design, I would love to learn more about the team's current priorities and share how my technical background aligns with your goals.\n\nAre you open to a brief conversation this week?\n\nBest regards,  \n[Your Name]"
+  },
+  {
+    "endpoint": "cold-email",
+    "sample_id": "S3",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 140,
+    "output_preview": "Subject: Interested in the Junior Machine Learning Engineer role at BasketGrid Search\n\nHi [Hiring Manager / Team],\n\nI came across the Junior Machine Learning Engineer opportunity at BasketGrid Search and wanted to reach out. As a Machine Learning Engineer with 2 years of experience, I specialize in building data pipelines and training predictive models using Python, SQL, scikit-learn, XGBoost, and MLflow.\n\nIn my previous work, I built feature engineering jobs handling 60M+ clickstream rows and evaluated models through offline A/B testing. Given BasketGrid Search\u2019s focus on improving product ranking and demand forecasting pipelines, I am confident my background in scalable ML workflows and model evaluation would allow me to make an immediate impact.\n\nI would love to connect briefly to learn more about the team's current initiatives and share how my experience aligns with your goals.\n\nBest regards,  \n[Your Name]"
+  },
+  {
+    "endpoint": "cold-email",
+    "sample_id": "S4",
+    "status_code": 200,
+    "email_dispatched": false,
+    "words_or_questions": 104,
+    "output_preview": "Subject: Cloud / DevOps Engineer Role \u2014 Ironclad Cloud Systems\n\nHi [Name],\n\nI noticed Ironclad Cloud Systems is looking for a Cloud / DevOps Engineer and wanted to reach out. \n\nI bring 3 years of experience specializing in AWS infrastructure, Terraform automation, Kubernetes/Helm cluster management, and GitHub Actions CI/CD pipelines, along with Prometheus and Grafana monitoring. In my recent role, I also reduced deployment times by 60% by implementing GitOps rollouts.\n\nGiven the strong alignment with your team's tech stack, I would welcome the opportunity to connect and discuss how my background in cloud automation can support Ironclad Cloud Systems. \n\nBest regards,  \n[Your Name]"
+  },
+  {
+    "endpoint": "cold-email",
+    "sample_id": "S5",
+    "status_code": 503,
+    "email_dispatched": false,
+    "words_or_questions": 0,
+    "output_preview": ""
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "experiment": "E4_llm_postfix_120s_5_each",
+  "commit_sha": "b3dfb681c0c3e2521f726eea19f7a1fd0ee2dfba",
+  "timeout_ms": 120000,
+  "path_tested": "Client -> Express 5 (JWT, RATE_LIMIT_AI_MAX=1000, ALLOW_OUTBOUND_EMAIL=false, AI_SERVICE_TIMEOUT_MS=120000) -> FastAPI (X-Service-Key) -> Gemini",
+  "model_requested": "gemini-3.6-flash",
+  "embed_model_requested": "gemini-embedding-2",
+  "generation_calls_total_including_e5": 18,
+  "pacing_min_interval_seconds": 16.0,
+  "reporting_note": "n=5 per endpoint: report median and max (NOT p95).",
+  "emails_sent": 0,
+  "by_endpoint": {
+    "cover-letter": {
+      "n": 5,
+      "ok_count": 5,
+      "error_rate_pct": 0.0,
+      "valid_json_rate_pct": 100.0,
+      "emails_dispatched": 0,
+      "ok_median_ms": 48191.25,
+      "ok_max_ms": 52712.63,
+      "ok_min_ms": 43634.52,
+      "all_median_ms": 48191.25,
+      "all_max_ms": 52712.63
+    },
+    "interview-prep": {
+      "n": 5,
+      "ok_count": 5,
+      "error_rate_pct": 0.0,
+      "valid_json_rate_pct": 100.0,
+      "emails_dispatched": 0,
+      "ok_median_ms": 66536.55,
+      "ok_max_ms": 78825.75,
+      "ok_min_ms": 31875.76,
+      "all_median_ms": 66536.55,
+      "all_max_ms": 78825.75
+    },
+    "cold-email": {
+      "n": 5,
+      "ok_count": 4,
+      "error_rate_pct": 20.0,
+      "valid_json_rate_pct": 80.0,
+      "emails_dispatched": 0,
+      "ok_median_ms": 22126.68,
+      "ok_max_ms": 54343.86,
+      "ok_min_ms": 16252.44,
+      "all_median_ms": 20311.14,
+      "all_max_ms": 54343.86
+    }
+  }
+}

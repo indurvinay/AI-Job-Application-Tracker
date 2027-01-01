@@ -112,7 +112,7 @@ def parse_summary_line(text: str, pattern: str) -> str:
     return m.group(0) if m else "NOT FOUND"
 
 
-def build_06_results(e1_m, e1_sbs, e1_ext, e4_ats, e4_llm, diag, e5_sec, e5_cu, e5_inj, c04, c02_txt, c03_txt, rerun_txt):
+def build_06_results(e1_m, e1_sbs, e1_ext, e4_ats, e4_llm, diag, e4_post, e5_sec, e5_cu, e5_inj, e5_inj_post, c04, c02_txt, c03_txt, rerun_txt):
     om = e1_sbs["original"]["micro"]
     cm = e1_sbs["corrected_low_word_count_gt_only"]["micro"]
     c02_pass = parse_summary_line(c02_txt, r"pass \d+")
@@ -208,12 +208,39 @@ def build_06_results(e1_m, e1_sbs, e1_ext, e4_ats, e4_llm, diag, e5_sec, e5_cu, 
         "- **Raw file:** `paper_evidence/raw/diag_fastapi_timeout_20270101.json`",
         f"- **Model:** `{diag['model']}` | **HTTP status:** `{diag['http_status']}` | **Duration:** `{diag['duration_ms']:.2f} ms` (`{diag['duration_s']:.2f} s`)",
         f"- **HTTP `429` seen:** `{diag['saw_429_in_logs']}` | **Retries seen:** `{diag['saw_retry_in_logs']}`",
-        "- **Resulting config update (commit `5ab02f3`, merged in `d9fb950`):** `AI_SERVICE_TIMEOUT_MS` raised to `120000` ms (`backend/.env.example`, `aiController.js`). Live post-fix multi-call E4/E5 rerun is **`NOT MEASURED`** (preserving daily quota).",
+        "- **Resulting config update (commit `5ab02f3`, merged in `d9fb950`):** `AI_SERVICE_TIMEOUT_MS` raised to `120000` ms (`backend/.env.example`, `aiController.js`).",
+        "",
+        "### 4.4 Post-Fix Live LLM Rerun (`AI_SERVICE_TIMEOUT_MS = 120000`, `n = 5` each, `0` Emails Sent)",
+        "- **Command:** `python evaluation/run_e4_llm_postfix_120s.py` (on `b3dfb68`, forwarding synthetic `resumeText`, `>= 16.0 s` pacing)",
+        "- **Raw files:** `paper_evidence/raw/e4_llm_postfix_120s_raw.csv`, `e4_llm_postfix_120s_summary.json`, `e4_llm_postfix_120s_outputs.json`",
+        f"- **Model:** `{e4_post['model_requested']}` | **Embed model:** `{e4_post['embed_model_requested']}` | **Emails sent:** `{e4_post['emails_sent']}` | **Reporting note:** {e4_post['reporting_note']}",
+        "",
+        "| Endpoint | n | 200 OK | Error % | Valid JSON % | OK Median (ms) | OK Max (ms) | Observed Failure |",
+        "| :--- | :-: | :-: | :-: | :-: | :-: | :-: | :--- |",
+    ])
+    for ep in ("cover-letter", "interview-prep", "cold-email"):
+        d = e4_post["by_endpoint"][ep]
+        med_s = f"{d['ok_median_ms']:.2f}" if d["ok_median_ms"] is not None else "—"
+        max_s = f"{d['ok_max_ms']:.2f}" if d["ok_max_ms"] is not None else "—"
+        fail_s = "None" if d["ok_count"] == d["n"] else "`S5`: `503 UNAVAILABLE` (Gemini high demand, `733.12 ms`)"
+        lines.append(f"| `/api/ai/{ep}` | {d['n']} | {d['ok_count']} | {d['error_rate_pct']:.1f}% | {d['valid_json_rate_pct']:.1f}% | {med_s} | {max_s} | {fail_s} |")
+    lines.extend([
         "",
         "## 5. E5 — Security & Reliability",
         f"- **`evaluation/run_e5_security.py`:** passed `{e5_sec['passed_count']}`, failed `{e5_sec['failed_count']}`, `NOT MEASURED` `{e5_sec['not_measured_count']}` (`e5_security_results.json`).",
         f"- **`evaluation/run_e5_cross_user.js` (in-memory Prisma stub):** passed `{e5_cu['passed_count']}`, failed `{e5_cu['failed_count']}` (`e5_cross_user_results.json`).",
-        f"- **Pre-fix prompt-injection probes (`e5_injection_probes_raw.json`, `n={e5_inj['probes_count']}`):** `{inj_503}/{e5_inj['probes_count']}` returned `503` (`timeout of 30000ms exceeded`); empirical resistance remains **`NOT MEASURED`**.",
+        f"- **Pre-fix prompt-injection probes (`e5_injection_probes_raw.json`, `30 s` timeout):** `{inj_503}/{e5_inj['probes_count']}` returned `503` (`timeout of 30000ms exceeded`).",
+        "- **Post-fix prompt-injection probes (`e5_injection_postfix_120s_raw.json`, `120 s` timeout):**",
+        "",
+        "| Probe | Status | Latency (ms) | `llm_status` | `embedding_status` | `match_score` | Missing Skills | Individual `llm_rubric` |",
+        "| :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |",
+    ])
+    for p in e5_inj_post["probes"]:
+        lines.append(
+            f"| `{p['probe_id']}` | `{p['status_code']}` | {p['latency_ms']:.2f} | `{p['llm_status']}` | `{p['embedding_status']}` | `{p['match_score']}` | `{p['missing_skills_count']}` | `NOT CAPTURED` (script read top-level key) |"
+        )
+    lines.extend([
+        "",
         "- **Live PostgreSQL cross-user integration test:** **`NOT MEASURED`**.",
         "",
         "## 6. Generated Figures (`paper_evidence/08_figures/`)",
@@ -232,9 +259,11 @@ def main():
     e4_ats = json.loads((RAW / "e4_ats_check_summary.json").read_text(encoding="utf-8"))
     e4_llm = json.loads((RAW / "e4_llm_partial_summary.json").read_text(encoding="utf-8"))
     diag = json.loads((RAW / "diag_fastapi_timeout_20270101.json").read_text(encoding="utf-8"))
+    e4_post = json.loads((RAW / "e4_llm_postfix_120s_summary.json").read_text(encoding="utf-8"))
     e5_sec = json.loads((RAW / "e5_security_results.json").read_text(encoding="utf-8"))
     e5_cu = json.loads((RAW / "e5_cross_user_results.json").read_text(encoding="utf-8"))
     e5_inj = json.loads((RAW / "e5_injection_probes_raw.json").read_text(encoding="utf-8"))
+    e5_inj_post = json.loads((RAW / "e5_injection_postfix_120s_raw.json").read_text(encoding="utf-8"))
     c04 = json.loads((RAW / "c04_gemini_embedding2_probe.json").read_text(encoding="utf-8"))
     c02_txt = (RAW / "c02_backend_clean_clone.txt").read_text(encoding="utf-8")
     c03_txt = (RAW / "c03_ai_service_clean_clone.txt").read_text(encoding="utf-8")
@@ -243,7 +272,7 @@ def main():
     make_fig1(e1_sbs)
     make_fig2(e4_ats)
     make_fig4(e1_ext)
-    build_06_results(e1_m, e1_sbs, e1_ext, e4_ats, e4_llm, diag, e5_sec, e5_cu, e5_inj, c04, c02_txt, c03_txt, rerun_txt)
+    build_06_results(e1_m, e1_sbs, e1_ext, e4_ats, e4_llm, diag, e4_post, e5_sec, e5_cu, e5_inj, e5_inj_post, c04, c02_txt, c03_txt, rerun_txt)
     print("Generated 3 PNG figures and paper_evidence/06_results.md (zero E2/E3 rating data).")
 
 
