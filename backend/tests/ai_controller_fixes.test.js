@@ -163,3 +163,42 @@ test('cold-email queries user only when sending and never leaks Prisma errors or
     restore();
   }
 });
+
+test('cold-email multipart string confirmSendEmail="false" never sends mail or queries user', async () => {
+  const prevEmailFlag = process.env.ALLOW_OUTBOUND_EMAIL;
+  process.env.ALLOW_OUTBOUND_EMAIL = 'true';
+  let userLookupCount = 0;
+
+  const { ctrl, restore } = loadControllerWithMocks({
+    axiosPostImpl: async () => ({ data: { email: 'Draft networking message', model: 'm' } }),
+    prismaUserFindUniqueImpl: async () => {
+      userLookupCount += 1;
+      return { id: 1, name: 'Should Not Be Used' };
+    },
+  });
+  try {
+    for (const val of ['false', 'FALSE', '0', '', false, undefined]) {
+      const res = mockRes();
+      await ctrl.generateColdEmail(
+        {
+          params: {},
+          userId: 1,
+          body: {
+            resumeText: 'Sample resume text for multipart boolean test.',
+            recruiterEmail: 'recruiter@example.com',
+            confirmSendEmail: val,
+          },
+        },
+        res
+      );
+      assert.equal(res.statusCode, 200, `Unexpected status for confirmSendEmail=${String(val)}`);
+      assert.equal(res.body.emailDispatched, false, `Email dispatched for confirmSendEmail=${String(val)}`);
+      assert.match(res.body.message, /not sent/i);
+    }
+    assert.equal(userLookupCount, 0);
+  } finally {
+    if (prevEmailFlag === undefined) delete process.env.ALLOW_OUTBOUND_EMAIL;
+    else process.env.ALLOW_OUTBOUND_EMAIL = prevEmailFlag;
+    restore();
+  }
+});

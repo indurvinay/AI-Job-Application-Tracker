@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FileText, Copy, Check, ArrowLeft, Printer, Sparkles } from 'lucide-react';
+import { FileText, Copy, Check, ArrowLeft, Printer, Sparkles, Upload } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Sidebar from '../components/Sidebar';
@@ -11,17 +11,40 @@ function CoverLetterPage() {
   const [role, setRole] = useState('');
   const [jobDescription, setJobDescription] = useState('');
   const [tone, setTone] = useState('professional');
+  const [resumeFile, setResumeFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [coverLetter, setCoverLetter] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const [copied, setCopied] = useState(false);
 
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0] || null;
+    if (file && file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+      setResumeFile(null);
+      setErrorMsg('Only PDF resume files are supported.');
+      e.target.value = '';
+      return;
+    }
+    setErrorMsg('');
+    setResumeFile(file);
+  };
+
   const handleGenerate = async (e) => {
     e.preventDefault();
     setErrorMsg('');
+    if (!resumeFile) {
+      setErrorMsg('Please upload your PDF resume before generating a cover letter.');
+      return;
+    }
     try {
       setLoading(true);
-      const res = await API.post('/ai/cover-letter', { company, role, jobDescription, tone });
+      const formData = new FormData();
+      formData.append('resume', resumeFile);
+      formData.append('company', company);
+      formData.append('role', role);
+      formData.append('jobDescription', jobDescription);
+      formData.append('tone', tone);
+      const res = await API.post('/ai/cover-letter', formData);
       setCoverLetter(res.data.coverLetter);
     } catch (err) {
       console.error(err);
@@ -107,6 +130,22 @@ function CoverLetterPage() {
                     <option value="executive">Executive & Leadership</option>
                     <option value="startup">Energetic & Startup</option>
                   </select>
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-gray-400 block mb-1">Resume PDF (required)</label>
+                  <label className="flex items-center justify-between gap-2 w-full px-3.5 py-2.5 bg-gray-950 border border-dashed border-gray-700 hover:border-indigo-500 rounded-xl text-xs text-gray-300 cursor-pointer transition-colors">
+                    <span className="flex items-center gap-2 truncate">
+                      <Upload className="w-4 h-4 text-indigo-400 shrink-0" />
+                      <span className="truncate">{resumeFile ? resumeFile.name : 'Choose PDF resume (max 5 MB)'}</span>
+                    </span>
+                    <input
+                      type="file"
+                      accept=".pdf,application/pdf"
+                      onChange={handleFileChange}
+                      className="hidden"
+                    />
+                  </label>
                 </div>
 
                 <div>
