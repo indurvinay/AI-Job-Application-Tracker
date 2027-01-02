@@ -180,7 +180,7 @@ function Dashboard() {
                 onClick={() => navigate('/auto-apply')}
                 className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold text-indigo-300 bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/30 transition-all"
               >
-                <Bot className="w-4 h-4 text-indigo-400" /> Auto-Apply Engine
+                <Bot className="w-4 h-4 text-indigo-400" /> Log Application
               </button>
 
               <button
@@ -337,7 +337,7 @@ function Dashboard() {
                   onClick={() => navigate('/auto-apply')}
                   className="px-5 py-2.5 rounded-xl text-xs font-bold text-indigo-300 bg-indigo-600/20 border border-indigo-500/30"
                 >
-                  Run Auto-Apply Bot
+                  Log Application
                 </button>
                 <button
                   onClick={() => navigate('/add')}

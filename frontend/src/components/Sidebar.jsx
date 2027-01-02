@@ -84,7 +84,6 @@ const Sidebar = () => {
         <span className="flex items-center gap-1">
           <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" /> Nexus OS 3.0
         </span>
-        <span className="text-indigo-400 font-semibold">100% Private</span>
       </div>
     </aside>
   );

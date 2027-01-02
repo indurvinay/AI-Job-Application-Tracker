@@ -76,7 +76,7 @@ function Profile() {
   };
 
   const handleSaveBotSettings = () => {
-    alert('Auto-Apply preferences saved!');
+    alert('Job search preferences saved!');
   };
 
   return (
@@ -219,12 +219,12 @@ function Profile() {
 
             </div>
 
-            {/* Auto-Apply Bot & Email Preferences */}
+            {/* Job Search & Email Preferences */}
             <div className="lg:col-span-5 space-y-6">
               
               <div className="p-6 rounded-3xl bg-gray-900/80 border border-gray-800 backdrop-blur-xl space-y-4">
                 <h2 className="text-base font-bold text-white flex items-center gap-2">
-                  <Bot className="w-5 h-5 text-purple-400" /> Auto-Apply Preferences
+                  <Bot className="w-5 h-5 text-purple-400" /> Job Search Preferences
                 </h2>
 
                 <div className="space-y-3">

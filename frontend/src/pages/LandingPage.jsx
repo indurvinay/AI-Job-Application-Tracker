@@ -1,61 +1,68 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import ThreeScene from '../components/ThreeScene';
-import ScoreGauge3D from '../components/ScoreGauge3D';
 import { 
   Sparkles, 
   Briefcase, 
   Zap, 
   FileCheck2, 
-  Bot, 
+  ClipboardList, 
   MailCheck, 
   ArrowRight, 
   CheckCircle2, 
-  Layers
+  Layers,
+  ShieldCheck
 } from 'lucide-react';
 
 function LandingPage() {
   const navigate = useNavigate();
-  const [demoScore, setDemoScore] = useState(88);
-  const [demoRole, setDemoRole] = useState('Senior Full Stack AI Developer');
 
   const features = [
     {
       icon: Sparkles,
       title: "AI Resume Match Analyzer",
-      desc: "Instantly compare your PDF resume against job descriptions to discover match score, missing keywords, and ATS bottlenecks.",
+      desc: "Compare a PDF resume or pasted text against a job description using keyword overlap, TF-IDF cosine, embeddings, and optional LLM rubric scoring.",
       color: "from-indigo-500 to-purple-500"
     },
     {
-      icon: Bot,
-      title: "Multi-Platform Auto-Apply Engine",
-      desc: "Autonomously match and apply to jobs on LinkedIn, Unstop, Naukri, and Indeed. Dynamically tailors resume keywords per job.",
+      icon: ClipboardList,
+      title: "Log Application",
+      desc: "Record applications you submit yourself with company, role, salary, job link, description, and notes inside your personal workspace.",
       color: "from-emerald-500 to-teal-500"
     },
     {
-      icon: MailCheck,
-      title: "Recruiter Cold Mail Dispatcher",
-      desc: "Generates and sends personalized networking emails directly to hiring managers and recruiters at target companies.",
+      icon: ShieldCheck,
+      title: "ATS Format Checker",
+      desc: "Run deterministic rule-based PDF checks for contact details, standard section headings, length, tables, images, multi-column layouts, and unreadable scans.",
       color: "from-sky-500 to-indigo-500"
     },
     {
       icon: Layers,
       title: "Kanban Application Pipeline",
-      desc: "Drag and drop job applications across Applied, Interview, Offer, and Rejected stages with live salary sum counters.",
+      desc: "Track and move applications across Applied, Interview, Offer, and Rejected stages with dashboard summaries and 7-day follow-up reminders.",
       color: "from-blue-500 to-cyan-500"
     },
     {
       icon: FileCheck2,
-      title: "Instant Multi-Tone Cover Letters",
-      desc: "Generate tailor-made cover letters for any job description in Professional, Executive, or Startup tones in seconds.",
+      title: "Multi-Tone Cover Letter Drafts",
+      desc: "Upload a PDF resume and job description to generate editable cover letter drafts in Professional, Executive, or Startup tones.",
       color: "from-purple-500 to-pink-500"
     },
     {
       icon: Zap,
-      title: "Job Crack Interview Guide",
-      desc: "Get 5 AI-predicted interview questions with STAR answers, top 5 skills to master, and LinkedIn optimization tips per role.",
+      title: "Interview Prep Guide",
+      desc: "Generate 5 interview questions with STAR method tips, focus skills, and LinkedIn tips based on your uploaded PDF resume and target role.",
       color: "from-amber-500 to-rose-500"
     }
+  ];
+
+  const workflowSteps = [
+    "Save job postings manually or via the Chrome extension on LinkedIn.",
+    "Run deterministic ATS format checks on your uploaded PDF resume.",
+    "Compare resume text against a job description across separate scoring methods.",
+    "Draft cover letters, interview questions, and networking emails from your PDF resume.",
+    "Track status changes across Applied, Interview, Offer, and Rejected stages.",
+    "Receive scheduled 7-day follow-up reminders for Applied jobs."
   ];
 
   return (
@@ -85,7 +92,7 @@ function LandingPage() {
             onClick={() => navigate('/register')}
             className="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 shadow-lg shadow-indigo-600/30 hover:scale-105 transition-all"
           >
-            Get Started Free
+            Get Started
           </button>
         </div>
       </nav>
@@ -97,19 +104,19 @@ function LandingPage() {
         <div className="lg:col-span-7 space-y-8">
           
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-bold shadow-inner">
-            <Sparkles className="w-4 h-4 text-indigo-400 animate-pulse" />
-            <span>Autonomous Career Intelligence Suite</span>
+            <Sparkles className="w-4 h-4 text-indigo-400" />
+            <span>AI Job Application Tracker</span>
           </div>
 
           <h1 className="text-5xl sm:text-6xl font-black tracking-tight leading-none text-white">
-            Land Your Dream Job <br />
+            Organize Your Job Search <br />
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400">
-              3x Faster With AI.
+              In One Workspace.
             </span>
           </h1>
 
           <p className="text-lg text-gray-300 max-w-2xl font-normal leading-relaxed">
-            Auto-apply across LinkedIn, Unstop, Naukri, and Indeed. Dynamically tailor resume keywords per job, generate targeted cover letters, and send recruiter cold emails on autopilot.
+            Log applications you submit, track progress on a Kanban board, check PDF resumes against deterministic ATS rules, compare resumes with job descriptions, and draft cover letters, interview questions, and networking emails.
           </p>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
@@ -117,117 +124,64 @@ function LandingPage() {
               onClick={() => navigate('/register')}
               className="flex items-center justify-center gap-3 px-8 py-4 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 hover:from-indigo-500 hover:to-pink-400 shadow-2xl shadow-indigo-500/40 hover:scale-105 transition-all"
             >
-              Start Free Trial <ArrowRight className="w-5 h-5" />
+              Create Account <ArrowRight className="w-5 h-5" />
             </button>
             
             <button
               onClick={() => navigate('/login')}
               className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-semibold text-gray-200 bg-gray-900/80 hover:bg-gray-800 border border-gray-800 backdrop-blur-xl transition-all"
             >
-              Explore Workspace Demo
+              Sign In
             </button>
           </div>
 
           <div className="pt-4 flex flex-wrap items-center gap-6 text-xs text-gray-400 font-medium">
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Auto Resume Tailoring
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Rule-Based ATS PDF Checks
             </div>
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" /> LinkedIn, Unstop, Naukri & Indeed
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Kanban Pipeline &amp; Reminders
             </div>
             <div className="flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Recruiter Cold Mail Dispatch
+              <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Cover Letters &amp; Cold Email Drafts
             </div>
           </div>
         </div>
 
-        {/* Right Column: Interactive Widget Card */}
+        {/* Right Column: Implemented Workflow Card */}
         <div className="lg:col-span-5 flex justify-center">
-          <div className="relative w-full max-w-md p-6 bg-gray-900/80 rounded-3xl border border-gray-800 shadow-2xl backdrop-blur-2xl group hover:border-indigo-500/50 transition-all duration-500">
-            <div className="flex items-center justify-between mb-4 border-b border-gray-800 pb-3">
-              <div className="flex items-center gap-2">
-                <div className="w-3 h-3 rounded-full bg-rose-500" />
-                <div className="w-3 h-3 rounded-full bg-amber-500" />
-                <div className="w-3 h-3 rounded-full bg-emerald-500" />
-              </div>
-              <span className="text-xs font-bold text-indigo-400 flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5" /> Live AI Match Score Simulation
+          <div className="relative w-full max-w-md p-6 bg-gray-900/80 rounded-3xl border border-gray-800 shadow-2xl backdrop-blur-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-gray-800 pb-3">
+              <span className="text-xs font-bold text-indigo-400 flex items-center gap-1.5">
+                <MailCheck className="w-4 h-4" /> Implemented Capabilities
               </span>
             </div>
 
-            <div className="space-y-4">
-              <div>
-                <label className="text-xs font-bold text-gray-400 block mb-1">Target Role</label>
-                <input
-                  type="text"
-                  value={demoRole}
-                  onChange={(e) => setDemoRole(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-gray-950 border border-gray-800 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500"
-                />
-              </div>
+            <ul className="space-y-3 text-xs text-gray-300 leading-relaxed">
+              {workflowSteps.map((step, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ul>
 
-              <div className="py-2 flex justify-center">
-                <ScoreGauge3D score={demoScore} size={160} />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  onClick={() => setDemoScore(Math.min(98, demoScore + 5))}
-                  className="py-2 px-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 text-xs font-bold border border-indigo-500/30 transition-colors"
-                >
-                  + Optimize Keywords
-                </button>
-                <button
-                  onClick={() => setDemoScore(85)}
-                  className="py-2 px-3 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 text-xs font-bold border border-purple-500/30 transition-colors"
-                >
-                  Reset Gauge
-                </button>
-              </div>
-            </div>
+            <p className="pt-2 border-t border-gray-800 text-[11px] text-gray-400">
+              AI-assisted drafts require an uploaded PDF resume and return an explicit unavailable message when the AI service cannot respond. Outbound email sending stays disabled unless explicitly confirmed and enabled on the server.
+            </p>
           </div>
         </div>
 
       </main>
 
-      {/* Real-World Statistics Counter Bar */}
-      <section className="relative z-10 border-y border-gray-800/80 bg-gray-950/70 backdrop-blur-xl py-10">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          <div>
-            <p className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">
-              15,000+
-            </p>
-            <p className="text-xs text-gray-400 font-semibold mt-1">Applications Tracked</p>
-          </div>
-          <div>
-            <p className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
-              94.8%
-            </p>
-            <p className="text-xs text-gray-400 font-semibold mt-1">Average ATS Score</p>
-          </div>
-          <div>
-            <p className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-rose-400">
-              $145k+
-            </p>
-            <p className="text-xs text-gray-400 font-semibold mt-1">Average Salary Tracked</p>
-          </div>
-          <div>
-            <p className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-400">
-              3.2x
-            </p>
-            <p className="text-xs text-gray-400 font-semibold mt-1">More Interview Calls</p>
-          </div>
-        </div>
-      </section>
-
       {/* Feature Grid */}
-      <section className="relative z-10 max-w-7xl mx-auto px-6 py-24 space-y-12">
+      <section className="relative z-10 max-w-7xl mx-auto px-6 py-24 space-y-12 border-t border-gray-800/80">
         <div className="text-center space-y-4">
           <h2 className="text-3xl sm:text-4xl font-black text-white">
-            Everything You Need To <span className="text-indigo-400">Dominate</span> Your Job Search
+            Core <span className="text-indigo-400">Workspace</span> Features
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-sm font-medium">
-            Engineered with multi-platform job integration, automated resume keyword tailoring, and recruiter cold email dispatch.
+            Built with React, Express, PostgreSQL, and a FastAPI AI service supporting manual logging, deterministic ATS checks, and explicit confirmation before sending email.
           </p>
         </div>
 
@@ -252,7 +206,7 @@ function LandingPage() {
 
       {/* Footer */}
       <footer className="relative z-10 border-t border-gray-800/80 py-8 text-center text-xs text-gray-500 font-medium">
-        © 2026 NexusJob AI Autonomous Career Suite. All rights reserved.
+        © 2026 NexusJob AI Job Application Tracker. All rights reserved.
       </footer>
     </div>
   );

@@ -52,7 +52,7 @@ function Register() {
           <h1 className="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-white via-indigo-100 to-purple-300">
             Create Account
           </h1>
-          <p className="text-xs text-gray-400 font-medium">Join NexusJob 3D Autonomous Career Suite</p>
+          <p className="text-xs text-gray-400 font-medium">Create your NexusJob AI Job Application Tracker account</p>
         </div>
 
         {error && (
